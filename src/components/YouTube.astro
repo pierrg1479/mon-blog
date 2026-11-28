@@ -6,6 +6,10 @@
 // short : format vertical 9:16 (YouTube Shorts), sinon 16:9. Le cadre a ses proportions
 // avant tout chargement : pas de saut de mise en page.
 // La version .md de la page remplace la vidéo par sa légende et son lien YouTube (markdown-versions.mjs).
+// uploadDate (date de mise en ligne YouTube, ISO 8601) ajoute le JSON-LD VideoObject de la vidéo ;
+// duration (ISO 8601, ex. PT0M24S) le complète. À réserver à la vidéo principale de l'article.
+import { canonicalFor } from '../schema';
+
 export interface Props {
   id: string;
   title: string;
@@ -13,13 +17,34 @@ export interface Props {
   short?: boolean;
   poster?: string;
   lang?: 'fr' | 'en';
+  uploadDate?: string;
+  duration?: string;
 }
 
-const { id, title, caption, short = false, poster, lang = 'fr' } = Astro.props;
+const { id, title, caption, short = false, poster, lang = 'fr', uploadDate, duration } = Astro.props;
 const embed = `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1`;
 const watch = short ? `https://www.youtube.com/shorts/${id}` : `https://www.youtube.com/watch?v=${id}`;
 const playLabel = lang === 'en' ? `Play the video: ${title}` : `Lire la vidéo : ${title}`;
 const [width, height] = short ? [540, 960] : [1280, 720];
+
+const pageUrl = canonicalFor(Astro.url.pathname);
+const videoSchema = uploadDate && {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  '@id': `${pageUrl}#video-${id}`,
+  name: title,
+  description: caption ?? title,
+  thumbnailUrl: [
+    ...(poster ? [new URL(poster, Astro.site ?? Astro.url).href] : []),
+    `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+  ],
+  uploadDate,
+  ...(duration && { duration }),
+  embedUrl: `https://www.youtube.com/embed/${id}`,
+  url: watch,
+  inLanguage: lang,
+  isPartOf: { '@id': `${pageUrl}#article` },
+};
 ---
 
 <figure class="yt not-prose" data-youtube={id} data-youtube-title={title}>
@@ -47,6 +72,8 @@ const [width, height] = short ? [540, 960] : [1280, 720];
   </div>
   {caption && <figcaption class="yt__caption">{caption}</figcaption>}
 </figure>
+
+{videoSchema && <script type="application/ld+json" set:html={JSON.stringify(videoSchema)} />}
 
 <script>
   // Au clic sur l'aperçu, le lecteur YouTube (sans cookie) remplace l'image et démarre.
