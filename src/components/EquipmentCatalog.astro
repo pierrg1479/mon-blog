@@ -8,8 +8,21 @@ type Equipment = {
 	price: string;
 	rating?: number;
 	comment: string;
+	// Passage du commentaire à transformer en lien (texte repris tel quel du commentaire)
+	commentLink?: { text: string; href: string };
 	affiliateLink: string | null;
 	articleUrl: string | null;
+};
+
+// Découpe le commentaire autour du passage lié ; sans lien (ou passage absent), le texte brut
+const commentParts = (item: Equipment) => {
+	const at = item.commentLink ? item.comment.indexOf(item.commentLink.text) : -1;
+	if (!item.commentLink || at === -1) return null;
+	return {
+		before: item.comment.slice(0, at),
+		link: item.commentLink,
+		after: item.comment.slice(at + item.commentLink.text.length),
+	};
 };
 
 type Section = {
@@ -209,7 +222,16 @@ const hasValue = (value?: string) => Boolean(value && value.trim() !== '-' && va
 											</span>
 										)}
 									</div>
-									<p class="eq-card__comment">{item.comment}</p>
+									<p class="eq-card__comment">
+										{(() => {
+											const parts = commentParts(item);
+											return parts ? (
+												<>{parts.before}<a href={parts.link.href}>{parts.link.text}</a>{parts.after}</>
+											) : (
+												item.comment
+											);
+										})()}
+									</p>
 									{(item.articleUrl || item.affiliateLink) && (
 										<div class="eq-card__actions">
 											{item.articleUrl && (
