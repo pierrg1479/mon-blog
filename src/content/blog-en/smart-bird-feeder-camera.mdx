@@ -75,8 +75,11 @@ Pick a spot with mains power within reach and a good Wi-Fi signal, with the came
 My first setup placed the camera facing a cage feeder, with vegetation behind it: Frigate didn't detect a single bird there, and the moving trees kept its CPU busy for nothing. Today an open wall-mounted feeder is fixed against the garden shed, and the camera is on the side of the feeder, facing the perch. I had to add a Wi-Fi access point in the shed, and mask the trees and the rosemary moving in the background in Frigate.
 
 <figure style="margin: 1.5rem 0;">
-  <img data-lightbox-sans-legende src="/images/mangeoire-oiseau-connectee/mangeoire-murale-camera-reolink.webp" alt="Grey steel Garden Locker wall-mounted bird feeder fixed against the garden shed, with its roof, seed tray and wooden perch, and the white Reolink Lumus Pro camera mounted on the wall to the left, under the edge of the roof, facing the perch" width="1440" height="1080" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; margin: 0; border-radius: 8px;" />
-  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">The open wall-mounted feeder against the garden shed, with the camera on the side, facing the perch.</figcaption>
+  <div style="display: grid; grid-template-columns: 1.3333fr 0.75fr; gap: 0.75rem; align-items: start;">
+    <img data-lightbox-sans-legende src="/images/mangeoire-oiseau-connectee/mangeoire-cabane-jardin-camera.webp" alt="Three-quarter view of the wooden garden shed: the grey wall-mounted feeder and the white Reolink camera fixed to the wall, under the roof overhang, with a floodlight above the doors and the hedge and trees on the left" width="1200" height="900" loading="lazy" decoding="async" style="width: 100%; height: auto; margin: 0; border-radius: 8px;" />
+    <img data-lightbox-sans-legende src="/images/mangeoire-oiseau-connectee/mangeoire-cabane-jardin-camera-vertical.webp" alt="The same garden shed in portrait, behind the rosemary: the feeder and its camera on the wall, under the roof, next to the doors" width="900" height="1200" loading="lazy" decoding="async" style="width: 100%; height: auto; margin: 0; border-radius: 8px;" />
+  </div>
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">The open wall-mounted feeder against the garden shed, under the roof overhang, with the camera just to its left.</figcaption>
 </figure>
 
 <AffiliateInline
@@ -98,6 +101,15 @@ My first setup placed the camera facing a cage feeder, with vegetation behind it
 5. In the Deco app, set the nearest access point as the camera's preferred one.
 6. In Frigate, add the camera using the hub's RTSP stream (port 554), then draw the zone and the mask.
 7. Enable bird classification in Frigate and connect n8n to MQTT for the Notion record and the Slack message.
+
+<figure style="margin: 1.5rem 0;">
+  <div style="display: grid; grid-template-columns: 1.3333fr 1.3333fr 0.75fr; gap: 0.75rem; align-items: start;">
+    <img data-lightbox-sans-legende src="/images/mangeoire-oiseau-connectee/mangeoire-murale-camera-reolink-face.webp" alt="Front view of the grey wall-mounted feeder filled with seeds, with its wooden perch, and the white Reolink Lumus Pro camera mounted on the wall just to the left, under the edge of the feeder's roof" width="1200" height="900" loading="lazy" decoding="async" style="width: 100%; height: auto; margin: 0; border-radius: 8px;" />
+    <img data-lightbox-sans-legende src="/images/mangeoire-oiseau-connectee/camera-reolink-support-cable-mangeoire.webp" alt="Three-quarter view: the white Reolink camera on its wall mount, against the feeder's roof, with its cable going into the shed wall through a hole" width="1200" height="900" loading="lazy" decoding="async" style="width: 100%; height: auto; margin: 0; border-radius: 8px;" />
+    <img data-lightbox-sans-legende src="/images/mangeoire-oiseau-connectee/camera-reolink-profil-perchoir.webp" alt="Side view along the wall: the back of the Reolink camera on its mount, against the feeder's roof, above the tray and the perch" width="900" height="1200" loading="lazy" decoding="async" style="width: 100%; height: auto; margin: 0; border-radius: 8px;" />
+  </div>
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">The camera mounted on the wall to the left of the feeder, facing the perch: from the front, at three-quarter view with its cable going into the shed through a hole drilled in the wall, and from the side.</figcaption>
+</figure>
 
 <div class="callout callout--tip">
   <p class="callout__title">Tip: no microSD card needed</p>
@@ -249,11 +261,11 @@ I'm not the only one: on r/reolinkcam, a user who installed a Reolink E1 Outdoor
 A bit of DIY to plan for: the Lumus Pro has no mount for a lens. Mine is held in front of the camera lens with double-sided tape.
 
 <figure style="margin: 1.5rem 0;">
-  <div style="display: grid; grid-template-columns: 1.3333fr 0.75fr; gap: 0.75rem; align-items: start;">
-    <img data-lightbox-sans-legende src="/images/mangeoire-oiseau-connectee/camera-reolink-lentille-sous-toit.webp" alt="Angled view under the shed's overhang: the Reolink Lumus Pro camera with the close-up lens in front of its lens, just under the feeder's roof" width="960" height="720" loading="lazy" decoding="async" style="width: 100%; height: auto; margin: 0; border-radius: 8px;" />
-    <img data-lightbox-sans-legende src="/images/mangeoire-oiseau-connectee/camera-reolink-cote-mangeoire.webp" alt="Three-quarter view of the feeder against the shed: the white camera on its wall mount, right against the edge of the feeder's roof, facing the perch" width="720" height="960" loading="lazy" decoding="async" style="width: 100%; height: auto; margin: 0; border-radius: 8px;" />
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; align-items: start;">
+    <img data-lightbox-sans-legende src="/images/mangeoire-oiseau-connectee/camera-reolink-lentille-rapprochement.webp" alt="Close-up under the feeder's roof: the black face of the Reolink 4K camera with the close-up lens in front of its lens, above the seed tray and the perch" width="1200" height="900" loading="lazy" decoding="async" style="width: 100%; height: auto; margin: 0; border-radius: 8px;" />
+    <img data-lightbox-sans-legende src="/images/mangeoire-oiseau-connectee/camera-reolink-sous-toit-mangeoire.webp" alt="Angled view from the left: the Reolink camera tucked under the edge of the feeder's roof, facing the tray and the perch" width="1200" height="900" loading="lazy" decoding="async" style="width: 100%; height: auto; margin: 0; border-radius: 8px;" />
   </div>
-  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">The camera up close: the close-up lens in front of the camera lens (left), and its spot against the feeder's roof (right).</figcaption>
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">The camera up close: the close-up lens in front of the camera lens (left), and the camera tucked under the edge of the feeder's roof (right).</figcaption>
 </figure>
 
 ### Video storage

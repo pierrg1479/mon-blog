@@ -75,8 +75,11 @@ Placez-la à un endroit avec une alimentation sur secteur à portée et un bon s
 Ma première installation plaçait la caméra en face d'une mangeoire-cage, avec de la végétation derrière : Frigate n'y a détecté aucun oiseau, et les arbres qui bougeaient occupaient son processeur pour rien. Aujourd'hui, une mangeoire murale ouverte est fixée contre la cabane de jardin, et la caméra est sur le côté de la mangeoire, face au perchoir. Il a fallu ajouter une borne Wi-Fi dans la cabane, et masquer dans Frigate les arbres et le romarin qui bougent derrière.
 
 <figure style="margin: 1.5rem 0;">
-  <img data-lightbox-sans-legende src="/images/mangeoire-oiseau-connectee/mangeoire-murale-camera-reolink.webp" alt="Mangeoire murale Garden Locker en acier gris fixée contre la cabane de jardin, avec son toit, son plateau de graines et son perchoir en bois, et la caméra Reolink Lumus Pro blanche fixée au mur à gauche, sous le bord du toit, tournée vers le perchoir" width="1440" height="1080" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; margin: 0; border-radius: 8px;" />
-  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">La mangeoire murale ouverte contre la cabane de jardin, et la caméra sur le côté, face au perchoir.</figcaption>
+  <div style="display: grid; grid-template-columns: 1.3333fr 0.75fr; gap: 0.75rem; align-items: start;">
+    <img data-lightbox-sans-legende src="/images/mangeoire-oiseau-connectee/mangeoire-cabane-jardin-camera.webp" alt="La cabane de jardin en bois vue de trois quarts : la mangeoire murale grise et la caméra Reolink blanche fixées sur la paroi, sous l'avancée du toit, avec un projecteur au-dessus des portes, la haie et les arbres sur la gauche" width="1200" height="900" loading="lazy" decoding="async" style="width: 100%; height: auto; margin: 0; border-radius: 8px;" />
+    <img data-lightbox-sans-legende src="/images/mangeoire-oiseau-connectee/mangeoire-cabane-jardin-camera-vertical.webp" alt="La même cabane de jardin en vue verticale, derrière le romarin : la mangeoire et sa caméra sur la paroi, sous le toit, à côté des portes" width="900" height="1200" loading="lazy" decoding="async" style="width: 100%; height: auto; margin: 0; border-radius: 8px;" />
+  </div>
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">La mangeoire murale ouverte contre la cabane de jardin, sous l'avancée du toit, avec la caméra juste à sa gauche.</figcaption>
 </figure>
 
 <AffiliateInline
@@ -98,6 +101,15 @@ Ma première installation plaçait la caméra en face d'une mangeoire-cage, avec
 5. Dans l'application Deco, choisissez la borne la plus proche comme borne préférée de la caméra.
 6. Dans Frigate, ajoutez la caméra à partir du flux RTSP du hub (port 554), puis dessinez la zone et le masque.
 7. Activez la classification des oiseaux dans Frigate et branchez n8n sur MQTT pour la fiche Notion et le message Slack.
+
+<figure style="margin: 1.5rem 0;">
+  <div style="display: grid; grid-template-columns: 1.3333fr 1.3333fr 0.75fr; gap: 0.75rem; align-items: start;">
+    <img data-lightbox-sans-legende src="/images/mangeoire-oiseau-connectee/mangeoire-murale-camera-reolink-face.webp" alt="Vue de face de la mangeoire murale grise remplie de graines, avec son perchoir en bois, et la caméra Reolink Lumus Pro blanche fixée au mur juste à gauche, sous le bord du toit de la mangeoire" width="1200" height="900" loading="lazy" decoding="async" style="width: 100%; height: auto; margin: 0; border-radius: 8px;" />
+    <img data-lightbox-sans-legende src="/images/mangeoire-oiseau-connectee/camera-reolink-support-cable-mangeoire.webp" alt="Vue de trois quarts : la caméra Reolink blanche sur son support mural, contre le toit de la mangeoire, et son câble qui entre dans la paroi de la cabane par un trou" width="1200" height="900" loading="lazy" decoding="async" style="width: 100%; height: auto; margin: 0; border-radius: 8px;" />
+    <img data-lightbox-sans-legende src="/images/mangeoire-oiseau-connectee/camera-reolink-profil-perchoir.webp" alt="Vue de profil le long de la paroi : la caméra Reolink de dos sur son support, contre le toit de la mangeoire, au-dessus du plateau et du perchoir" width="900" height="1200" loading="lazy" decoding="async" style="width: 100%; height: auto; margin: 0; border-radius: 8px;" />
+  </div>
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">La caméra fixée au mur à gauche de la mangeoire, tournée vers le perchoir : de face, de trois quarts avec son câble qui entre dans la cabane par un trou percé dans la paroi, et de profil.</figcaption>
+</figure>
 
 <div class="callout callout--tip">
   <p class="callout__title">Conseil : pas besoin de carte microSD</p>
@@ -249,11 +261,11 @@ Je ne suis pas le seul dans ce cas : sur r/reolinkcam, un utilisateur qui a ins
 Petit bricolage à prévoir : la Lumus Pro n'a aucun système d'accroche pour une lentille. La mienne tient devant l'objectif avec de l'adhésif double face.
 
 <figure style="margin: 1.5rem 0;">
-  <div style="display: grid; grid-template-columns: 1.3333fr 0.75fr; gap: 0.75rem; align-items: start;">
-    <img data-lightbox-sans-legende src="/images/mangeoire-oiseau-connectee/camera-reolink-lentille-sous-toit.webp" alt="Vue de biais sous l'auvent de la cabane : la caméra Reolink Lumus Pro avec la lentille de rapprochement devant l'objectif, juste sous le toit de la mangeoire" width="960" height="720" loading="lazy" decoding="async" style="width: 100%; height: auto; margin: 0; border-radius: 8px;" />
-    <img data-lightbox-sans-legende src="/images/mangeoire-oiseau-connectee/camera-reolink-cote-mangeoire.webp" alt="Vue de trois quarts de la mangeoire contre la cabane : la caméra blanche sur son support mural, collée au bord du toit de la mangeoire, tournée vers le perchoir" width="720" height="960" loading="lazy" decoding="async" style="width: 100%; height: auto; margin: 0; border-radius: 8px;" />
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; align-items: start;">
+    <img data-lightbox-sans-legende src="/images/mangeoire-oiseau-connectee/camera-reolink-lentille-rapprochement.webp" alt="Gros plan sous le toit de la mangeoire : la face noire de la caméra Reolink 4K avec la lentille de rapprochement devant l'objectif, au-dessus du plateau de graines et du perchoir" width="1200" height="900" loading="lazy" decoding="async" style="width: 100%; height: auto; margin: 0; border-radius: 8px;" />
+    <img data-lightbox-sans-legende src="/images/mangeoire-oiseau-connectee/camera-reolink-sous-toit-mangeoire.webp" alt="Vue de biais depuis la gauche : la caméra Reolink glissée sous le bord du toit de la mangeoire, tournée vers le plateau et le perchoir" width="1200" height="900" loading="lazy" decoding="async" style="width: 100%; height: auto; margin: 0; border-radius: 8px;" />
   </div>
-  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">La caméra de près : la lentille de rapprochement devant l'objectif (à gauche), et sa place contre le toit de la mangeoire (à droite).</figcaption>
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">La caméra de près : la lentille de rapprochement devant l'objectif (à gauche), et la caméra glissée sous le bord du toit de la mangeoire (à droite).</figcaption>
 </figure>
 
 ### Le stockage des vidéos
@@ -282,7 +294,7 @@ La vidéo n'est plus compressée qu'une fois au lieu de deux. Elle est gardée e
 
 Autre effet : avec un débit plafonné à 4096 kbit/s, une minute d'oiseau pèse au plus 30 Mo environ, quatre fois moins qu'avec mon ancien réglage en 1080p.
 
-<YouTube id="POPyKWqNrHA" title="Mésange charbonnière qui trie les graines sur le plateau de la mangeoire connectée pendant plus de deux minutes" caption="Une mésange charbonnière reste 2 min 34 sur le plateau : la visite entière enregistrée par Frigate avec ces réglages, en 1440p et 15 images/s (80 Mo)." poster="/images/mangeoire-oiseau-connectee/video-mesange-charbonniere-mangeoire-apercu.webp" />
+<YouTube id="POPyKWqNrHA" title="Mésange charbonnière qui trie les graines sur le plateau de la mangeoire connectée pendant plus de deux minutes" caption="Une mésange charbonnière reste 2 min 34 sur le plateau : la visite entière enregistrée par Frigate avec ces réglages, en 1440p et 15 images/s (80 Mo)." poster="/images/mangeoire-oiseau-connectee/video-mesange-charbonniere-mangeoire-apercu.webp" />
 
 ### La reconnaissance des espèces
 
