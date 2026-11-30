@@ -170,6 +170,9 @@ if (translationUrl) {
 				height: 100%;
 				object-fit: cover;
 				z-index: 1;
+				/* Flou léger : le texte de l'image ne concurrence plus le titre */
+				filter: blur(6px);
+				transform: scale(1.06);
 			}
 
 			.hero-overlay {
@@ -180,8 +183,8 @@ if (translationUrl) {
 				height: 100%;
 				background: linear-gradient(
 					180deg,
-					rgba(0, 0, 0, 0.3) 0%,
-					rgba(0, 0, 0, 0.6) 100%
+					rgba(0, 0, 0, 0.5) 0%,
+					rgba(0, 0, 0, 0.7) 100%
 				);
 				z-index: 2;
 			}
@@ -200,7 +203,7 @@ if (translationUrl) {
 				font-weight: 800;
 				margin: 0 0 1rem 0;
 				color: #ffffff;
-				text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+				text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), 0 2px 24px rgba(0, 0, 0, 0.5);
 				line-height: 1.1;
 			}
 
