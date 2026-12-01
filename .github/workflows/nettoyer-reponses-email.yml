@@ -1,0 +1,44 @@
+# Retire la citation et les liens de notification quand un lecteur répond
+# à l'e-mail de GitHub au lieu de commenter sur le site (Giscus).
+# Le nettoyage lui-même est dans .github/scripts/nettoyer_reponse_email.py.
+name: Nettoyer les réponses par e-mail
+
+on:
+  discussion_comment:
+    types: [created]
+  # Lancement à la main sur un commentaire précis (identifiant GraphQL « DC_… »)
+  workflow_dispatch:
+    inputs:
+      comment_id:
+        description: "Identifiant GraphQL du commentaire (DC_…)"
+        required: true
+
+permissions:
+  contents: read
+  discussions: write
+
+jobs:
+  nettoyer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/scripts
+
+      - name: Nettoyer le commentaire
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMENT_ID: ${{ github.event.comment.node_id || inputs.comment_id }}
+        run: |
+          body=$(gh api graphql \
+            -f query='query($id: ID!) { node(id: $id) { ... on DiscussionComment { body } } }' \
+            -f id="$COMMENT_ID" --jq .data.node.body)
+          propre=$(printf '%s' "$body" | python3 .github/scripts/nettoyer_reponse_email.py)
+          if [ -z "$propre" ]; then
+            echo "Rien à nettoyer."
+            exit 0
+          fi
+          gh api graphql \
+            -f query='mutation($id: ID!, $body: String!) { updateDiscussionComment(input: {commentId: $id, body: $body}) { comment { lastEditedAt } } }' \
+            -f id="$COMMENT_ID" -f body="$propre"
+          echo "Commentaire nettoyé."
