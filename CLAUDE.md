@@ -127,6 +127,15 @@ Le serveur MCP Home Assistant (outils `mcp__Home_Assistant__*`) donne accès à 
 - Lecture seule par défaut. Ne jamais créer, modifier, supprimer ni déclencher quoi que ce soit dans Home Assistant (automatisations, services, alarme, serrures, caméras...) sans demande explicite de Pierre.
 - Avant d'utiliser le MCP, lire le guide de bonnes pratiques (`ha_get_skill_guide`), notamment pour les exemples d'automatisations publiés dans les articles.
 
+## Données des projets du lab (`~/Projects/Homelab`)
+
+Règle de Pierre du 30/11/2026 : le blog se travaille dans une session locale ouverte dans ce dossier, jamais depuis Homelab ni depuis une session cloud. Les projets racontés (mangeoire, télé, médiathèque...) se construisent dans `~/Projects/Homelab`, qui garde les faits.
+
+- Sources à lire sur place, sans les recopier dans ce dépôt : `~/Projects/Homelab/docs/journal.md` (journal daté : réglages, chiffres, incidents), `~/Projects/Homelab/docs/inventaire.md` (matériel et services), `~/Projects/home-assistant/journal-decisions.md` (côté Home Assistant). La plus récente fait foi.
+- Contexte d'ensemble et état du blog : `~/Documents/second-brain/projects/mon-blog.md` et ses captures `inbox/*-mon-blog-*`. Idées et avancement des articles : page Notion « Idées d'articles du blog » (Perso).
+- Lecture seule : ne rien modifier dans Homelab depuis cette session. Un chiffre absent du journal se demande à Pierre.
+- Ces journaux contiennent des IP, des chemins de machines et parfois des URL `rtsp://` : ne jamais les reprendre dans un article ni dans un commit (voir « Confidentialité »).
+
 ## Confidentialité (le dépôt et le site sont publics)
 
 Ne jamais publier, dans un article ou dans un commit :
