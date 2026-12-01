@@ -10,7 +10,8 @@ const MESSAGE_MAX = 5000;
 const t = {
 	fr: {
 		topicLegend: 'De quoi voulez-vous parler ?',
-		topics: ['Question sur un article', 'Aide sur mon installation', "Idée d'article", 'Autre chose'],
+		topics: ['Question sur un article', 'Aide sur mon installation', "Idée d'article", 'Proposition de marque', 'Autre chose'],
+		brandTopic: 'Proposition de marque',
 		name: 'Nom',
 		namePlaceholder: 'Facultatif',
 		email: 'E-mail',
@@ -32,7 +33,8 @@ const t = {
 	},
 	en: {
 		topicLegend: 'What would you like to talk about?',
-		topics: ['Question about an article', 'Help with my setup', 'Article idea', 'Something else'],
+		topics: ['Question about an article', 'Help with my setup', 'Article idea', 'Brand proposal', 'Something else'],
+		brandTopic: 'Brand proposal',
 		name: 'Name',
 		namePlaceholder: 'Optional',
 		email: 'Email',
@@ -58,6 +60,9 @@ const t = {
 const status = Astro.url.searchParams.get('status');
 const sent = status === 'ok';
 const initialAlert = status === 'invalid' || status === 'error' ? t[status] : '';
+
+// Lien de la page marques (/collaborer/ ou /en/work-with-me/) : sujet coché d'avance.
+const brandPreset = Astro.url.searchParams.get('sujet') === 'marque' || Astro.url.searchParams.get('topic') === 'brand';
 ---
 
 <div class="contact-card" id="contact-form">
@@ -84,7 +89,7 @@ const initialAlert = status === 'invalid' || status === 'error' ? t[status] : ''
 			<div class="chips">
 				{t.topics.map((topic) => (
 					<label class="chip">
-						<input type="radio" name="subject" value={topic} />
+						<input type="radio" name="subject" value={topic} checked={brandPreset && topic === t.brandTopic} />
 						<span>{topic}</span>
 					</label>
 				))}

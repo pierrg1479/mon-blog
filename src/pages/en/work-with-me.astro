@@ -1,0 +1,208 @@
+---
+export const prerender = true;
+
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseHead from '../../components/BaseHead.astro';
+import HeaderEn from '../../components/HeaderEn.astro';
+import FooterEn from '../../components/FooterEn.astro';
+import '../../styles/global.css';
+import '../../styles/about.css';
+
+const siteUrl = Astro.site?.href ?? Astro.url.origin;
+const alternates = [
+	{ hreflang: 'en', href: new URL('/en/work-with-me/', siteUrl).href },
+	{ hreflang: 'fr', href: new URL('/collaborer/', siteUrl).href },
+];
+
+// Published tests shown as examples, in display order
+const exampleIds = [
+	'tado-review-2-years-gas-savings',
+	'smart-bird-feeder-camera',
+	'smart-plugs-savings-automations',
+];
+const posts = await getCollection('blogEn', ({ id, data }) => exampleIds.includes(id) && data.draft !== true && data.unlisted !== true);
+const examples = exampleIds
+	.map((id) => posts.find((post) => post.id === id))
+	.filter((post) => post !== undefined);
+
+const contactHref = '/en/contact/?topic=brand#contact-form';
+const youtubeHref = 'https://www.youtube.com/@the-optimization-guy';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title="Smart home product testing | The Optimization Guy"
+			description="Send a smart home product to be tested in a real Home Assistant setup: long-term use, independent review, article in English and French."
+			alternates={alternates}
+		/>
+	</head>
+	<body>
+		<HeaderEn langHref="/collaborer/" />
+		<main class="about">
+			<section class="about-hero">
+				<div class="about-hero__text">
+					<p class="about-eyebrow">Brands</p>
+					<h1>Get your product tested</h1>
+					<p class="about-hero__name">A passion blog, tests in a real home</p>
+					<p class="about-hero__lead">
+						The Optimization Guy is a passion blog first. I write about the smart home projects I run at home with Home Assistant: what works, what works less well, with real numbers.
+					</p>
+					<p>
+						If your product fits one of these projects, I can test it. On one condition: the article stays mine.
+					</p>
+					<div class="about-actions">
+						<a class="about-btn about-btn--primary" href={contactHref}>Suggest a product</a>
+						<a class="about-btn about-btn--ghost" href="/en/blog/tado-review-2-years-gas-savings/">Read a two-year review</a>
+					</div>
+				</div>
+				<figure class="about-hero__media">
+					<img
+						src="/images/mangeoire-oiseau-connectee/mangeoire-murale-camera-reolink-face.webp"
+						alt="Grey wall-mounted bird feeder filled with seeds, with the white Reolink Lumus Pro camera mounted right next to it for the smart bird feeder project"
+						width="1200"
+						height="900"
+						class="no-lightbox"
+					/>
+				</figure>
+			</section>
+
+			<section class="about-section" id="method">
+				<h2><span class="about-icon" aria-hidden="true">🔬</span>How I test</h2>
+				<div class="about-grid about-grid--3">
+					<article class="about-card">
+						<span class="about-icon" aria-hidden="true">🏠</span>
+						<h3>In a real home</h3>
+						<p>
+							The product is installed at my place, connected to Home Assistant and used every day, not just unboxed. If the people I live with don't take to it, I say so too.
+						</p>
+					</article>
+					<article class="about-card">
+						<span class="about-icon" aria-hidden="true">⏳</span>
+						<h3>Over time</h3>
+						<p>
+							I write once the project is finished and proven, not when the parcel arrives. My Tado review, for example, came out after two years of use.
+						</p>
+					</article>
+					<article class="about-card">
+						<span class="about-icon" aria-hidden="true">📊</span>
+						<h3>With numbers</h3>
+						<p>
+							Energy use, savings, settings, screenshots and YAML code: readers can rebuild at home what I built at mine.
+						</p>
+					</article>
+				</div>
+			</section>
+
+			<section class="about-section" id="charter">
+				<h2><span class="about-icon" aria-hidden="true">🤝</span>My testing charter</h2>
+				<p class="about-section__intro">
+					These rules apply to every product I receive. They protect readers, and they are what makes the test worth something to you.
+				</p>
+				<div class="about-card">
+					<ul class="about-list">
+						<li>I only test what serves a project I'm running, or would have run anyway.</li>
+						<li>My opinion stays independent: the brand does not review the article before it goes live. Factual errors that are pointed out get fixed.</li>
+						<li>Any flaw I find gets published, even on a free product.</li>
+						<li>No imposed deadline: the article comes out when the test is done.</li>
+						<li>I don't publish text supplied by the brand.</li>
+						<li>A free product is clearly disclosed, at the top of the article and in the video.</li>
+					</ul>
+				</div>
+			</section>
+
+			<section class="about-section" id="output">
+				<h2><span class="about-icon" aria-hidden="true">📝</span>What the test produces</h2>
+				<div class="about-grid about-grid--2">
+					<div class="about-card about-card--compact">
+						<span class="about-icon" aria-hidden="true">🌍</span>
+						<h3>An article in English and French</h3>
+						<p>Every article exists in both languages, adapted to each audience: units, prices, search terms.</p>
+					</div>
+					<div class="about-card about-card--compact">
+						<span class="about-icon" aria-hidden="true">🔌</span>
+						<h3>The Home Assistant integration, documented</h3>
+						<p>How to connect the product, what it exposes, and the automations that actually run in my home.</p>
+					</div>
+					<div class="about-card about-card--compact">
+						<span class="about-icon" aria-hidden="true">🎬</span>
+						<h3>A video when the product lends itself to it</h3>
+						<p>On <a href={youtubeHref} target="_blank" rel="noopener noreferrer">the blog's YouTube channel</a>, pointing back to the article.</p>
+					</div>
+					<div class="about-card about-card--compact">
+						<span class="about-icon" aria-hidden="true">🔁</span>
+						<h3>Follow-up over time</h3>
+						<p>I update articles once I have hindsight: new data, flaws that showed up, settings I changed.</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="about-section" id="topics">
+				<h2><span class="about-icon" aria-hidden="true">🧩</span>What I'm interested in</h2>
+				<p class="about-section__intro">Products that have a place in a home run by Home Assistant:</p>
+				<ul class="about-chips about-chips--plus">
+					<li>heating and energy</li>
+					<li>Zigbee sensors</li>
+					<li>plugs and lighting</li>
+					<li>cameras and outdoors</li>
+					<li>networking, NAS and storage</li>
+					<li>wall displays and tablets</li>
+					<li>garden and birds</li>
+				</ul>
+			</section>
+
+			{examples.length > 0 && (
+				<section class="about-section" id="examples">
+					<h2><span class="about-icon" aria-hidden="true">📚</span>Tests already published</h2>
+					<p class="about-section__intro">Three examples of what a test looks like on this blog.</p>
+					<div class="about-grid about-grid--3">
+						{examples.map((post) => (
+							<a class="about-card about-card-link" href={`/en/blog/${post.id}/`}>
+								{post.data.heroImage && (
+									<Image src={post.data.heroImage} alt="" width={480} height={270} class="no-lightbox" />
+								)}
+								<div class="about-card-link__body">
+									<h3>{post.data.h1 ?? post.data.title}</h3>
+									<p>{post.data.description}</p>
+									<p class="about-card-link__more" aria-hidden="true">Read the article →</p>
+								</div>
+							</a>
+						))}
+					</div>
+				</section>
+			)}
+
+			<section class="about-cta">
+				<img src="/hannibal-cercle.png" alt="" width="72" height="72" class="about-cta__avatar no-lightbox" />
+				<div>
+					<h2>Got a product to suggest?</h2>
+					<p>Tell me about the product and the project where it could fit. I'll reply with up-to-date audience figures.</p>
+				</div>
+				<div class="about-cta__actions">
+					<a class="about-btn about-btn--primary" href={contactHref}>Suggest a product</a>
+				</div>
+			</section>
+		</main>
+		<FooterEn />
+
+		<!-- Google Tag Manager - Deferred loading for better performance -->
+		<script is:inline>
+			const loadGTM = () => {
+				const gtmScript = document.createElement('script');
+				gtmScript.async = true;
+				gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PTBBTWQV';
+				document.head.appendChild(gtmScript);
+				window.dataLayer = window.dataLayer || [];
+				window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+			};
+			if ('requestIdleCallback' in window) {
+				requestIdleCallback(loadGTM, { timeout: 3000 });
+			} else {
+				setTimeout(loadGTM, 2000);
+			}
+		</script>
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PTBBTWQV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+	</body>
+</html>

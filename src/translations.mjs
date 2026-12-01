@@ -23,6 +23,7 @@ export const frToEnPaths = {
 	'/about/': '/en/about/',
 	'/contact/': '/en/contact/',
 	'/mon-materiel/': '/en/my-equipment/',
+	'/collaborer/': '/en/work-with-me/',
 	...Object.fromEntries(
 		Object.entries(frToEnSlugMap).map(([fr, en]) => [`/blog/${fr}/`, `/en/blog/${en}/`])
 	),
