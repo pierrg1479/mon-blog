@@ -3,6 +3,7 @@ h1: 'Wall-Mounted Home Assistant Tablet: My Complete Setup'
 title: 'Wall-Mounted Home Assistant Tablet DIY: My Complete 2026 Guide'
 description: 'How I turned a Xiaomi Redmi Pad SE 11" into a permanent wall-mounted smart home dashboard with Fully Kiosk Browser: hidden cable, battery preservation, automatic wake-up. My honest take after several weeks.'
 pubDate: 'Jun 25 2026'
+updatedDate: 'Dec 01 2026'
 heroImage: '../../assets/hero-tablette-murale-interphone.jpg'
 heroAlt: 'Xiaomi Redmi Pad SE 11" tablet in its black wall mount, next to the Philips intercom screen, showing the Home Assistant dashboard'
 author:
@@ -241,7 +242,33 @@ I initially tried a different approach: a double tap on the screen to wake it. S
 
 ## Step 6: The Home Assistant Dashboard
 
-I created two dashboards in Home Assistant: one for the wall tablet, one for mobile. The tablet dashboard is organised into 5 views accessible via tabs.
+<div class="callout callout--important">
+  <p class="callout__title">December 2026 update: a redesigned tablet dashboard</p>
+  <p class="callout__content">The dashboard described below is the first version. I rebuilt it with one goal: see the state of the house at a glance, without scrolling, and only show what needs action.</p>
+  <ul class="callout__content">
+    <li><strong>One screen, no scrolling.</strong> The home view fits in three columns on the Redmi Pad SE in landscape: time, weather and calendar on the left, blinds and access in the middle, alarm and reminders on the right. The Home Assistant header is hidden with <a href="https://github.com/NemesisRE/kiosk-mode">Kiosk Mode</a> (installed through HACS), and navigation fits in a small bar at the top right.</li>
+    <li><strong>A "to do" area instead of permanent blocks.</strong> The first version showed all four bin collections all the time. Now a card only appears when something needs doing: bins to put out (the day before and the morning of collection), mail in the letterbox, an open window, the e-bike to charge, a jammed lock. Tapping the card hides it once it's done. When everything is fine, a single green line is left: "nothing to report".</li>
+    <li><strong>Alerts only when needed.</strong> Strong wind, snow or ice risk, poor living room air: no alert, no chip. The street camera follows the same logic: the live feed only shows when it detects someone or when someone is using the tablet. The rest of the time it's a "quiet" card. That keeps the screen calm and saves the camera's battery.</li>
+    <li><strong>Visual feedback on every tap.</strong> Before, nothing showed that a tap on "close all" had registered, so I kept tapping. Now the button turns blue and shows the time the command was sent, and a second tap while it runs is ignored.</li>
+    <li><strong>One colour code everywhere.</strong> Green when everything is in order, orange for something worth a look (an open window), red for a real problem (garage open, jammed lock).</li>
+    <li><strong>Secondary controls leave the home view.</strong> Appliances, outdoor lighting, air quality, garage and office move to a Utilities view. The dashboard now has six views: Home, Cameras, Music, Heating, Robots and Utilities.</li>
+  </ul>
+  <p class="callout__content">The phone dashboard follows the same approach.</p>
+</div>
+
+<figure>
+  <img src="/images/tablette-murale/dashboard-tablette-accueil.webp" alt="Home view of the dark-themed Home Assistant wall tablet dashboard: time, 5-day weather, blurred calendar, blinds, locks, garage, gate, alarm, street camera and a reminders area showing nothing to report" width="1474" height="920" loading="lazy" style="width: 100%; height: auto; border-radius: 8px;" />
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">The new home view fits on a single screen. On the right, the reminders area shrinks to one green line when nothing needs doing. Calendar and first names blurred.</figcaption>
+</figure>
+
+<figure>
+  <img src="/images/tablette-murale/dashboard-tablette-utilitaires.webp" alt="Utilities view of the Home Assistant tablet dashboard: appliances, safety, indoor devices, outdoor lighting, rain, living room air quality, garage, office and home lab power use" width="1474" height="920" loading="lazy" style="width: 100%; height: auto; border-radius: 8px;" />
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">The Utilities view groups everything that doesn't need to be on the home screen: appliances, outdoor lighting, air quality, garage and office. First names blurred.</figcaption>
+</figure>
+
+### The First Version of the Dashboard
+
+I created two dashboards in Home Assistant: one for the wall tablet, one for mobile. In its first version, the tablet dashboard was organised into 5 views accessible via tabs.
 
 **Home View**: the main view, the one you see walking past. At the top, a chips bar permanently shows the time, active house mode, local weather, living room temperature, air quality index, wind speed and sunrise/sunset times. Below: household member presence, house mode selector, Somfy alarm, blinds (living room, kitchen, entrance), multi-day weather forecast, a street camera preview, gate and garage door controls, entrance and service door locks, and a bin collection block showing upcoming pickups (general waste, recycling, garden waste, bulky items).
 
@@ -255,12 +282,12 @@ I created two dashboards in Home Assistant: one for the wall tablet, one for mob
 
 <figure>
   <img src="/images/tablette-murale/tablette-vue-accueil.jpg" alt="Home Assistant dashboard home view on the wall tablet: security, blinds, weather forecast and gate controls" style="width: 100%; border-radius: 8px;" />
-  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Scrolled home view: alarm, security modes, blinds, 4-day forecast, gate, locks, garage door and bin collection schedule.</figcaption>
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">First version, scrolled home view: alarm, security modes, blinds, 4-day forecast, gate, locks, garage door and bin collection schedule.</figcaption>
 </figure>
 
 <figure>
   <img src="/images/tablette-murale/tablette-vue-musique.jpg" alt="Home Assistant dashboard music view: active Spotify control, NAD amplifier and playlist shortcuts" style="width: 100%; border-radius: 8px;" />
-  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Music view: Spotify playing (79% volume), NAD amplifier and shortcuts to frequent playlists.</figcaption>
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">First version, music view: Spotify playing (79% volume), NAD amplifier and shortcuts to frequent playlists.</figcaption>
 </figure>
 
 > **On layout**: the wall tablet format demands wide cards and generous buttons. Everything needs to be readable and tappable from around 1.5 metres away.
