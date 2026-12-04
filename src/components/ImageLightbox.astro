@@ -39,11 +39,7 @@
       link.classList.add('glightbox');
       link.setAttribute('data-gallery', 'article-images');
 
-      // Ajouter le alt comme description si disponible
-      // (sauf images marquées data-lightbox-sans-legende : photo seule une fois agrandie)
-      if (img.alt && !img.hasAttribute('data-lightbox-sans-legende')) {
-        link.setAttribute('data-glightbox', `description: ${img.alt}`);
-      }
+      // Pas de légende : une fois agrandie, la photo s'affiche seule (choix de Pierre)
 
       // Wrapper l'image
       img.parentNode.insertBefore(link, img);

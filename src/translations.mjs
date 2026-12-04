@@ -10,6 +10,7 @@ export const frToEnSlugMap = {
 	'tado-retour-2-ans-economies-gaz': 'tado-review-2-years-gas-savings',
 	'tablette-murale-home-assistant': 'wall-mounted-home-assistant-tablet',
 	'mangeoire-oiseau-connectee': 'smart-bird-feeder-camera',
+	'boite-aux-lettres-connectee-home-assistant': 'smart-mailbox-sensor-home-assistant',
 };
 
 /** Slug d'article EN → slug FR */
