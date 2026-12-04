@@ -3,7 +3,7 @@ h1: 'Wall-Mounted Home Assistant Tablet: My Complete Setup'
 title: 'Wall-Mounted Home Assistant Tablet DIY: My Complete 2026 Guide'
 description: 'How I turned a Xiaomi Redmi Pad SE 11" into a permanent wall-mounted smart home dashboard with Fully Kiosk Browser: hidden cable, battery preservation, automatic wake-up. My honest take after several weeks.'
 pubDate: 'Jun 25 2026'
-updatedDate: 'Dec 01 2026'
+updatedDate: 'Dec 04 2026'
 heroImage: '../../assets/hero-tablette-murale-interphone.jpg'
 heroAlt: 'Xiaomi Redmi Pad SE 11" tablet in its black wall mount, next to the Philips intercom screen, showing the Home Assistant dashboard'
 author:
@@ -227,6 +227,17 @@ I initially tried a different approach: a double tap on the screen to wake it. S
 
 <div class="callout callout--warning">
   <p class="callout__content">⚠️ <strong>Update:</strong> I eventually disabled front-camera motion detection. It was draining the battery too quickly, even when not actively in use. I switched to an automation triggered by a <strong>Sonoff Zigbee motion sensor</strong> placed in the hallway -- same responsiveness, negligible battery impact.</p>
+</div>
+
+<div class="callout callout--important">
+  <p class="callout__title">December 2026 update: the screen stays on and wakes on touch</p>
+  <p class="callout__content">Waking the screen on motion ended up being annoying: the tablet hangs in the hallway, people walk past it all day, and the screen kept turning on for nothing. So I stopped waking it on motion. Here is how it works now:</p>
+  <ul class="callout__content">
+    <li><strong>During the day, the screen never really turns off.</strong> After 90 seconds without a touch, the Fully Kiosk screensaver drops the brightness to 0. The dashboard stays loaded behind it.</li>
+    <li><strong>One touch wakes it up.</strong> The screen comes back instantly on a dashboard that is already loaded and up to date: no more waiting.</li>
+    <li><strong>At night and when the house is empty, the screen turns off for real.</strong> A Home Assistant automation actually switches the screen off from midnight to 6:30 am, 5 minutes after the last person leaves (based on <code>zone.home</code>), and in Vacation mode. It turns back on at 6:30 am or when someone gets home, and Home Assistant then reloads the Fully Kiosk start page so the dashboard starts fresh.</li>
+  </ul>
+  <p class="callout__content">In daily use, this is the version I like best: no more screen lighting up every time someone walks by, and an instant response when I need it. The trade-off, measured in Home Assistant, is battery life. With the screen on and the screensaver at brightness 0, the tablet loses 5 to 7% per hour during the day. Over a full week (late November 2026), the average off the charger is about 4% per hour, versus about 1% per hour in late June 2026 with the Sonoff sensor. So the tablet goes back on its smart plug almost twice a day, instead of once every two and a half days.</p>
 </div>
 
 <AffiliateInline

@@ -3,7 +3,7 @@ h1: 'Tablette murale Home Assistant : mon installation complète'
 title: 'Tablette murale Home Assistant DIY : mon guide complet 2026'
 description: 'Comment transformer une Xiaomi Redmi Pad SE 11" en dashboard domotique mural avec Fully Kiosk Browser : câble encastré, batterie préservée, réveil automatique. Mon retour après plusieurs semaines.'
 pubDate: 'Jun 25 2026'
-updatedDate: 'Dec 01 2026'
+updatedDate: 'Dec 04 2026'
 heroImage: '../../assets/hero-tablette-murale-interphone.jpg'
 heroAlt: 'Tablette Xiaomi Redmi Pad SE 11" dans son support mural noir, à côté de l’écran d’interphone Philips, affichant le dashboard Home Assistant'
 author:
@@ -227,6 +227,17 @@ J'avais d'abord testé une autre approche : un double appui sur l'écran pour l'
 
 <div class="callout callout--warning">
   <p class="callout__content">⚠️ <strong>Mise à jour :</strong> J'ai finalement désactivé la détection de mouvement par caméra frontale. Elle consommait trop rapidement la batterie, même sans être utilisée activement. J'ai basculé sur une automatisation déclenchée par un <strong>capteur de mouvement Zigbee Sonoff</strong> placé dans le couloir : même réactivité, consommation batterie négligeable.</p>
+</div>
+
+<div class="callout callout--important">
+  <p class="callout__title">Mise à jour de décembre 2026 : l'écran reste allumé, il se réveille au toucher</p>
+  <p class="callout__content">L'allumage par détection de mouvement a fini par être pénible : la tablette est dans le couloir, on y passe sans arrêt, et l'écran ne cessait de se rallumer pour rien. J'ai donc arrêté de la réveiller par détection. Voici comment elle fonctionne maintenant :</p>
+  <ul class="callout__content">
+    <li><strong>En journée, l'écran ne s'éteint jamais vraiment.</strong> Après 90 secondes sans toucher, l'économiseur d'écran de Fully Kiosk baisse la luminosité à 0. Le dashboard reste chargé derrière.</li>
+    <li><strong>Un toucher suffit à le réveiller.</strong> L'écran revient aussitôt sur un dashboard déjà chargé et à jour : plus d'attente.</li>
+    <li><strong>La nuit et quand la maison est vide, l'écran s'éteint pour de bon.</strong> Une automatisation Home Assistant coupe réellement l'écran de minuit à 6 h 30, 5 minutes après le départ de la dernière personne (d'après <code>zone.home</code>) et en mode Vacances. Il se rallume à 6 h 30 ou au retour de quelqu'un, et Home Assistant recharge alors la page d'accueil de Fully Kiosk pour repartir sur un dashboard propre.</li>
+  </ul>
+  <p class="callout__content">À l'usage, c'est la version que je préfère : plus d'écran qui s'allume à chaque passage, et une réponse immédiate quand on en a besoin. La contrepartie, mesurée dans Home Assistant, c'est la batterie. Écran allumé avec l'économiseur à luminosité 0, la tablette perd 5 à 7 % par heure en journée. Sur une semaine complète (fin novembre 2026), la moyenne hors charge est d'environ 4 % par heure, contre environ 1 % par heure fin juin 2026 avec le capteur Sonoff. La tablette repasse donc sur sa prise connectée presque deux fois par jour, au lieu d'une fois tous les deux jours et demi.</p>
 </div>
 
 <AffiliateInline
