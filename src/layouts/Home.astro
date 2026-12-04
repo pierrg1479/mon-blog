@@ -18,8 +18,9 @@ const isEn = lang === 'en';
 const t = isEn
 	? {
 			title: 'The Optimization Guy | Smart Home & Home Assistant Blog',
+			h1: '👋 Smart Home Lovers!',
 			description:
-				'A smart home blog for Home Assistant enthusiasts: automation ideas, integrations, dashboards, sensors and useful hacks — optimized without the headaches.',
+				'A smart home blog for Home Assistant fans: automation ideas, integrations, dashboards, sensors and useful hacks, without the headaches.',
 			intro: [
 				'I share here what I set up at home in terms of smart home automation: automations, Home Assistant integrations, energy monitoring and daily comfort improvements.',
 				"You'll find detailed real-world use cases, ready-to-adapt code and honest feedback on what works… and what doesn't, all with one obsession: optimize without over-complicating.",
@@ -33,6 +34,7 @@ const t = isEn
 		}
 	: {
 			title: 'The Optimization Guy | Blog Domotique & Home Assistant',
+			h1: '👋 Bienvenue aux passionnés de domotique\u00a0!',
 			description:
 				"Blog domotique pour s'amuser avec Home Assistant : idées d'automatisations, intégrations, dashboards, capteurs et bidouilles utiles 🤓🏠",
 			intro: [
@@ -78,7 +80,7 @@ const alternates = isEn ? [enAlternate, frAlternate] : [frAlternate, enAlternate
 					width="96"
 					height="96"
 				/>
-				<h1>👋 Smart Home Lovers!</h1>
+				<h1>{t.h1}</h1>
 				<p>{t.intro[0]}</p>
 				<p class="intro-more">{t.intro[1]}</p>
 				<div class="intro-links">

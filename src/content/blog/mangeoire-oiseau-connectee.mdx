@@ -127,7 +127,7 @@ Le détail de chaque réglage est dans les sections suivantes : la configuratio
 La caméra filme la mangeoire en continu, Frigate repère les oiseaux dans une zone précise puis reconnaît leur espèce avec un modèle qui tourne en local. À la fin de chaque visite, n8n crée une fiche dans Notion et publie la photo et un extrait vidéo dans Slack.
 
 <figure style="margin: 1.5rem 0;">
-  <img data-lightbox-sans-legende src="/images/mangeoire-oiseau-connectee/schema-mangeoire-connectee.webp" alt="Schéma de la mangeoire connectée : la caméra Reolink du jardin envoie deux flux au hub Reolink ; Frigate, sur le mini PC, repère l'oiseau, enregistre et reconnaît l'espèce en local, puis publie la fin de visite en MQTT sur Mosquitto, hébergé par le Home Assistant Green ; n8n, sur le mini PC, crée la fiche Notion et publie la visite dans Slack, et prépare le bilan du mois à partir des fiches Notion" style="display: block; width: 100%; max-width: 650px; margin: 0 auto; border-radius: 8px;" />
+  <img data-lightbox-sans-legende src="/images/mangeoire-oiseau-connectee/schema-mangeoire-connectee.webp" width="1297" height="2000" alt="Schéma de la mangeoire connectée : la caméra Reolink du jardin envoie deux flux au hub Reolink ; Frigate, sur le mini PC, repère l'oiseau, enregistre et reconnaît l'espèce en local, puis publie la fin de visite en MQTT sur Mosquitto, hébergé par le Home Assistant Green ; n8n, sur le mini PC, crée la fiche Notion et publie la visite dans Slack, et prépare le bilan du mois à partir des fiches Notion" style="display: block; width: 100%; max-width: 650px; margin: 0 auto; border-radius: 8px;" />
   <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">De la caméra au message Slack : aucune image ne sort de la maison pour l'identification.</figcaption>
 </figure>
 
@@ -145,7 +145,7 @@ Le trajet d'une visite, étape par étape :
 Trois réglages font toute la différence : une zone qui couvre la mangeoire et le perchoir, un masque sur ce qui bouge autour (arbres, romarin), et un seuil de détection un peu abaissé pour les petits oiseaux : 0,65 au lieu de 0,7 par défaut. Le premier seuil, à 0,5, reste à sa valeur par défaut.
 
 <figure style="margin: 1.5rem 0;">
-  <img src="/images/mangeoire-oiseau-connectee/frigate-zone-masque-mangeoire.webp" alt="Image de la caméra de la mangeoire dans Frigate : un rouge-gorge sur le plateau de graines, la zone de détection en vert autour du plateau et du perchoir, le masque de mouvement hachuré en rouge sur les arbres et le romarin à droite" style="width: 100%; border-radius: 8px;" />
+  <img src="/images/mangeoire-oiseau-connectee/frigate-zone-masque-mangeoire.webp" width="1280" height="720" alt="Image de la caméra de la mangeoire dans Frigate : un rouge-gorge sur le plateau de graines, la zone de détection en vert autour du plateau et du perchoir, le masque de mouvement hachuré en rouge sur les arbres et le romarin à droite" style="width: 100%; border-radius: 8px;" />
   <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">La zone de détection en vert couvre le plateau et le perchoir. Le masque hachuré en rouge fait ignorer à Frigate les arbres et le romarin qui bougent avec le vent.</figcaption>
 </figure>
 
@@ -154,14 +154,14 @@ Un piège que j'ai rencontré avec Frigate 0.17, avant de passer à la 0.18 : l
 Reste à activer la reconnaissance des espèces. Dans Frigate, elle se trouve dans Paramètres > Enrichissements > Classification d'objets, bloc « Bird classification config » : un interrupteur à activer, et le score minimum, à 0,9 par défaut. Il faut une connexion internet une seule fois, pour télécharger le modèle.
 
 <figure style="margin: 1.5rem 0;">
-  <img src="/images/mangeoire-oiseau-connectee/frigate-activer-classification-oiseaux.webp" alt="Page Paramètres de Frigate, rubrique Enrichissements, Classification d'objets : le bloc Bird classification config déplié, avec l'interrupteur Bird classification activé et le score minimum à 0,9" style="width: 100%; border-radius: 8px;" />
+  <img src="/images/mangeoire-oiseau-connectee/frigate-activer-classification-oiseaux.webp" width="918" height="437" alt="Page Paramètres de Frigate, rubrique Enrichissements, Classification d'objets : le bloc Bird classification config déplié, avec l'interrupteur Bird classification activé et le score minimum à 0,9" style="width: 100%; border-radius: 8px;" />
   <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">La reconnaissance des espèces s'active dans Paramètres > Enrichissements > Classification d'objets. J'ai gardé le score minimum par défaut, 0,9.</figcaption>
 </figure>
 
 Une fois la classification activée, l'Explorer de Frigate affiche pour chaque oiseau suivi l'espèce trouvée par le modèle, avec les étapes de sa visite.
 
 <figure style="margin: 1.5rem 0;">
-  <img src="/images/mangeoire-oiseau-connectee/frigate-espece-reconnue-explorer.webp" alt="Fenêtre Détails de l'objet suivi dans l'Explorer de Frigate : l'oiseau sur le perchoir de la mangeoire, et à droite l'espèce European Robin avec les étapes de la visite (détection, entrée dans la zone autour_mangeoire, sortie) et leurs scores, de 96 à 99 %" style="display: block; width: 100%; max-width: 989px; margin: 0 auto; border-radius: 8px;" />
+  <img src="/images/mangeoire-oiseau-connectee/frigate-espece-reconnue-explorer.webp" width="989" height="606" alt="Fenêtre Détails de l'objet suivi dans l'Explorer de Frigate : l'oiseau sur le perchoir de la mangeoire, et à droite l'espèce European Robin avec les étapes de la visite (détection, entrée dans la zone autour_mangeoire, sortie) et leurs scores, de 96 à 99 %" style="display: block; width: 100%; max-width: 989px; margin: 0 auto; border-radius: 8px;" />
   <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Une visite dans l'Explorer de Frigate : en tête, l'espèce trouvée par le modèle (European Robin, le nom anglais du rouge-gorge familier), puis l'arrivée de l'oiseau, son entrée dans la zone de la mangeoire et sa sortie, chacune avec son score de détection.</figcaption>
 </figure>
 
@@ -177,14 +177,14 @@ Pour chaque visite retenue, le workflow :
 4. publie dans Slack un message court, la photo, l'extrait et un bouton vers la visite entière dans Frigate.
 
 <figure style="margin: 1.5rem 0;">
-  <img src="/images/mangeoire-oiseau-connectee/message-slack-rougegorge.webp" alt="Message Slack d'une visite de rouge-gorge familier : nom de l'espèce, lien vers la fiche Notion, bouton vers la visite entière dans Frigate, extrait vidéo de 17 secondes et photo du rouge-gorge sur le perchoir encadrée par la détection bird à 98 %" style="display: block; width: 100%; max-width: 796px; margin: 0 auto; border-radius: 8px;" />
+  <img src="/images/mangeoire-oiseau-connectee/message-slack-rougegorge.webp" width="1592" height="886" alt="Message Slack d'une visite de rouge-gorge familier : nom de l'espèce, lien vers la fiche Notion, bouton vers la visite entière dans Frigate, extrait vidéo de 17 secondes et photo du rouge-gorge sur le perchoir encadrée par la détection bird à 98 %" style="display: block; width: 100%; max-width: 796px; margin: 0 auto; border-radius: 8px;" />
   <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Une visite telle qu'elle arrive dans Slack : un extrait court, la photo de Frigate et le bouton vers la visite entière. Le cadre « bird 98 % » est la détection de l'oiseau ; l'espèce, rouge-gorge familier, vient ensuite du modèle de classification.</figcaption>
 </figure>
 
 Les noms d'oiseaux s'affichent en français. Frigate ne donne que le nom anglais, donc n8n le convertit avec une table qui couvre les 964 espèces du modèle, et refuse de produire le workflow si un nom manque.
 
 <figure style="margin: 1.5rem 0;">
-  <img src="/images/mangeoire-oiseau-connectee/base-notion-oiseaux.webp" alt="Base Notion « Oiseaux de la mangeoire » : une ligne par visite avec l'espèce (surtout des rouge-gorges familiers, une mésange bleue, une mésange charbonnière), les liens vers l'extrait Slack et la visite Frigate, la confiance et la date" style="width: 100%; border-radius: 8px;" />
+  <img src="/images/mangeoire-oiseau-connectee/base-notion-oiseaux.webp" width="2000" height="1143" alt="Base Notion « Oiseaux de la mangeoire » : une ligne par visite avec l'espèce (surtout des rouge-gorges familiers, une mésange bleue, une mésange charbonnière), les liens vers l'extrait Slack et la visite Frigate, la confiance et la date" style="width: 100%; border-radius: 8px;" />
   <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">La base Notion remplie par n8n : une fiche par visite, avec l'espèce, l'extrait Slack, le lien vers la visite entière dans Frigate, la confiance et la date. Les liens sont floutés.</figcaption>
 </figure>
 
@@ -193,12 +193,12 @@ Les noms d'oiseaux s'affichent en français. Frigate ne donne que le nom anglais
 Le dernier jour du mois à 21 h 30, un second workflow lit la base Notion et publie un bilan dans un canal Slack dédié : le nombre de passages et d'espèces, le classement, l'heure de pointe, le premier et le dernier oiseau de la journée, un graphique des heures de visite et la photo de l'oiseau rare du mois. Le graphique est dessiné directement dans n8n, sans service extérieur.
 
 <figure style="margin: 1.5rem 0;">
-  <img src="/images/mangeoire-oiseau-connectee/bilan-mois-slack.webp" alt="Bilan du mois de novembre dans Slack : 146 passages de 5 espèces en 11 jours de visite, classement avec le rouge-gorge familier en tête à 68 %, heure de pointe entre 8 h et 9 h, premier et dernier oiseau de la journée" style="display: block; width: 100%; max-width: 660px; margin: 0 auto; border-radius: 8px;" />
+  <img src="/images/mangeoire-oiseau-connectee/bilan-mois-slack.webp" width="660" height="718" alt="Bilan du mois de novembre dans Slack : 146 passages de 5 espèces en 11 jours de visite, classement avec le rouge-gorge familier en tête à 68 %, heure de pointe entre 8 h et 9 h, premier et dernier oiseau de la journée" style="display: block; width: 100%; max-width: 660px; margin: 0 auto; border-radius: 8px;" />
   <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Le bilan du mois dans Slack, ici en version d'essai : 146 passages de 5 espèces en 11 jours, le rouge-gorge en tête avec 68 % des passages.</figcaption>
 </figure>
 
 <figure style="margin: 1.5rem 0;">
-  <img src="/images/mangeoire-oiseau-connectee/bilan-mois-graphique-heures-oiseau-rare.webp" alt="Graphique des heures de visite des oiseaux, avec un pic de 1,6 passage par jour entre 8 h et 9 h, suivi de la photo du pigeon biset, oiseau rare du mois vu une seule fois" style="display: block; width: 100%; max-width: 845px; margin: 0 auto; border-radius: 8px;" />
+  <img src="/images/mangeoire-oiseau-connectee/bilan-mois-graphique-heures-oiseau-rare.webp" width="845" height="732" alt="Graphique des heures de visite des oiseaux, avec un pic de 1,6 passage par jour entre 8 h et 9 h, suivi de la photo du pigeon biset, oiseau rare du mois vu une seule fois" style="display: block; width: 100%; max-width: 845px; margin: 0 auto; border-radius: 8px;" />
   <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">La suite du bilan : le graphique des heures de visite, dessiné par n8n, puis l'oiseau rare du mois avec le lien vers sa visite dans Frigate.</figcaption>
 </figure>
 

@@ -36,6 +36,11 @@ function withHreflang(item) {
 
 export default defineConfig({
   site,
+  // Anciennes adresses de l'article tablette EN, encore connues de Google (404 relevées par le crawl du 04/12/2026)
+  redirects: {
+    '/en/blog/wall-mounted-home-wall-tablet/': { status: 301, destination: '/en/blog/wall-mounted-home-assistant-tablet/' },
+    '/en/blog/wall-mounted-tablet-dashboard-home-assistant/': { status: 301, destination: '/en/blog/wall-mounted-home-assistant-tablet/' },
+  },
   integrations: [
     mdx(),
     sitemap({
