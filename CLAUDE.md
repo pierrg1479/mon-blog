@@ -119,6 +119,15 @@ Même principe que Guibolles. Tout est généré au build : un nouvel article pu
 - **`llms.txt`** : `src/pages/llms.txt.ts`, articles FR et EN avec leur `description`, puis les pages.
 - **`robots.txt`** : `public/robots.txt`, tout ouvert avec le lien vers le sitemap. Une page à exclure de l'index ne passe jamais par un `Disallow`, qui empêcherait Google de lire le `noindex`. Page du site : l'ajouter à `src/noindex-pages.mjs` (balise robots « noindex, follow », hors sitemap, hors `llms.txt`, sans `.md` ; elle reste dans le menu), comme la page matériel FR et EN depuis le 04/12/2026 (demande de Pierre). Page sans `BaseHead` : en-tête `X-Robots-Tag` dans `vercel.json` (cas de `/admin/`).
 
+## Relevé des visites des robots (`middleware.ts`)
+
+Depuis le 04/12/2026 : `middleware.ts` (Vercel Routing Middleware, à la racine) note chaque visite d'un robot (moteur, IA, outil SEO, script) dans la base Upstash « robots-blog », relue chaque nuit par le crawler SEO du lab avec une clé en lecture seule. Les visiteurs humains ne sont jamais notés.
+
+- Le format des lignes est un contrat avec le relevé, décrit en tête du fichier et dans `~/Projects/Homelab/lxc/104-seo/logs/LISEZMOI.md` : ne pas le changer d'un seul côté.
+- Le middleware tourne avant le cache sur chaque page vue, humains compris, et dans la région des fonctions. D'où `"regions": ["cdg1"]` dans `vercel.json` : en `iad1` (défaut), il ajoutait environ 100 ms à chaque page vue depuis la France (mesuré sur préversion le 04/12). Ne pas retirer ce réglage sans retirer le middleware.
+- Le `matcher` exclut images, polices, CSS, JS et `_astro/` (quota d'appels de l'offre gratuite). Un nouveau dossier de fichiers statiques s'y ajoute.
+- Arrêter la collecte : supprimer `middleware.ts`. Aucune clé dans le dépôt : `KV_REST_API_URL` et `KV_REST_API_TOKEN` restent chez Vercel.
+
 ## Home Assistant (MCP)
 
 Le serveur MCP Home Assistant (outils `mcp__Home_Assistant__*`) donne accès à l'installation réelle de Pierre. Il est configuré dans l'app Claude, pas dans ce dépôt.
