@@ -218,6 +218,8 @@ The camera is near the garden shed, where the Wi-Fi was too weak and caused disr
 
 That wasn't enough right away. The first videos were choppy, with gaps of several seconds: the camera stayed connected to a distant access point, with 1.7% packet loss and spikes up to 460 ms. Setting the shed access point as the preferred one in the Deco app brought it down to 0% loss and 12 ms on average.
 
+Outdoor radio range also caught me out with [my smart mailbox](/en/blog/smart-mailbox-sensor-home-assistant/), on Zigbee this time: the door sensor didn't report a single opening until I moved a repeater closer.
+
 ### Framing: trees moving in the background
 
 Behind the feeder there are trees, a hedge and a rosemary bush. With the wind, Frigate saw motion 61% of the time and ran 17.2 analyses per second for a 5 fps stream: it examines several regions of each frame where something moves. Its CPU usage sat at 37%, for nothing.
