@@ -6,7 +6,7 @@ pubDate: 'Jan 03 2026'
 heroImage: '../../assets/recharger-velo-heure-creuse-automatisation-1.jpg'
 author:
   name: Pierre
-  avatar: '/hannibal-cercle.png'
+  avatar: '/hannibal-cercle.webp'
   url: 'https://www.reddit.com/user/Patient-Gene703/'
 ---
 
@@ -45,7 +45,7 @@ The heart of the system is the **power** measurement in watts (W) from the smart
 - When it's not charging (bike absent, charge complete, charger on standby), power drops.
 
 <figure>
-  <img src="/images/charge-velo-heures-creuses-home-assistant-1.png" alt="Power sensor history showing charger consumption variations: 0W (idle), 164-178W (active charging), then back to 0W" width="800" height="400" loading="lazy" decoding="async" />
+  <img src="/images/charge-velo-heures-creuses-home-assistant-1.webp" alt="Power sensor history showing charger consumption variations: 0W (idle), 164-178W (active charging), then back to 0W" width="800" height="400" loading="lazy" decoding="async" />
   <figcaption style={{textAlign: 'center', color: '#666', fontSize: '0.95rem', marginTop: '0.5rem'}}>
     <strong>Power sensor history showing charger consumption variations: 0W (standby), 164-178W (active charging), then back to 0W</strong>
   </figcaption>
@@ -74,7 +74,7 @@ I use a **Sonoff S60ZBTPF Zigbee smart plug**:
   href="https://www.domadoo.fr/fr/produits-zigbee/7851-sonoff-prise-connectee-zigbee-16a-mesure-consommation.html?domid=129"
   title="Sonoff S60ZBTPF Zigbee Smart Plug"
   price="From €11"
-  imageSrc="/images/sonoff-iplug-zigbee-smart-plug-s60zbtpf%20(1).jpg"
+  imageSrc="/images/sonoff-iplug-zigbee-smart-plug-s60zbtpf.webp"
   cta="View product"
   dataAff="sonoff-s60zbtpf"
 />
@@ -82,7 +82,7 @@ I use a **Sonoff S60ZBTPF Zigbee smart plug**:
 ## 🤖 The Home Assistant automation (YAML included)
 
 <figure>
-  <img src="/images/charge-velo-heures-creuses-home-assistant-1.jpg" alt="E-bike consumption graph over 24h: spike to 170W at 11pm, then gradual decline to 7W at 2am indicating end of charge" width="800" height="400" loading="lazy" decoding="async" />
+  <img src="/images/charge-velo-consommation-24h.webp" alt="E-bike consumption graph over 24h: spike to 170W at 11pm, then gradual decline to 7W at 2am indicating end of charge" width="800" height="400" loading="lazy" decoding="async" />
   <figcaption style={{textAlign: 'center', color: '#666', fontSize: '0.95rem', marginTop: '0.5rem'}}>
     <strong>E-bike consumption graph over 24h: spike to 170W at 11pm, then gradual decline to 7W at 2am indicating end of charge</strong>
   </figcaption>
@@ -154,7 +154,7 @@ At 10:01 pm, the socket turns on… but power stays < 5 W.
 30 seconds later, Home Assistant cuts it. No socket left ON until morning.
 
 <figure>
-  <img src="/images/charge-velo-heures-creuses-home-assistant.jpg" alt="Execution trace from Jan 3, 2026: start at 22:01, automatic shutdown at 22:01:30" width="800" height="400" loading="lazy" decoding="async" />
+  <img src="/images/charge-velo-heures-creuses-home-assistant.webp" alt="Execution trace from Jan 3, 2026: start at 22:01, automatic shutdown at 22:01:30" width="800" height="400" loading="lazy" decoding="async" />
   <figcaption style={{textAlign: 'center', color: '#666', fontSize: '0.95rem', marginTop: '0.5rem'}}>
     <strong>Execution trace from Jan 3, 2026: start at 22:01, automatic shutdown at 22:01:30</strong>
   </figcaption>

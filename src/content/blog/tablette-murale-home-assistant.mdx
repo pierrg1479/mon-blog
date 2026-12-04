@@ -8,7 +8,7 @@ heroImage: '../../assets/hero-tablette-murale-interphone.jpg'
 heroAlt: 'Tablette Xiaomi Redmi Pad SE 11" dans son support mural noir, à côté de l’écran d’interphone Philips, affichant le dashboard Home Assistant'
 author:
   name: Pierre
-  avatar: '/hannibal-cercle.png'
+  avatar: '/hannibal-cercle.webp'
   url: 'https://www.reddit.com/user/Patient-Gene703/'
 ---
 
@@ -52,7 +52,7 @@ J'ai choisi un support spécifique au modèle plutôt qu'un support universel : 
 Si le budget est une contrainte, des alternatives existent sur [Printables](https://www.printables.com) ou [MakerWorld](https://makerworld.com/fr/models/1316641-xiaomi-redmi-pad-se-wall-mount-clean-smart-home#profileId-1351948) : chercher "Xiaomi Redmi Pad SE 11 wall mount". Il faudra une imprimante 3D ou passer par un service d'impression à la demande.
 
 <figure>
-  <img src="/images/tablette-murale/tablette-support-mural-biais.jpg" width="1280" height="960" alt="Tablette Xiaomi Redmi Pad SE 11&quot; vue de biais dans son support mural Route Lisi Designs, avec le dashboard Home Assistant allumé" style="width: 100%; border-radius: 8px;" />
+  <img src="/images/tablette-murale/tablette-support-mural-biais.webp" width="1280" height="960" alt="Tablette Xiaomi Redmi Pad SE 11&quot; vue de biais dans son support mural Route Lisi Designs, avec le dashboard Home Assistant allumé" style="width: 100%; border-radius: 8px;" />
   <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Le support vu de biais : la tablette s’y emboîte et reste plaquée au mur. À l’écran, le dashboard actuel (volets, accès, alarme). Agenda, prénoms et caméra floutés.</figcaption>
 </figure>
 
@@ -112,7 +112,7 @@ Ajouter l'intégration **Fully Kiosk Browser** depuis *Paramètres → Appareils
 HA expose alors des entités pour allumer/éteindre l'écran, consulter le niveau de batterie, déclencher une alarme sonore, etc. Le capteur de niveau de batterie est la pièce centrale de l'étape suivante.
 
 <figure>
-  <img src="/images/tablette-murale/fully-kiosk-ha-appareil.jpg" width="1100" height="632" alt="Fiche de l'appareil Fully Kiosk Browser dans Home Assistant : informations, contrôles Screen et Screensaver, capteurs et journal d'activité" style="width: 100%; border-radius: 8px;" />
+  <img src="/images/tablette-murale/fully-kiosk-ha-appareil.webp" width="1100" height="632" alt="Fiche de l'appareil Fully Kiosk Browser dans Home Assistant : informations, contrôles Screen et Screensaver, capteurs et journal d'activité" style="width: 100%; border-radius: 8px;" />
   <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">La fiche de l'appareil dans HA regroupe tout : contrôles écran, capteurs batterie, et le journal des événements récents.</figcaption>
 </figure>
 
@@ -130,7 +130,7 @@ J'ai opté pour une approche plus propre : une **prise connectée Sonoff Zigbee 
   href="https://www.domadoo.fr/fr/produits-zigbee/7851-sonoff-prise-connectee-zigbee-16a-mesure-consommation.html?domid=129"
   title="Prise connectée Zigbee Sonoff S60ZBTPF"
   price="À partir de 16 €"
-  imageSrc="/images/sonoff-iplug-zigbee-smart-plug-s60zbtpf%20(1).jpg"
+  imageSrc="/images/sonoff-iplug-zigbee-smart-plug-s60zbtpf.webp"
   cta="Voir le produit"
   dataAff="sonoff-s60zbtpf"
 />
@@ -212,11 +212,11 @@ Une fois configuré, ces paramètres sont aussi visibles et pilotables directeme
 
 <div style="display: flex; gap: 1rem; align-items: flex-start; justify-content: center;">
   <figure style="flex: 1; max-width: 48%; margin: 0;">
-    <img src="/images/tablette-murale/fully-kiosk-configuration.jpg" width="376" height="686" alt="Panneau Configuration de Fully Kiosk Browser : Motion detection activé, Screen off timer à 60 secondes, Kiosk lock désactivé" style="width: 100%; border-radius: 8px;" />
+    <img src="/images/tablette-murale/fully-kiosk-configuration.webp" width="376" height="686" alt="Panneau Configuration de Fully Kiosk Browser : Motion detection activé, Screen off timer à 60 secondes, Kiosk lock désactivé" style="width: 100%; border-radius: 8px;" />
     <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Configuration : Motion detection activé, extinction après 60 s.</figcaption>
   </figure>
   <figure style="flex: 1; max-width: 48%; margin: 0;">
-    <img src="/images/tablette-murale/fully-kiosk-diagnostic.jpg" width="410" height="678" alt="Panneau Diagnostic de Fully Kiosk Browser : niveau de batterie 30%, température, mémoire disponible et statut de l'appareil" style="width: 100%; border-radius: 8px;" />
+    <img src="/images/tablette-murale/fully-kiosk-diagnostic.webp" width="410" height="678" alt="Panneau Diagnostic de Fully Kiosk Browser : niveau de batterie 30%, température, mémoire disponible et statut de l'appareil" style="width: 100%; border-radius: 8px;" />
     <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Diagnostic : batterie à 30 %, non branché, 4 Go libres sur 8 Go.</figcaption>
   </figure>
 </div>
@@ -244,13 +244,13 @@ J'avais d'abord testé une autre approche : un double appui sur l'écran pour l'
   href="https://www.domadoo.fr/fr/securite/6923-sonoff-detecteur-de-mouvement-zigbee-30-compatible-zigbee2mqtt-snzb-03p.html?domid=129"
   title="Détecteur de mouvement Sonoff SNZB-03P"
   price="À partir de 15 €"
-  imageSrc="/images/equipment/sonoff-snzb-03p.jpg"
+  imageSrc="/images/equipment/sonoff-snzb-03p.webp"
   cta="Voir le produit"
   dataAff="sonoff-snzb-03p"
 />
 
 <figure>
-  <img src="/images/tablette-murale/historique-batterie-tablette.jpg" width="2338" height="1229" alt="Historique Home Assistant du niveau de batterie de la tablette murale, comparant la décharge avec détection de mouvement par caméra frontale et avec capteur Zigbee Sonoff" style="width: 100%; border-radius: 8px;" />
+  <img src="/images/tablette-murale/historique-batterie-tablette.webp" width="2338" height="1229" alt="Historique Home Assistant du niveau de batterie de la tablette murale, comparant la décharge avec détection de mouvement par caméra frontale et avec capteur Zigbee Sonoff" style="width: 100%; border-radius: 8px;" />
   <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Historique du niveau de batterie sur 5 jours : les pentes raides correspondent à la détection par caméra frontale (-2 %/h), les pentes douces au capteur Zigbee Sonoff (-0,7 %/h).</figcaption>
 </figure>
 
@@ -302,12 +302,12 @@ J'ai créé deux dashboards dans Home Assistant : un pour la tablette murale, un
 **Vue Divers** : robots aspirateurs (avec carte de plan pour chaque étage), robot tondeuse, électroménager (sèche-linge, lave-linge, lave-vaisselle), éclairages extérieurs, et un bloc bureau/garage pour l'humidité, le déshumidificateur et le chargeur vélo.
 
 <figure>
-  <img src="/images/tablette-murale/tablette-vue-accueil.jpg" width="1280" height="963" alt="Vue accueil du dashboard Home Assistant sur la tablette murale : sécurité, volets, prévisions météo et contrôles portail" style="width: 100%; border-radius: 8px;" />
+  <img src="/images/tablette-murale/tablette-vue-accueil.webp" width="1280" height="963" alt="Vue accueil du dashboard Home Assistant sur la tablette murale : sécurité, volets, prévisions météo et contrôles portail" style="width: 100%; border-radius: 8px;" />
   <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Première version, vue accueil scrollée : alarme, modes de sécurité, volets, prévisions 4 jours, portail, serrures, porte de garage et collecte des poubelles.</figcaption>
 </figure>
 
 <figure>
-  <img src="/images/tablette-murale/tablette-vue-musique.jpg" width="1280" height="963" alt="Vue musique du dashboard Home Assistant : contrôle Spotify en cours, ampli NAD et raccourcis playlists" style="width: 100%; border-radius: 8px;" />
+  <img src="/images/tablette-murale/tablette-vue-musique.webp" width="1280" height="963" alt="Vue musique du dashboard Home Assistant : contrôle Spotify en cours, ampli NAD et raccourcis playlists" style="width: 100%; border-radius: 8px;" />
   <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Première version, vue musique : contrôle Spotify actif (lecture en cours à 79 %), ampli NAD et raccourcis vers les playlists fréquentes.</figcaption>
 </figure>
 

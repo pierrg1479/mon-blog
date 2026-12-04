@@ -13,6 +13,436 @@
       ],
       "destination": "https://www.the-optimization-guy.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/images/charge-velo-heures-creuses-home-assistant-1.jpg",
+      "destination": "/images/charge-velo-consommation-24h.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/charge-velo-heures-creuses-home-assistant-1.png",
+      "destination": "/images/charge-velo-heures-creuses-home-assistant-1.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/charge-velo-heures-creuses-home-assistant.jpg",
+      "destination": "/images/charge-velo-heures-creuses-home-assistant.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/consommation-deshumidificateur-garage-calendrier.png",
+      "destination": "/images/consommation-deshumidificateur-garage-calendrier.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/consommation-veille-tv.png",
+      "destination": "/images/consommation-veille-tv.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/ecart-temperature-hiver.jpg",
+      "destination": "/images/ecart-temperature-hiver.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/Fingerbot-TS0001.jpg",
+      "destination": "/images/equipment/Fingerbot-TS0001.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/SONOFF SNZB-01P.jpg",
+      "destination": "/images/equipment/sonoff-snzb-01p.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/SONOFF%20SNZB-01P.jpg",
+      "destination": "/images/equipment/sonoff-snzb-01p.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/SONOFF-S60ZBTPF.jpg",
+      "destination": "/images/equipment/SONOFF-S60ZBTPF.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/SONOFF-Zigbee-ZBM5-1C-86W.jpg",
+      "destination": "/images/equipment/SONOFF-Zigbee-ZBM5-1C-86W.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/Thermostat-Intelligent-Tado-v3\\+.jpg",
+      "destination": "/images/equipment/Thermostat-Intelligent-Tado-v3+.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/ampoule-zigbee-rgbcct-ts0505b.png",
+      "destination": "/images/equipment/ampoule-zigbee-rgbcct-ts0505b.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/aotec-zigbee-repetiteur.jpg",
+      "destination": "/images/equipment/aotec-zigbee-repetiteur.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/capteur-luminosite.jpg",
+      "destination": "/images/equipment/capteur-luminosite.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/detecteur-mouvement-tapo-t100.jpg",
+      "destination": "/images/equipment/detecteur-mouvement-tapo-t100.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/dream-x50-master.jpg",
+      "destination": "/images/equipment/dream-x50-master.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/dreame_a1.jpg",
+      "destination": "/images/equipment/dreame_a1.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/heiman-HS1SA.jpg",
+      "destination": "/images/equipment/heiman-HS1SA.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/home-assistant-green.jpg",
+      "destination": "/images/equipment/home-assistant-green.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/kit-lentilles-close-up-37mm.jpg",
+      "destination": "/images/equipment/kit-lentilles-close-up-37mm.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/mangeoire-garden-locker.jpg",
+      "destination": "/images/equipment/mangeoire-garden-locker.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/mumubiz-capteur-de-luminosite.jpg",
+      "destination": "/images/equipment/mumubiz-capteur-de-luminosite.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/mumubiz-capteur-de-pluie.jpg",
+      "destination": "/images/equipment/mumubiz-capteur-de-pluie.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/nad-c700.jpg",
+      "destination": "/images/equipment/nad-c700.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/netatmo-station-meteo.jpg",
+      "destination": "/images/equipment/netatmo-station-meteo.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/nodon-module-chauffage-fil-pilote-zigbee.jpg",
+      "destination": "/images/equipment/nodon-module-chauffage-fil-pilote-zigbee.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/prise-gsm-sim.jpg",
+      "destination": "/images/equipment/prise-gsm-sim.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/redmi-pad-se.jpg",
+      "destination": "/images/equipment/redmi-pad-se.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/reolink-argus-3-ultra.jpg",
+      "destination": "/images/equipment/reolink-argus-3-ultra.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/reolink-argus-4.jpg",
+      "destination": "/images/equipment/reolink-argus-4.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/reolink-home-hub-lite.jpg",
+      "destination": "/images/equipment/reolink-home-hub-lite.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/reolink-home-hub.jpg",
+      "destination": "/images/equipment/reolink-home-hub.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/reolink-lumus-pro.jpg",
+      "destination": "/images/equipment/reolink-lumus-pro.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/sonoff-efr32mg21.jpg",
+      "destination": "/images/equipment/sonoff-efr32mg21.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/sonoff-l3-ruban-led.jpg",
+      "destination": "/images/equipment/sonoff-l3-ruban-led.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/sonoff-snzb-02p.png",
+      "destination": "/images/equipment/sonoff-snzb-02p.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/sonoff-snzb-03p.jpg",
+      "destination": "/images/equipment/sonoff-snzb-03p.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/sonoff-snzb-05p.jpg",
+      "destination": "/images/equipment/sonoff-snzb-05p.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/sonoff-snzb-06p.jpg",
+      "destination": "/images/equipment/sonoff-snzb-06p.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/sonoff-snzb02ld.jpg",
+      "destination": "/images/equipment/sonoff-snzb02ld.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/sonoff-zigbee-30-snzb-04p.jpg",
+      "destination": "/images/equipment/sonoff-zigbee-30-snzb-04p.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/switchbot - keypad-touch.jpg",
+      "destination": "/images/equipment/switchbot-keypad-touch.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/switchbot%20-%20keypad-touch.jpg",
+      "destination": "/images/equipment/switchbot-keypad-touch.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/switchbot-bot.jpg",
+      "destination": "/images/equipment/switchbot-bot.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/switchbot-keypad-vision.jpg",
+      "destination": "/images/equipment/switchbot-keypad-vision.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/switchbot-lock-ultra.jpg",
+      "destination": "/images/equipment/switchbot-lock-ultra.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/tapo-c225.jpg",
+      "destination": "/images/equipment/tapo-c225.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/tapo-c425.jpg",
+      "destination": "/images/equipment/tapo-c425.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/tapo-c510w.jpg",
+      "destination": "/images/equipment/tapo-c510w.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/tapo-h200.jpg",
+      "destination": "/images/equipment/tapo-h200.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/tapo-h500.jpg",
+      "destination": "/images/equipment/tapo-h500.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/tapo-p110.jpg",
+      "destination": "/images/equipment/tapo-p110.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/tapo-p110m.jpeg",
+      "destination": "/images/equipment/tapo-p110m.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/tapo-s200b.jpg",
+      "destination": "/images/equipment/tapo-s200b.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/tapo-s210.png",
+      "destination": "/images/equipment/tapo-s210.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/tapo-s220.jpg",
+      "destination": "/images/equipment/tapo-s220.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/tapo-t110.jpg",
+      "destination": "/images/equipment/tapo-t110.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/tapo-t300.jpg",
+      "destination": "/images/equipment/tapo-t300.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/tapo-t310.jpg",
+      "destination": "/images/equipment/tapo-t310.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/tapo-t315.jpeg",
+      "destination": "/images/equipment/tapo-t315.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/third-reality-3rvs01031z.jpg",
+      "destination": "/images/equipment/third-reality-3rvs01031z.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/equipment/xiaomi-tv-box-3.jpg",
+      "destination": "/images/equipment/xiaomi-tv-box-3.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/evolution-consommation-gaz_kwh-annee.jpg",
+      "destination": "/images/evolution-consommation-gaz_kwh-annee.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/evolution-consommation-gaz_kwh-mois.jpg",
+      "destination": "/images/evolution-consommation-gaz_kwh-mois.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/fonctionnement-deshumidificateur bureau.png",
+      "destination": "/images/fonctionnement-deshumidificateur-bureau.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/fonctionnement-deshumidificateur%20bureau.png",
+      "destination": "/images/fonctionnement-deshumidificateur-bureau.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/humidite-bureau.png",
+      "destination": "/images/humidite-bureau.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/rappel-recharge-velo/dashboard-velo-autonomie-home-assistant.jpg",
+      "destination": "/images/rappel-recharge-velo/dashboard-velo-autonomie-home-assistant.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/rappel-recharge-velo/notification-meteo-velo-pluie.jpg",
+      "destination": "/images/rappel-recharge-velo/notification-meteo-velo-pluie.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/rappel-recharge-velo/notification-rappel-recharge-velo.jpg",
+      "destination": "/images/rappel-recharge-velo/notification-rappel-recharge-velo.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/sonoff-iplug-zigbee-smart-plug-s60zbtpf \\(1\\).jpg",
+      "destination": "/images/sonoff-iplug-zigbee-smart-plug-s60zbtpf.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/sonoff-iplug-zigbee-smart-plug-s60zbtpf%20\\(1\\).jpg",
+      "destination": "/images/sonoff-iplug-zigbee-smart-plug-s60zbtpf.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/tablette-murale/fully-kiosk-configuration.jpg",
+      "destination": "/images/tablette-murale/fully-kiosk-configuration.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/tablette-murale/fully-kiosk-diagnostic.jpg",
+      "destination": "/images/tablette-murale/fully-kiosk-diagnostic.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/tablette-murale/fully-kiosk-ha-appareil.jpg",
+      "destination": "/images/tablette-murale/fully-kiosk-ha-appareil.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/tablette-murale/historique-batterie-tablette.jpg",
+      "destination": "/images/tablette-murale/historique-batterie-tablette.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/tablette-murale/tablette-support-mural-biais.jpg",
+      "destination": "/images/tablette-murale/tablette-support-mural-biais.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/tablette-murale/tablette-vue-accueil.jpg",
+      "destination": "/images/tablette-murale/tablette-vue-accueil.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/tablette-murale/tablette-vue-musique.jpg",
+      "destination": "/images/tablette-murale/tablette-vue-musique.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/tado-mode-absent.jpg",
+      "destination": "/images/tado-mode-absent.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/tado-programmation.jpg",
+      "destination": "/images/tado-programmation.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/tado-termostat-v3\\+.jpg",
+      "destination": "/images/tado-termostat-v3+.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/tete-tado-thermostatique \\(1\\).jpg",
+      "destination": "/images/tete-tado-thermostatique.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/tete-tado-thermostatique%20\\(1\\).jpg",
+      "destination": "/images/tete-tado-thermostatique.webp",
+      "permanent": true
+    },
+    {
+      "source": "/hannibal-cercle.png",
+      "destination": "/hannibal-cercle.webp",
+      "permanent": true
     }
   ],
   "headers": [

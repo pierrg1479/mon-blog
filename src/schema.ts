@@ -47,7 +47,7 @@ export const siteGraph = (lang: Lang) => ({
 		{
 			...personRef,
 			alternateName: SITE_NAME,
-			image: `${SITE_URL}/hannibal-cercle.png`,
+			image: `${SITE_URL}/hannibal-cercle.webp`,
 			knowsAbout: ['Home Assistant', 'Home automation', 'Energy optimization'],
 		},
 	],
