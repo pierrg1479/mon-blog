@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { SITE_TITLE } from '../consts';
 import { SITE_URL, canonicalFor, langFromPath, siteGraph } from '../schema';
 import { markdownKind } from '../markdown-pages.mjs';
+import { isNoindexPath } from '../noindex-pages.mjs';
 
 interface AlternateUrl {
 	hreflang: string;
@@ -34,8 +35,15 @@ const {
 
 const lang = langFromPath(Astro.url.pathname);
 const canonicalURL = canonicalFor(Astro.url.pathname);
-// Version Markdown pour les moteurs de réponse IA (générée en fin de build)
-const markdownURL = !noindex && markdownKind(Astro.url.pathname) ? `${canonicalURL}index.md` : undefined;
+// Page hors index mais liens suivis (liste src/noindex-pages.mjs : page matériel FR et EN)
+const noindexFollow = !noindex && isNoindexPath(Astro.url.pathname);
+// Version Markdown pour les moteurs de réponse IA (générée en fin de build), jamais pour une page hors index
+const markdownURL = !noindex && !noindexFollow && markdownKind(Astro.url.pathname) ? `${canonicalURL}index.md` : undefined;
+const robots = noindex
+	? 'noindex, nofollow'
+	: noindexFollow
+		? 'noindex, follow'
+		: 'max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 const resolvedImageUrl = image.startsWith('http')
 	? image
 	: new URL(image, Astro.site ?? Astro.url).href;
@@ -85,10 +93,7 @@ const hasTranslation = alternates.some((alt) => alt.hreflang !== lang);
 
 <!-- Primary Meta Tags -->
 {/* Pages indexables : grande vignette autorisée (Discover, résultats avec image), extraits et aperçus vidéo sans limite */}
-<meta
-	name="robots"
-	content={noindex ? 'noindex, nofollow' : 'max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
-/>
+<meta name="robots" content={robots} />
 <title>{title}</title>
 <meta name="title" content={title} />
 <meta name="description" content={description} />

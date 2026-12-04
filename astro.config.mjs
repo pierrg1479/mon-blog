@@ -3,6 +3,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 import { frToEnPaths } from './src/translations.mjs';
+import { isNoindexPath } from './src/noindex-pages.mjs';
 import markdownVersions from './src/integrations/markdown-versions.mjs';
 import { readdirSync, readFileSync } from 'node:fs';
 
@@ -46,7 +47,8 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         const path = new URL(page).pathname;
-        return path !== '/admin/' && !unlistedPaths.has(path);
+        // Hors sitemap : admin, articles non répertoriés, pages hors index (src/noindex-pages.mjs)
+        return path !== '/admin/' && !unlistedPaths.has(path) && !isNoindexPath(path);
       },
       serialize: withHreflang,
     }),
