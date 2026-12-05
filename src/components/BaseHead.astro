@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { SITE_TITLE } from '../consts';
-import { SITE_URL, canonicalFor, langFromPath, siteGraph } from '../schema';
+import { AUTHOR_NAME, SITE_URL, canonicalFor, langFromPath, siteGraph } from '../schema';
 import { markdownKind } from '../markdown-pages.mjs';
 import { isNoindexPath } from '../noindex-pages.mjs';
 
@@ -97,6 +97,8 @@ const hasTranslation = alternates.some((alt) => alt.hreflang !== lang);
 <title>{title}</title>
 <meta name="title" content={title} />
 <meta name="description" content={description} />
+{/* Auteur sur toutes les pages, pas seulement les articles (qui le portent aussi dans leur JSON-LD) */}
+<meta name="author" content={AUTHOR_NAME} />
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={type} />
