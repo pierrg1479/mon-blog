@@ -10,7 +10,8 @@
 // - valeur : { v: 1, jour, copie (heure en ms), total, par: { requestPath, referrerHostname, country,
 //   deviceType } } ; `total` est le champ `data` de l'API visits/count, chaque liste de `par` le champ
 //   `data` de visits/aggregate pour cette dimension (100 lignes au plus, le reste groupé par l'API).
-//   Les lignes sont gardées telles que l'API les rend : le 104 les interprète.
+//   Les lignes sont gardées telles que l'API les rend (ex. { requestPath: "/confidentialite", visitors: 1,
+//   pageviews: 1 }, chemins sans / final) : le 104 les interprète.
 // - Statistiques agrégées seulement : aucune adresse IP, aucun identifiant de visiteur.
 // Variables : VERCEL_ANALYTICS_TOKEN (jeton Vercel créé par Pierre, sensible, Production), VERCEL_TEAM_ID
 // (facultatif, si l'API le demande), KV_REST_API_URL et KV_REST_API_TOKEN (déjà là pour middleware.ts).
@@ -24,7 +25,10 @@ const DUREE_CONSERVATION = 30 * 24 * 3600; // secondes
 const DIMENSIONS = ['requestPath', 'referrerHostname', 'country', 'deviceType'] as const;
 const LIMITE = 100; // maximum de l'API
 
-type Jour = { jour: string; since: string; until: string };
+// Bornes d'un jour UTC. L'API arrondit `until` selon le grain (relevé le 06/12/2026) : visits/count le
+// prend comme borne exclue (minuit suivant), visits/aggregate inclut l'heure qu'il désigne (23:00 pour
+// finir à minuit). Toute réponse dont les bornes renvoyées ne sont pas minuit à minuit est refusée.
+type Jour = { jour: string; debut: string; fin: string; derniereHeure: string };
 
 // Les `n` derniers jours UTC terminés, du plus ancien au plus récent
 function joursTermines(maintenant: Date, n: number): Jour[] {
@@ -32,12 +36,19 @@ function joursTermines(maintenant: Date, n: number): Jour[] {
 	for (let i = n; i >= 1; i--) {
 		const debut = new Date(Date.UTC(maintenant.getUTCFullYear(), maintenant.getUTCMonth(), maintenant.getUTCDate() - i));
 		const jour = debut.toISOString().slice(0, 10);
-		jours.push({ jour, since: `${jour}T00:00:00.000Z`, until: `${jour}T23:59:59.999Z` });
+		jours.push({
+			jour,
+			debut: debut.toISOString(),
+			fin: new Date(debut.getTime() + 24 * 3600 * 1000).toISOString(),
+			derniereHeure: `${jour}T23:00:00.000Z`,
+		});
 	}
 	return jours;
 }
 
-async function interroger(chemin: string, parametres: Record<string, string>, jeton: string): Promise<unknown> {
+type Reponse = { data?: unknown; query?: { since?: string; until?: string } };
+
+async function interroger(chemin: string, parametres: Record<string, string>, jeton: string, jour: Jour): Promise<unknown> {
 	const adresse = new URL(`${API}/${chemin}`);
 	for (const [cle, valeur] of Object.entries(parametres)) adresse.searchParams.set(cle, valeur);
 	const reponse = await fetch(adresse, {
@@ -48,7 +59,11 @@ async function interroger(chemin: string, parametres: Record<string, string>, je
 		// Le corps d'erreur de l'API ne contient pas le jeton : on en garde le début pour comprendre
 		throw new Error(`API Web Analytics ${chemin} : ${reponse.status} ${(await reponse.text()).slice(0, 300)}`);
 	}
-	const corps = (await reponse.json()) as { data?: unknown };
+	const corps = (await reponse.json()) as Reponse;
+	const { since, until } = corps.query ?? {};
+	if (since !== jour.debut || until !== jour.fin) {
+		throw new Error(`API Web Analytics ${chemin} : période ${since} → ${until} au lieu de ${jour.debut} → ${jour.fin}`);
+	}
 	return corps.data ?? null;
 }
 
@@ -79,14 +94,15 @@ export const POST = handleSchedule(async (metadata) => {
 	const commun: Record<string, string> = { projectId };
 	if (process.env.VERCEL_TEAM_ID) commun.teamId = process.env.VERCEL_TEAM_ID;
 
-	for (const { jour, since, until } of joursTermines(metadata.scheduledAt, JOURS)) {
-		const periode = { ...commun, since, until };
+	for (const j of joursTermines(metadata.scheduledAt, JOURS)) {
 		const [total, ...listes] = await Promise.all([
-			interroger('count', periode, jeton),
-			...DIMENSIONS.map((by) => interroger('aggregate', { ...periode, by, limit: String(LIMITE) }, jeton)),
+			interroger('count', { ...commun, since: j.debut, until: j.fin }, jeton, j),
+			...DIMENSIONS.map((by) =>
+				interroger('aggregate', { ...commun, since: j.debut, until: j.derniereHeure, by, limit: String(LIMITE) }, jeton, j),
+			),
 		]);
 		const par = Object.fromEntries(DIMENSIONS.map((d, i) => [d, listes[i]]));
-		await ecrire(`trafic:${jour}`, JSON.stringify({ v: 1, jour, copie: Date.now(), total, par }));
-		console.log(`Archivage du trafic : ${jour} copié (${JSON.stringify(total).slice(0, 120)})`);
+		await ecrire(`trafic:${j.jour}`, JSON.stringify({ v: 1, jour: j.jour, copie: Date.now(), total, par }));
+		console.log(`Archivage du trafic : ${j.jour} copié (${JSON.stringify(total).slice(0, 120)})`);
 	}
 });
