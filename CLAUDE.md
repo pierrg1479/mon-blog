@@ -126,7 +126,7 @@ Depuis le 04/12/2026 : `middleware.ts` (Vercel Routing Middleware, à la racine)
 - Le format des lignes est un contrat avec le relevé, décrit en tête du fichier et dans `~/Projects/Homelab/lxc/104-seo/logs/LISEZMOI.md` : ne pas le changer d'un seul côté.
 - Le middleware tourne avant le cache sur chaque page vue, humains compris. En production, Vercel le place lui-même dans plusieurs régions (Francfort et Londres pour l'Europe, pas Paris) : environ 25 à 30 ms de plus par page vue depuis la France (mesuré le 04/12). En préversion, il n'est qu'à Washington et ajoute environ 100 ms : ne pas juger la vitesse du site sur une préversion.
 - `"regions": ["cdg1"]` dans `vercel.json` place à Paris les pages rendues à la demande, pas le middleware : l'accueil est passé d'environ 160 à 80 ms depuis la France, au prix d'un aller-retour transatlantique pour les visiteurs d'Amérique.
-- Le `matcher` exclut images, polices, CSS, JS, `_astro/` et `_vercel/` (quota d'appels de l'offre gratuite ; `/_vercel/insights/view` reçoit un envoi de la mesure d'audience à chaque page vue). Un nouveau dossier de fichiers statiques s'y ajoute.
+- Le `matcher` exclut images, polices, CSS, JS, `_astro/`, `_vercel/` et les chemins de 16 caractères hexadécimaux (quota d'appels de l'offre gratuite ; en production, chaque page vue envoie la mesure d'audience à `/<16 caractères hexa>/view`, chemin propre au projet, relevé le 06/12/2026). Un nouveau dossier de fichiers statiques s'y ajoute.
 - Arrêter la collecte : supprimer `middleware.ts`. Aucune clé dans le dépôt : `KV_REST_API_URL` et `KV_REST_API_TOKEN` restent chez Vercel.
 
 ## Mesure d'audience (Vercel Web Analytics)

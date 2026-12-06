@@ -16,10 +16,11 @@ export const config = {
 	runtime: 'nodejs',
 	// Pages, versions .md et fichiers pour robots (robots.txt, sitemaps, llms.txt, RSS), y compris les
 	// adresses inconnues (404). Jamais les images, polices, CSS, JS ni les fichiers d'Astro : le
-	// programme compte dans le quota d'appels de l'offre gratuite. Ni `/_vercel/` (depuis le 06/12/2026) :
-	// chaque page vue y envoie la mesure d'audience (`/_vercel/insights/view`), ce n'est pas une page.
+	// programme compte dans le quota d'appels de l'offre gratuite. Ni la mesure d'audience (depuis le
+	// 06/12/2026) : chaque page vue envoie un POST à `/<16 caractères hexa>/view`, chemin propre au projet
+	// que Vercel donne au script en production (`/_vercel/insights/view` est le chemin par défaut).
 	matcher: [
-		'/((?!_astro/|_vercel/|_image|_server-islands/|api/|images/|fonts/|.*\\.(?:avif|webp|png|jpe?g|gif|svg|ico|css|js|mjs|map|json|woff2?|ttf|otf|mp4|webm|pdf)$).*)',
+		'/((?!_astro/|_vercel/|[0-9a-f]{16}/|_image|_server-islands/|api/|images/|fonts/|.*\\.(?:avif|webp|png|jpe?g|gif|svg|ico|css|js|mjs|map|json|woff2?|ttf|otf|mp4|webm|pdf)$).*)',
 	],
 };
 
