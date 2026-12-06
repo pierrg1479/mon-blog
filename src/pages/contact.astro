@@ -4,6 +4,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_TITLE } from '../consts';
 import ContactForm from '../components/ContactForm.astro';
+import '../styles/global.css';
+import '../styles/contact.css';
 
 const siteUrl = Astro.site?.href ?? Astro.url.origin;
 const alternates = [
@@ -19,13 +21,40 @@ const alternates = [
 	</head>
 	<body>
 		<Header langHref="/en/contact" />
-		<main>
-			<h1>💭 Une question, une idée ?</h1>
-			<p>
-				Vous voulez réagir à un article, partager votre propre automatisation ou poser une question sur votre installation ? Laissez-moi un message via le formulaire ci-dessous.
-			</p>
-			
-			<ContactForm lang="fr" />
+		<main class="contact-page">
+			<div class="contact-layout">
+				<div class="contact-intro">
+					<h1>Une question, une idée ?</h1>
+					<p>
+						Vous voulez réagir à un article, partager votre propre automatisation ou poser une question sur votre installation ? Écrivez-moi ici, je vous réponds par e-mail.
+					</p>
+				</div>
+
+				<aside class="contact-brands" aria-labelledby="contact-brands-title">
+					<span class="contact-brands__icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24" focusable="false">
+							<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z" />
+							<path d="M3 7.5 12 12l9-4.5" />
+							<path d="M12 12v9" />
+							<path d="m7.5 5.25 9 4.5" />
+						</svg>
+					</span>
+					<div class="contact-brands__body">
+						<h2 id="contact-brands-title">Vous êtes une marque ?</h2>
+						<p>Je teste des produits domotiques chez moi, sur la durée, avec un avis libre. Ma méthode et ma charte de test sont sur une page dédiée.</p>
+						<a class="contact-brands__link" href="/collaborer/">
+							Découvrir la page Marques
+							<svg class="contact-brands__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<path d="M5 12h14M13 6l6 6-6 6" />
+							</svg>
+						</a>
+					</div>
+				</aside>
+
+				<div class="contact-main">
+					<ContactForm lang="fr" />
+				</div>
+			</div>
 		</main>
 		<Footer />
 
@@ -48,24 +77,3 @@ const alternates = [
 		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PTBBTWQV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 	</body>
 </html>
-<style>
-	main {
-		margin: auto;
-		padding: 1rem;
-		width: 800px;
-		max-width: calc(100% - 2rem);
-		color: rgb(var(--gray-dark));
-		font-size: 20px;
-		line-height: 1.6;
-	}
-	h1 {
-		font-size: 3rem;
-		font-weight: 700;
-		line-height: 1;
-		margin-bottom: 0.5em;
-		margin-top: 1em;
-	}
-	p {
-		margin-bottom: 2em;
-	}
-</style>

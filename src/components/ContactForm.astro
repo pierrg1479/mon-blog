@@ -10,7 +10,14 @@ const MESSAGE_MAX = 5000;
 const t = {
 	fr: {
 		topicLegend: 'De quoi voulez-vous parler ?',
-		topics: ['Question sur un article', 'Aide sur mon installation', "Idée d'article", 'Proposition de marque', 'Autre chose'],
+		// hint : texte d'aide du message quand le sujet est coché (sinon messagePlaceholder)
+		topics: [
+			{ label: 'Question sur un article', hint: "Indiquez l'article concerné et votre question." },
+			{ label: 'Aide sur mon installation', hint: 'Décrivez votre matériel, ce que vous voulez obtenir et ce que vous avez déjà essayé.' },
+			{ label: "Idée d'article", hint: 'Quel projet domotique aimeriez-vous voir raconté ici ?' },
+			{ label: 'Proposition de marque', hint: 'Présentez le produit et le projet où il pourrait servir.' },
+			{ label: 'Autre chose', hint: '' },
+		],
 		brandTopic: 'Proposition de marque',
 		name: 'Nom',
 		namePlaceholder: 'Facultatif',
@@ -33,7 +40,13 @@ const t = {
 	},
 	en: {
 		topicLegend: 'What would you like to talk about?',
-		topics: ['Question about an article', 'Help with my setup', 'Article idea', 'Brand proposal', 'Something else'],
+		topics: [
+			{ label: 'Question about an article', hint: 'Tell me which article it is about and what your question is.' },
+			{ label: 'Help with my setup', hint: "Describe your hardware, what you want to achieve and what you've already tried." },
+			{ label: 'Article idea', hint: 'Which smart home project would you like to see written up here?' },
+			{ label: 'Brand proposal', hint: 'Tell me about the product and the project where it could fit.' },
+			{ label: 'Something else', hint: '' },
+		],
 		brandTopic: 'Brand proposal',
 		name: 'Name',
 		namePlaceholder: 'Optional',
@@ -63,6 +76,7 @@ const initialAlert = status === 'invalid' || status === 'error' ? t[status] : ''
 
 // Lien de la page marques (/collaborer/ ou /en/work-with-me/) : sujet coché d'avance.
 const brandPreset = Astro.url.searchParams.get('sujet') === 'marque' || Astro.url.searchParams.get('topic') === 'brand';
+const initialPlaceholder = (brandPreset && t.topics.find((topic) => topic.label === t.brandTopic)?.hint) || t.messagePlaceholder;
 ---
 
 <div class="contact-card" id="contact-form">
@@ -89,8 +103,14 @@ const brandPreset = Astro.url.searchParams.get('sujet') === 'marque' || Astro.ur
 			<div class="chips">
 				{t.topics.map((topic) => (
 					<label class="chip">
-						<input type="radio" name="subject" value={topic} checked={brandPreset && topic === t.brandTopic} />
-						<span>{topic}</span>
+						<input
+							type="radio"
+							name="subject"
+							value={topic.label}
+							checked={brandPreset && topic.label === t.brandTopic}
+							data-placeholder={topic.hint || undefined}
+						/>
+						<span>{topic.label}</span>
 					</label>
 				))}
 			</div>
@@ -135,7 +155,8 @@ const brandPreset = Astro.url.searchParams.get('sujet') === 'marque' || Astro.ur
 				minlength="10"
 				maxlength={MESSAGE_MAX}
 				rows="7"
-				placeholder={t.messagePlaceholder}
+				placeholder={initialPlaceholder}
+				data-default-placeholder={t.messagePlaceholder}
 				aria-describedby="cf-message-error"></textarea>
 			<p class="error" id="cf-message-error" hidden>{t.messageError}</p>
 		</div>
@@ -215,6 +236,15 @@ const brandPreset = Astro.url.searchParams.get('sujet') === 'marque' || Astro.ur
 		};
 		message.addEventListener('input', updateCount);
 
+		// Le texte d'aide du message suit le sujet coché.
+		const updatePlaceholder = () => {
+			const topic = form.querySelector<HTMLInputElement>('input[name="subject"]:checked');
+			message.placeholder = topic?.dataset.placeholder ?? message.dataset.defaultPlaceholder ?? '';
+		};
+		form.addEventListener('change', (event) => {
+			if ((event.target as HTMLInputElement).name === 'subject') updatePlaceholder();
+		});
+
 		message.addEventListener('keydown', (event) => {
 			if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) form.requestSubmit();
 		});
@@ -268,6 +298,7 @@ const brandPreset = Astro.url.searchParams.get('sujet') === 'marque' || Astro.ur
 
 		card.querySelector('.again')!.addEventListener('click', () => {
 			form.reset();
+			updatePlaceholder();
 			for (const [el] of checks) {
 				delete el.dataset.touched;
 				el.removeAttribute('aria-invalid');

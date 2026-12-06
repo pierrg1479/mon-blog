@@ -4,6 +4,8 @@ import HeaderEn from '../../components/HeaderEn.astro';
 import FooterEn from '../../components/FooterEn.astro';
 import { SITE_TITLE } from '../../consts';
 import ContactForm from '../../components/ContactForm.astro';
+import '../../styles/global.css';
+import '../../styles/contact.css';
 
 const siteUrl = Astro.site?.href ?? Astro.url.origin;
 const alternates = [
@@ -19,13 +21,40 @@ const alternates = [
 	</head>
 	<body>
 		<HeaderEn langHref="/contact" />
-		<main>
-			<h1>💭 A question or an idea?</h1>
-			<p>
-				Want to react to an article, share your own automation or ask a question about your setup? Leave me a message via the form below.
-			</p>
+		<main class="contact-page">
+			<div class="contact-layout">
+				<div class="contact-intro">
+					<h1>A question or an idea?</h1>
+					<p>
+						Want to react to an article, share your own automation or ask a question about your setup? Write to me here and I'll reply by email.
+					</p>
+				</div>
 
-			<ContactForm lang="en" />
+				<aside class="contact-brands" aria-labelledby="contact-brands-title">
+					<span class="contact-brands__icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24" focusable="false">
+							<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z" />
+							<path d="M3 7.5 12 12l9-4.5" />
+							<path d="M12 12v9" />
+							<path d="m7.5 5.25 9 4.5" />
+						</svg>
+					</span>
+					<div class="contact-brands__body">
+						<h2 id="contact-brands-title">Are you a brand?</h2>
+						<p>I test smart home products in my own home, over time, with an independent opinion. How I test and my testing charter are on a dedicated page.</p>
+						<a class="contact-brands__link" href="/en/work-with-me/">
+							See the Brands page
+							<svg class="contact-brands__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+								<path d="M5 12h14M13 6l6 6-6 6" />
+							</svg>
+						</a>
+					</div>
+				</aside>
+
+				<div class="contact-main">
+					<ContactForm lang="en" />
+				</div>
+			</div>
 		</main>
 		<FooterEn />
 
@@ -48,24 +77,3 @@ const alternates = [
 		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PTBBTWQV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 	</body>
 </html>
-<style>
-	main {
-		margin: auto;
-		padding: 1rem;
-		width: 800px;
-		max-width: calc(100% - 2rem);
-		color: rgb(var(--gray-dark));
-		font-size: 20px;
-		line-height: 1.6;
-	}
-	h1 {
-		font-size: 3rem;
-		font-weight: 700;
-		line-height: 1;
-		margin-bottom: 0.5em;
-		margin-top: 1em;
-	}
-	p {
-		margin-bottom: 2em;
-	}
-</style>
