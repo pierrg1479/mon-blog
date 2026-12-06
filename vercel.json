@@ -3,6 +3,17 @@
     "silent": true
   },
   "regions": ["cdg1"],
+  "functions": {
+    "api/archive-trafic.ts": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+    }
+  },
+  "schedules": {
+    "archive-trafic": {
+      "schedule": "15 1 * * *",
+      "function": "api/archive-trafic"
+    }
+  },
   "redirects": [
     {
       "source": "/:path*",

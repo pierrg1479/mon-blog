@@ -6,6 +6,9 @@ export const NOINDEX_PATHS = [
 	// Page matériel FR et EN, sortie de l'index le 04/12/2026 (demande de Pierre)
 	'/mon-materiel/',
 	'/en/my-equipment/',
+	// Page confidentialité FR et EN (06/12/2026) : elle informe, elle ne vise aucune requête
+	'/confidentialite/',
+	'/en/privacy/',
 ];
 
 /** Vrai si la page doit porter « noindex, follow » (chemin avec ou sans / final) */

@@ -1,5 +1,7 @@
 ---
 // Pied de page du site (FR et EN)
+import Analytics from '@vercel/analytics/astro';
+
 interface Props {
 	lang?: 'fr' | 'en';
 }
@@ -21,6 +23,7 @@ const t = {
 			{ href: '/rss.xml', label: 'RSS' },
 		],
 		joke: '4,7/5 : même la box domotique valide',
+		privacy: { href: '/confidentialite/', label: 'Confidentialité' },
 	},
 	en: {
 		home: '/en/',
@@ -34,6 +37,7 @@ const t = {
 			{ href: '/en/work-with-me/', label: 'Brands' },
 		],
 		joke: '4.7/5 · even my smart home hub approves',
+		privacy: { href: '/en/privacy/', label: 'Privacy' },
 	},
 }[lang];
 ---
@@ -68,10 +72,14 @@ const t = {
 	</div>
 
 	<div class="site-footer__bottom">
-		<p>&copy; {year} The Optimization Guy</p>
+		<p>&copy; {year} The Optimization Guy <span aria-hidden="true">·</span> <a href={t.privacy.href}>{t.privacy.label}</a></p>
 		<p class="site-footer__joke"><span aria-hidden="true">★</span> {t.joke}</p>
 	</div>
 </footer>
+
+{/* Mesure d'audience Vercel Web Analytics, sans cookie (voir la page confidentialité). Ici et pas dans
+    BaseHead : l'élément <vercel-analytics> fermerait le <head> avant les feuilles de style d'Astro. */}
+<Analytics />
 
 <style>
 	.site-footer {
@@ -136,7 +144,8 @@ const t = {
 		text-decoration: none;
 	}
 
-	.site-footer__nav a:hover {
+	.site-footer__nav a:hover,
+	.site-footer__bottom a:hover {
 		color: rgb(var(--black));
 		text-decoration: underline;
 		text-decoration-color: rgb(var(--accent));

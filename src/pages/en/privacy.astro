@@ -1,0 +1,131 @@
+---
+// Privacy page EN (FR pair: /confidentialite/, declared in frToEnPaths).
+// Hors index (src/noindex-pages.mjs). Mêmes faits que la page FR : la mettre à jour en même temps.
+import BaseHead from '../../components/BaseHead.astro';
+import HeaderEn from '../../components/HeaderEn.astro';
+import FooterEn from '../../components/FooterEn.astro';
+import '../../styles/global.css';
+
+const siteUrl = Astro.site?.href ?? Astro.url.origin;
+const alternates = [
+	{ hreflang: 'fr', href: new URL('/confidentialite/', siteUrl).href },
+	{ hreflang: 'en', href: new URL('/en/privacy/', siteUrl).href },
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title="Privacy and analytics | The Optimization Guy"
+			description="See what this blog measures without cookies or a banner: anonymous statistics, the contact form, comments and third-party services."
+			alternates={alternates}
+		/>
+	</head>
+	<body>
+		<HeaderEn langHref="/confidentialite/" />
+		<main class="privacy">
+			<h1>Privacy</h1>
+			<p class="privacy__lead">
+				This blog is run by Pierre, aka The Optimization Guy. Here is what the site measures and what it keeps. The site sets no cookies: only your light or dark theme choice is stored in your browser, and it never leaves it.
+			</p>
+
+			<h2>Analytics</h2>
+			<p>
+				To see which articles get read, I use Vercel Web Analytics, the analytics tool of the site's host. It sets no cookies: a visitor is counted with a hash of the request that resets every day. It can't follow you from one day to the next, or from one site to another.
+			</p>
+			<p>
+				For each page view, Vercel records the page address, the site you came from, an approximate location (country, region, city), your browser, operating system and device type. Nothing is tied to your IP address.
+			</p>
+			<p>
+				These statistics are for my use only, and I don't combine them with anything else. I keep daily totals (page views per page, referring site, country and device type), which say nothing about any individual visitor.
+			</p>
+			<p>
+				That's why there is no cookie banner: France's data protection authority, the <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies-solutions-pour-les-outils-de-mesure-daudience" rel="noopener" hreflang="fr">CNIL, exempts from consent</a> (page in French) audience measurement that only produces anonymous statistics for the site owner.
+			</p>
+
+			<h2>Hosting</h2>
+			<p>
+				The site is hosted by Vercel Inc., a US company. Like any host, Vercel processes the technical data of each connection, including your IP address, to deliver the pages.
+			</p>
+
+			<h2>Contact form</h2>
+			<p>
+				If you write to me from the <a href="/en/contact/">contact page</a>, your name (optional), email address and message reach me by email, sent through the Resend service. I only use them to reply: no mailing list, nothing sold.
+			</p>
+
+			<h2>Comments</h2>
+			<p>
+				Article comments run on Giscus and are stored in GitHub Discussions. To comment, you sign in with your GitHub account: your username and message are then public. The comment widget loads when you scroll down to it.
+			</p>
+
+			<h2>Third-party services</h2>
+			<ul>
+				<li>Article image viewer: loaded from jsDelivr when an image comes into view.</li>
+				<li>YouTube videos: nothing comes from YouTube until you click play. The video then plays through youtube-nocookie.com.</li>
+				<li>Savings calculator in the Tado article: a Tally form, loaded from tally.so with the article.</li>
+				<li>Amazon links: some are affiliate links. If you buy after clicking, I earn a commission at no extra cost to you. Amazon then sets its own cookies, on its own site.</li>
+			</ul>
+
+			<h2>Bot visits</h2>
+			<p>
+				The site logs visits from bots (search engines, AI crawlers) to check how the blog gets crawled: requested page, bot name, IP address and country. Human visitors are never logged. IP addresses are deleted after 30 days.
+			</p>
+
+			<h2>Your rights</h2>
+			<p>
+				For any question, or to have a message or comment deleted, write to me from the <a href="/en/contact/">contact page</a>. You can also lodge a complaint with a data protection authority, such as the <a href="https://www.cnil.fr/en" rel="noopener">CNIL</a> in France.
+			</p>
+		</main>
+		<FooterEn />
+	</body>
+</html>
+
+<style>
+	.privacy {
+		padding-block: 2.5rem 3rem;
+	}
+
+	.privacy h1 {
+		font-size: 2.2rem;
+		margin-bottom: 1rem;
+	}
+
+	.privacy h2 {
+		font-size: 1.35rem;
+		margin: 2.25rem 0 0.6rem;
+	}
+
+	.privacy p,
+	.privacy li {
+		font-size: 1.05rem;
+		line-height: 1.65;
+	}
+
+	.privacy p {
+		margin: 0 0 1rem;
+	}
+
+	.privacy__lead {
+		color: rgb(var(--gray-dark));
+	}
+
+	.privacy ul {
+		margin: 0 0 1rem;
+		padding-left: 1.25rem;
+	}
+
+	.privacy li {
+		margin-bottom: 0.5rem;
+	}
+
+	@media (max-width: 560px) {
+		.privacy {
+			padding-block: 1.75rem 2.5rem;
+		}
+
+		.privacy h1 {
+			font-size: 1.9rem;
+		}
+	}
+</style>

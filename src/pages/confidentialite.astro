@@ -1,0 +1,133 @@
+---
+// Page confidentialité FR (paire EN : /en/privacy/, déclarée dans frToEnPaths).
+// Hors index (src/noindex-pages.mjs) : aucune requête à viser, la page sert à informer.
+// Faits vérifiés le 06/12/2026 : doc Vercel « Privacy and Compliance » de Web Analytics, page CNIL
+// sur la mesure d'audience exemptée (04/07/2025), et le code du site (contact, Giscus, lightbox, YouTube, Tally, middleware.ts).
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+const siteUrl = Astro.site?.href ?? Astro.url.origin;
+const alternates = [
+	{ hreflang: 'fr', href: new URL('/confidentialite/', siteUrl).href },
+	{ hreflang: 'en', href: new URL('/en/privacy/', siteUrl).href },
+];
+---
+
+<!doctype html>
+<html lang="fr">
+	<head>
+		<BaseHead
+			title="Confidentialité et mesure d'audience | The Optimization Guy"
+			description="Découvrez ce que le blog mesure, sans cookie ni bannière : statistiques anonymes, formulaire de contact, commentaires et services tiers."
+			alternates={alternates}
+		/>
+	</head>
+	<body>
+		<Header langHref="/en/privacy/" />
+		<main class="privacy">
+			<h1>Confidentialité</h1>
+			<p class="privacy__lead">
+				Ce blog est tenu par Pierre, alias The Optimization Guy. Voici ce que le site mesure et ce qu'il garde. Le site ne dépose aucun cookie : seul votre choix de thème clair ou sombre est gardé dans votre navigateur, et rien n'en sort.
+			</p>
+
+			<h2>Mesure d'audience</h2>
+			<p>
+				Pour savoir quels articles sont lus, j'utilise Vercel Web Analytics, l'outil de mesure de l'hébergeur du site. Il ne pose pas de cookie : un visiteur est compté grâce à une empreinte calculée à partir de la requête, remise à zéro chaque jour. Elle ne permet de vous suivre ni d'un jour à l'autre, ni d'un site à l'autre.
+			</p>
+			<p>
+				Pour chaque page vue, Vercel note l'adresse de la page, le site d'où vous venez, une localisation approximative (pays, région, ville), le navigateur, le système et le type d'appareil. Rien n'est rattaché à votre adresse IP.
+			</p>
+			<p>
+				Ces statistiques ne servent qu'à moi, et je ne les croise avec rien. J'en garde des totaux par jour (pages vues par page, par site d'origine, par pays, par type d'appareil), qui ne disent rien d'un visiteur en particulier.
+			</p>
+			<p>
+				C'est pourquoi il n'y a pas de bannière de cookies : la <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies-solutions-pour-les-outils-de-mesure-daudience" rel="noopener">CNIL dispense de consentement</a> une mesure d'audience qui produit des statistiques anonymes pour le seul compte de l'éditeur du site.
+			</p>
+
+			<h2>Hébergement</h2>
+			<p>
+				Le site est hébergé par Vercel Inc., une société américaine. Comme tout hébergeur, Vercel traite les données techniques de chaque connexion, adresse IP comprise, pour vous envoyer les pages.
+			</p>
+
+			<h2>Formulaire de contact</h2>
+			<p>
+				Si vous m'écrivez depuis la <a href="/contact/">page contact</a>, votre nom (facultatif), votre adresse e-mail et votre message m'arrivent par e-mail, envoyés par le service Resend. Je ne m'en sers que pour vous répondre : pas de liste de diffusion, rien de revendu.
+			</p>
+
+			<h2>Commentaires</h2>
+			<p>
+				Les commentaires des articles passent par Giscus et sont enregistrés dans GitHub Discussions. Pour commenter, vous vous connectez avec votre compte GitHub : votre pseudo et votre message sont alors publics. Le module se charge quand vous arrivez aux commentaires.
+			</p>
+
+			<h2>Services tiers</h2>
+			<ul>
+				<li>Visionneuse d'images des articles : chargée depuis jsDelivr quand une image s'affiche.</li>
+				<li>Vidéos YouTube : rien ne vient de YouTube avant votre clic sur la lecture. La vidéo passe alors par youtube-nocookie.com.</li>
+				<li>Simulateur d'économies de l'article sur Tado : formulaire Tally, chargé depuis tally.so avec l'article.</li>
+				<li>Liens Amazon : certains sont des liens d'affiliation. Si vous achetez après avoir cliqué, je touche une commission, sans surcoût pour vous. Amazon dépose alors ses propres cookies, sur son site.</li>
+			</ul>
+
+			<h2>Visites des robots</h2>
+			<p>
+				Le site note les visites des robots (moteurs de recherche, robots des IA) pour vérifier comment le blog est lu : page demandée, nom du robot, adresse IP, pays. Les visiteurs humains ne sont jamais notés. L'adresse IP est effacée au bout de 30 jours.
+			</p>
+
+			<h2>Vos droits</h2>
+			<p>
+				Pour une question, ou pour faire effacer un message ou un commentaire, écrivez-moi depuis la <a href="/contact/">page contact</a>. Vous pouvez aussi adresser une réclamation à la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>.
+			</p>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.privacy {
+		padding-block: 2.5rem 3rem;
+	}
+
+	.privacy h1 {
+		font-size: 2.2rem;
+		margin-bottom: 1rem;
+	}
+
+	.privacy h2 {
+		font-size: 1.35rem;
+		margin: 2.25rem 0 0.6rem;
+	}
+
+	.privacy p,
+	.privacy li {
+		font-size: 1.05rem;
+		line-height: 1.65;
+	}
+
+	.privacy p {
+		margin: 0 0 1rem;
+	}
+
+	.privacy__lead {
+		color: rgb(var(--gray-dark));
+	}
+
+	.privacy ul {
+		margin: 0 0 1rem;
+		padding-left: 1.25rem;
+	}
+
+	.privacy li {
+		margin-bottom: 0.5rem;
+	}
+
+	@media (max-width: 560px) {
+		.privacy {
+			padding-block: 1.75rem 2.5rem;
+		}
+
+		.privacy h1 {
+			font-size: 1.9rem;
+		}
+	}
+</style>

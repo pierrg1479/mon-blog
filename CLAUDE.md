@@ -117,7 +117,7 @@ Même principe que Guibolles. Tout est généré au build : un nouvel article pu
 - Ce que la conversion fait : YAML gardé en bloc de code, images remplacées par leur légende, FAQ en questions H3, `AffiliateInline` en ligne « Produit : nom, prix (lien affilié) », encadrés en citation. Table des matières, partage, auteur, articles liés et commentaires sortent. Un nouveau composant MDX doit être prévu dans `simplify()`, sinon il passe brut.
 - Les `.md` sont servis en `text/markdown` avec un en-tête `Link: rel="canonical"` vers la page (`vercel.json`), contre la duplication. Hors sitemap, pas de `Disallow`.
 - **`llms.txt`** : `src/pages/llms.txt.ts`, articles FR et EN avec leur `description`, puis les pages.
-- **`robots.txt`** : `public/robots.txt`, tout ouvert avec le lien vers le sitemap. Une page à exclure de l'index ne passe jamais par un `Disallow`, qui empêcherait Google de lire le `noindex`. Page du site : l'ajouter à `src/noindex-pages.mjs` (balise robots « noindex, follow », hors sitemap, hors `llms.txt`, sans `.md` ; elle reste dans le menu), comme la page matériel FR et EN depuis le 04/12/2026 (demande de Pierre). Page sans `BaseHead` : en-tête `X-Robots-Tag` dans `vercel.json` (cas de `/admin/`).
+- **`robots.txt`** : `public/robots.txt`, tout ouvert avec le lien vers le sitemap. Une page à exclure de l'index ne passe jamais par un `Disallow`, qui empêcherait Google de lire le `noindex`. Page du site : l'ajouter à `src/noindex-pages.mjs` (balise robots « noindex, follow », hors sitemap, hors `llms.txt`, sans `.md` ; elle reste dans le menu), comme la page matériel FR et EN depuis le 04/12/2026 (demande de Pierre) et la page confidentialité FR et EN depuis le 06/12/2026. Page sans `BaseHead` : en-tête `X-Robots-Tag` dans `vercel.json` (cas de `/admin/`).
 
 ## Relevé des visites des robots (`middleware.ts`)
 
@@ -126,8 +126,17 @@ Depuis le 04/12/2026 : `middleware.ts` (Vercel Routing Middleware, à la racine)
 - Le format des lignes est un contrat avec le relevé, décrit en tête du fichier et dans `~/Projects/Homelab/lxc/104-seo/logs/LISEZMOI.md` : ne pas le changer d'un seul côté.
 - Le middleware tourne avant le cache sur chaque page vue, humains compris. En production, Vercel le place lui-même dans plusieurs régions (Francfort et Londres pour l'Europe, pas Paris) : environ 25 à 30 ms de plus par page vue depuis la France (mesuré le 04/12). En préversion, il n'est qu'à Washington et ajoute environ 100 ms : ne pas juger la vitesse du site sur une préversion.
 - `"regions": ["cdg1"]` dans `vercel.json` place à Paris les pages rendues à la demande, pas le middleware : l'accueil est passé d'environ 160 à 80 ms depuis la France, au prix d'un aller-retour transatlantique pour les visiteurs d'Amérique.
-- Le `matcher` exclut images, polices, CSS, JS et `_astro/` (quota d'appels de l'offre gratuite). Un nouveau dossier de fichiers statiques s'y ajoute.
+- Le `matcher` exclut images, polices, CSS, JS, `_astro/` et `_vercel/` (quota d'appels de l'offre gratuite ; `/_vercel/insights/view` reçoit un envoi de la mesure d'audience à chaque page vue). Un nouveau dossier de fichiers statiques s'y ajoute.
 - Arrêter la collecte : supprimer `middleware.ts`. Aucune clé dans le dépôt : `KV_REST_API_URL` et `KV_REST_API_TOKEN` restent chez Vercel.
+
+## Mesure d'audience (Vercel Web Analytics)
+
+Depuis le 06/12/2026, à la place de Google Tag Manager (retiré de toutes les pages) : mesure gratuite et sans bannière, choix de Pierre (CNIL : statistiques anonymes pour le seul éditeur, visiteurs informés).
+
+- Composant `<Analytics />` de `@vercel/analytics` dans `Footer.astro`, donc sur toutes les pages FR et EN qui ont le pied de page. Pas dans `BaseHead` : son élément `<vercel-analytics>` fermerait le `<head>` avant les styles d'Astro.
+- Offre Hobby : 30 jours d'historique chez Vercel, 50 000 événements par mois partagés entre les projets du compte. Chiffres lisibles avec le connecteur Vercel (`aggregate_pageviews`, `count_pageviews`).
+- Page confidentialité : `src/pages/confidentialite.astro` et `src/pages/en/privacy.astro`, liées en bas du pied de page, hors index. Elles décrivent ce que fait le site (mesure, contact Resend, Giscus, jsDelivr, YouTube, Tally, Amazon, relevé des robots) : un nouveau service tiers ou un changement de mesure s'y ajoute, dans les deux langues.
+- **Archivage au-delà de 30 jours** : `api/archive-trafic.ts`, fonction privée lancée chaque nuit par la tâche planifiée Vercel `archive-trafic` (`vercel.json`, 01:15 UTC à 15 min près). Elle relit les 3 derniers jours UTC terminés par l'API Web Analytics et les copie dans Upstash « robots-blog » sous `trafic:AAAA-MM-JJ` (30 jours), que le 104 relève avec sa clé en lecture seule. Le format est un contrat avec le relevé du 104, décrit en tête du fichier : ne pas le changer d'un seul côté. Jeton : `VERCEL_ANALYTICS_TOKEN` (créé par Pierre, sensible, Production seulement). Historique des passages : `vercel schedules executions list archive-trafic` (CLI 68 ou plus).
 
 ## Home Assistant (MCP)
 
