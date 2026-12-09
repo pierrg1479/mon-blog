@@ -2,9 +2,11 @@
 interface Props {
 	date: Date;
 	lang?: 'fr' | 'en';
+	// « UTC » pour une date du registre des dates (minuit UTC du jour inscrit)
+	timeZone?: string;
 }
 
-const { date, lang = 'fr' } = Astro.props;
+const { date, lang = 'fr', timeZone } = Astro.props;
 ---
 
 <time datetime={date.toISOString()}>
@@ -13,6 +15,7 @@ const { date, lang = 'fr' } = Astro.props;
 			year: 'numeric',
 			month: 'short',
 			day: 'numeric',
+			timeZone,
 		})
 	}
 </time>

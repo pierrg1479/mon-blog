@@ -214,16 +214,17 @@ function frontmatter(doc, url, lang) {
 	return `---\n${lines.join('\n')}\n---\n\n`;
 }
 
-export function toMarkdown(html, pathname) {
-	const kind = markdownKind(pathname);
-	if (!kind) return null;
+const pageOf = (html, pathname) => {
 	const doc = parse(html, { comment: false });
-	// Page hors index (article non répertorié) : pas de version .md
-	if (/noindex/.test(doc.querySelector('meta[name="robots"]')?.getAttribute('content') ?? '')) return null;
 	const lang = doc.querySelector('html')?.getAttribute('lang') === 'en' ? 'en' : 'fr';
 	const url = doc.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? new URL(pathname, SITE).href;
+	return { doc, lang, url };
+};
+
+/** Contenu utile en Markdown, sans en-tête (le doc est modifié au passage) */
+function bodyOf({ doc, lang, url }, kind) {
 	const content = simplify(contentOf(doc, kind), { lang, url });
-	const body = turndown()
+	return turndown()
 		.turndown(content.toString())
 		// Turndown aligne le texte des listes sur 4 colonnes (« -   ») : une espace suffit
 		.replace(/^(\s*)(-|\d+\.)\s{2,}/gm, '$1$2 ')
@@ -231,6 +232,28 @@ export function toMarkdown(html, pathname) {
 		.replace(/^(#+ \d+)\\\./gm, '$1.')
 		.replace(/\n{3,}/g, '\n\n')
 		.trim();
+}
+
+/**
+ * Contenu de n'importe quelle page en Markdown, sans en-tête ni dates : c'est ce texte que
+ * src/integrations/dates-pages.mjs empreinte. Pages sans version .md comprises (hors index,
+ * non répertoriées). Null si la page n'a pas de <main> (redirection).
+ */
+export function contentMarkdown(html, pathname) {
+	const page = pageOf(html, pathname);
+	const kind = markdownKind(pathname) ?? 'page';
+	if (kind === 'page' && !page.doc.querySelector('main')) return null;
+	return bodyOf(page, kind);
+}
+
+export function toMarkdown(html, pathname) {
+	const kind = markdownKind(pathname);
+	if (!kind) return null;
+	const page = pageOf(html, pathname);
+	const { doc, lang, url } = page;
+	// Page hors index (article non répertorié) : pas de version .md
+	if (/noindex/.test(doc.querySelector('meta[name="robots"]')?.getAttribute('content') ?? '')) return null;
+	const body = bodyOf(page, kind);
 	return `${frontmatter(doc, url, lang)}${body}\n`;
 }
 

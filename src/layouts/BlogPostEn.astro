@@ -15,6 +15,8 @@ import RelatedPosts, { type RelatedPost } from '../components/RelatedPosts.astro
 import CodeCopy from '../components/CodeCopy.astro';
 import type { MarkdownHeading } from 'astro';
 import { canonicalFor } from '../schema';
+import registreDates from '../dates-pages.json';
+import { dateModifiee, jourLocal } from '../dates-pages.mjs';
 import { articleSchemaImages } from '../schema-images';
 import '../styles/article-ultra-clean.css';
 import '../styles/article-patch.css';
@@ -24,7 +26,6 @@ type Props = {
 	title: string;
 	description: string;
 	pubDate: Date;
-	updatedDate?: Date;
 	heroImage?: any;
 	heroAlt?: string;
 	content?: string;
@@ -40,7 +41,6 @@ const {
 	title,
 	description,
 	pubDate,
-	updatedDate,
 	heroImage,
 	heroAlt,
 	content,
@@ -55,9 +55,11 @@ const siteBase = Astro.site?.href ?? Astro.url.origin;
 const canonicalUrl = canonicalFor(Astro.url.pathname);
 const displayTitle = h1 || title;
 
-// "Mis à jour" seulement si updatedDate est renseigné et tombe un autre jour que la publication
-const toDay = (date: Date) => date.toISOString().slice(0, 10);
-const showUpdated = updatedDate !== undefined && toDay(updatedDate) !== toDay(pubDate);
+// Date de modification : registre src/dates-pages.json (empreinte du contenu, tenu au build).
+// Elle sert à la date affichée, au JSON-LD et à article:modified_time.
+const modifiedDate = dateModifiee(registreDates, Astro.url.pathname, pubDate);
+// Affichée seulement si elle tombe un autre jour que la publication
+const showUpdated = modifiedDate.toISOString().slice(0, 10) !== jourLocal(pubDate);
 
 const heroImageSource = heroImage
 	? typeof heroImage === 'string'
@@ -122,7 +124,7 @@ if (translationUrl) {
 			alternates={alternates}
 			type="article"
 			publishedTime={pubDate}
-			modifiedTime={updatedDate}
+			modifiedTime={modifiedDate}
 			noindex={unlisted}
 		/>
 		<ArticleSchema
@@ -130,7 +132,7 @@ if (translationUrl) {
 			headline={displayTitle}
 			description={description}
 			datePublished={pubDate}
-			dateModified={updatedDate}
+			dateModified={modifiedDate}
 			image={schemaImage}
 			canonicalUrl={canonicalUrl}
 			author={author}
@@ -484,10 +486,10 @@ if (translationUrl) {
 								<span class="meta-date">
 									Published on{' '}
 									<FormattedDate date={pubDate} lang="en" />
-									{showUpdated && updatedDate && (
+									{showUpdated && (
 										<>
 											{' • Updated on '}
-											<FormattedDate date={updatedDate} lang="en" />
+											<FormattedDate date={modifiedDate} lang="en" timeZone="UTC" />
 										</>
 									)}
 								</span>

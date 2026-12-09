@@ -8,7 +8,7 @@ const blogSchema = ({ image }) =>
 		description: z.string(),
 		// Transform string to Date object
 		pubDate: z.coerce.date(),
-		updatedDate: z.coerce.date().optional(),
+		// Pas de date de modification ici : elle vient du registre src/dates-pages.json
 		heroImage: image().optional(),
 		// Texte alternatif de l'image principale (par défaut : le H1)
 		heroAlt: z.string().optional(),

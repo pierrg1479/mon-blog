@@ -5,6 +5,7 @@ import vercel from '@astrojs/vercel';
 import { frToEnPaths } from './src/translations.mjs';
 import { isNoindexPath } from './src/noindex-pages.mjs';
 import markdownVersions from './src/integrations/markdown-versions.mjs';
+import datesPages, { lireRegistre } from './src/integrations/dates-pages.mjs';
 import { readdirSync, readFileSync } from 'node:fs';
 
 const site = 'https://www.the-optimization-guy.com';
@@ -20,9 +21,13 @@ const unlistedPaths = new Set(
 );
 const enToFrPaths = Object.fromEntries(Object.entries(frToEnPaths).map(([fr, en]) => [en, fr]));
 
-// Hreflang dans le sitemap : mêmes paires que le <head> (BaseHead), x-default sur le FR
-function withHreflang(item) {
+// Sitemap : lastmod tiré du registre des dates (src/dates-pages.json, relu à jour en fin de build ;
+// pages rendues à la demande comme l'accueil : pas de lastmod), et hreflang : mêmes paires que
+// le <head> (BaseHead), x-default sur le FR
+function withLastmodAndHreflang(item) {
   const path = new URL(item.url).pathname;
+  const lastmod = lireRegistre()[path]?.date;
+  if (lastmod) item.lastmod = lastmod;
   const frPath = frToEnPaths[path] ? path : enToFrPaths[path];
   if (!frPath) return item;
   const fr = new URL(frPath, site).href;
@@ -44,13 +49,15 @@ export default defineConfig({
   },
   integrations: [
     mdx(),
+    // Avant le sitemap : il lit le registre que cette intégration met à jour
+    datesPages(),
     sitemap({
       filter: (page) => {
         const path = new URL(page).pathname;
         // Hors sitemap : admin, articles non répertoriés, pages hors index (src/noindex-pages.mjs)
         return path !== '/admin/' && !unlistedPaths.has(path) && !isNoindexPath(path);
       },
-      serialize: withHreflang,
+      serialize: withLastmodAndHreflang,
     }),
     markdownVersions(),
   ],

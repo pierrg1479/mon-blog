@@ -89,7 +89,7 @@ Vigilance haute sur l'électricité (encastrement, 230 V, tableau), les batterie
 ### Technique
 
 - Alt text descriptif sur chaque image, noms de fichiers explicites (`tablette-dashboard.jpg`, pas `IMG_1234.jpg`).
-- `updatedDate` dans le frontmatter lors d'une mise à jour significative.
+- Pas de date de modification à écrire à la main : elle vient du registre des dates (voir « Dates de modification »), tenu par le build. Le frontmatter ne porte que `pubDate`.
 - Liens externes vérifiés (pas de 404). Jamais de `href="#"`.
 - La version EN suit les mêmes règles, avec des requêtes et un `title` pensés en anglais.
 
@@ -97,7 +97,7 @@ Vigilance haute sur l'électricité (encastrement, 230 V, tableau), les batterie
 
 - Pas de branche ni de PR : on commite et on pousse directement sur `main` (décision de Pierre, comme sur Guibolles). Une PR ajoutait un build de preview, la revue Codex, l'attente du merge et un mail à chaque commentaire de bot.
 - Tout push sur `main` déploie en production (build Vercel d'environ 20 s) : `npm run build` doit passer en local avant chaque push, et une modif visible se vérifie dans le rendu local (`npm run dev`) avant de pousser.
-- Workflow : modifier, `npm run build`, vérifier, puis `git add <fichiers> && git commit -m "..." && git push origin main`. Si `main` a bougé entre-temps : `git pull --rebase origin main` avant de pousser.
+- Workflow : modifier, `npm run build`, vérifier, puis `git add <fichiers> && git commit -m "..." && git push origin main`. Si le build a changé `src/dates-pages.json`, il part dans le même commit que le contenu modifié. Si `main` a bougé entre-temps : `git pull --rebase origin main` avant de pousser.
 - `vercel.json` porte `"github": {"silent": true}` : le bot Vercel ne commente plus les commits ni les PR (c'étaient des mails à chaque fois).
 - Messages de commit courts, en français, à l'impératif ("Ajoute l'article...", "Corrige le lien...").
 - Ne commiter ni brouillon contenant des données privées, ni fichier `.env`.
@@ -118,6 +118,16 @@ Même principe que Guibolles. Tout est généré au build : un nouvel article pu
 - Les `.md` sont servis en `text/markdown` avec un en-tête `Link: rel="canonical"` vers la page (`vercel.json`), contre la duplication. Hors sitemap, pas de `Disallow`.
 - **`llms.txt`** : `src/pages/llms.txt.ts`, articles FR et EN avec leur `description`, puis les pages.
 - **`robots.txt`** : `public/robots.txt`, tout ouvert avec le lien vers le sitemap. Une page à exclure de l'index ne passe jamais par un `Disallow`, qui empêcherait Google de lire le `noindex`. Page du site : l'ajouter à `src/noindex-pages.mjs` (balise robots « noindex, follow », hors sitemap, hors `llms.txt`, sans `.md` ; elle reste dans le menu), comme la page matériel FR et EN depuis le 04/12/2026 (demande de Pierre) et la page confidentialité FR et EN depuis le 06/12/2026. Page sans `BaseHead` : en-tête `X-Robots-Tag` dans `vercel.json` (cas de `/admin/`).
+
+## Dates de modification (registre `src/dates-pages.json`)
+
+Depuis le 08/12/2026 (demande de Pierre) : une seule source pour la date de modification d'une page. Elle alimente « Modifié le » sous « Publié le » (EN : « Updated on », affichée seulement si elle tombe un autre jour que la publication), le `dateModified` du JSON-LD, `article:modified_time`, le champ `updated` du `.md` et le `lastmod` du sitemap.
+
+- Le registre est tenu en fin de build par `src/integrations/dates-pages.mjs` : pour chaque page générée au build, empreinte SHA-256 du contenu tiré du HTML fini (le même texte que la version `.md` : sans menu, pied de page, articles liés ni dates). Même empreinte : la date ne bouge pas, quel que soit le nombre de builds. Empreinte changée : la date passe au jour du build (Paris). Jamais la date du fichier.
+- Toute modification du texte d'une page (coquille comprise) change sa date ; un changement de style, de mise en page ou d'image sans changement de légende ne la change pas.
+- Nouvel article : il prend sa date de publication. Entrée sans empreinte : sa date est gardée (sert à fixer une date à la main pour une nouvelle page hors article). Pages rendues à la demande (accueil, contact, confidentialité) : hors registre, pas de `lastmod`.
+- En local, si une date affichée change, `npm run build` se relance une fois tout seul (`scripts/dates-pages-relance.mjs`) pour que la page montre la nouvelle. Chez Vercel, le registre n'est jamais réécrit : celui du commit fait foi, un écart est seulement signalé dans le journal du build (commit poussé sans `npm run build` local).
+- Ne pas éditer les dates du registre à la main, sauf pour corriger une erreur. Dates initiales (08/12/2026) : celles déjà publiées pour les articles ; pour à propos, collaborer et matériel (FR et EN), jour de leur dernière vraie modification de texte dans l'historique git.
 
 ## Relevé des visites des robots (`middleware.ts`)
 
