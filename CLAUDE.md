@@ -121,7 +121,7 @@ Même principe que Guibolles. Tout est généré au build : un nouvel article pu
 
 ## Dates de modification (registre `src/dates-pages.json`)
 
-Depuis le 08/12/2026 (demande de Pierre) : une seule source pour la date de modification d'une page. Elle alimente « Modifié le » sous « Publié le » (EN : « Updated on », affichée seulement si elle tombe un autre jour que la publication), le `dateModified` du JSON-LD, `article:modified_time`, le champ `updated` du `.md` et le `lastmod` du sitemap.
+Depuis le 08/12/2026 (demande de Pierre) : une seule source pour la date de modification d'une page. Elle alimente « Mis à jour le » sous « Publié le » (EN : « Updated on », affichée seulement si elle tombe un autre jour que la publication), le `dateModified` du JSON-LD, `article:modified_time`, le champ `updated` du `.md` et le `lastmod` du sitemap.
 
 - Le registre est tenu en fin de build par `src/integrations/dates-pages.mjs` : pour chaque page générée au build, empreinte SHA-256 du contenu tiré du HTML fini (le même texte que la version `.md` : sans menu, pied de page, articles liés ni dates). Même empreinte : la date ne bouge pas, quel que soit le nombre de builds. Empreinte changée : la date passe au jour du build (Paris). Jamais la date du fichier.
 - Toute modification du texte d'une page (coquille comprise) change sa date ; un changement de style, de mise en page ou d'image sans changement de légende ne la change pas.
