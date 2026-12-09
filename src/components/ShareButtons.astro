@@ -137,7 +137,9 @@ const whatsappUrl = `https://wa.me/?text=${encodedTitle}%20${encodedUrl}`;
     border-bottom: 1px solid #e5e7eb;
   }
 
-  [data-theme='dark'] .share-buttons {
+  /* Mode sombre : classe « dark » sur <html> (ThemeToggle) ; la règle générale
+     .share-button couvre aussi le bouton copier, sans masquer son survol ni « copié » */
+  :global(html.dark) .share-buttons {
     border-color: #374151;
   }
 
@@ -148,7 +150,7 @@ const whatsappUrl = `https://wa.me/?text=${encodedTitle}%20${encodedUrl}`;
     color: #6b7280;
   }
 
-  [data-theme='dark'] .share-label {
+  :global(html.dark) .share-label {
     color: #9ca3af;
   }
 
@@ -171,7 +173,7 @@ const whatsappUrl = `https://wa.me/?text=${encodedTitle}%20${encodedUrl}`;
     cursor: pointer;
   }
 
-  [data-theme='dark'] .share-button {
+  :global(html.dark) .share-button {
     background: #1f2937;
     border-color: #374151;
     color: #9ca3af;
@@ -221,11 +223,6 @@ const whatsappUrl = `https://wa.me/?text=${encodedTitle}%20${encodedUrl}`;
     position: relative;
     background: #f9fafb;
     border: 1px solid #e5e7eb;
-  }
-
-  [data-theme='dark'] .share-button.copy {
-    background: #1f2937;
-    border-color: #374151;
   }
 
   .share-button.copy svg:not(.check-icon) {
