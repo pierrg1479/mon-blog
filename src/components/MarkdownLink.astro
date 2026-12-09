@@ -1,0 +1,60 @@
+---
+// Lien visible vers la version Markdown de l'article (index.md), juste sous la fin du texte.
+// Test d'Abondance (08/12/2026) : Googlebot et PerplexityBot ne suivent pas la seule balise
+// <link rel="alternate" type="text/markdown"> du <head> ; un lien visible est lu par presque tous les robots.
+// Placé après [data-article-end] : il n'entre ni dans le .md ni dans l'empreinte des dates.
+interface Props {
+	href: string;
+	lang?: 'fr' | 'en';
+}
+
+const { href, lang = 'fr' } = Astro.props;
+const t =
+	lang === 'en'
+		? { link: 'Markdown version of this article', note: 'plain text, handy for AI assistants' }
+		: { link: 'Version Markdown de cet article', note: 'texte seul, pratique pour les assistants IA' };
+---
+
+<div class="md-version">
+	<svg class="md-version__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+		<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+		<polyline points="14 2 14 8 20 8" />
+		<line x1="8" y1="13" x2="16" y2="13" />
+		<line x1="8" y1="17" x2="13" y2="17" />
+	</svg>
+	<span>
+		<a href={href} type="text/markdown">{t.link}</a>
+		<span class="md-version__note">· {t.note}</span>
+	</span>
+</div>
+
+<style>
+	.md-version {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.5rem;
+		margin: 2.5rem 0 0;
+		font-size: 0.875rem;
+		line-height: 1.5;
+		color: #6b7280;
+	}
+
+	:global(html.dark) .md-version {
+		color: #9ca3af;
+	}
+
+	.md-version__icon {
+		flex-shrink: 0;
+		width: 16px;
+		height: 16px;
+		margin-top: 0.15rem;
+	}
+
+	.md-version a {
+		font-weight: 600;
+	}
+
+	.md-version__note {
+		white-space: normal;
+	}
+</style>

@@ -13,6 +13,8 @@ import FormattedDate from '../components/FormattedDate.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import RelatedPosts, { type RelatedPost } from '../components/RelatedPosts.astro';
 import CodeCopy from '../components/CodeCopy.astro';
+import MarkdownLink from '../components/MarkdownLink.astro';
+import { markdownKind } from '../markdown-pages.mjs';
 import type { MarkdownHeading } from 'astro';
 import { canonicalFor } from '../schema';
 import registreDates from '../dates-pages.json';
@@ -62,6 +64,9 @@ const displayTitleNbsp = displayTitle.replace(/ ([:;!?»])/g, '\u00a0$1').replac
 const modifiedDate = dateModifiee(registreDates, Astro.url.pathname, pubDate);
 // Affichée seulement si elle tombe un autre jour que la publication
 const showUpdated = modifiedDate.toISOString().slice(0, 10) !== jourLocal(pubDate);
+
+// Lien visible vers la version Markdown (pas pour un article non répertorié, qui n'en a pas)
+const markdownPath = !unlisted && markdownKind(Astro.url.pathname) ? `${new URL(canonicalUrl).pathname}index.md` : undefined;
 
 const heroImageSource = heroImage
 	? typeof heroImage === 'string'
@@ -533,6 +538,7 @@ if (translationUrl) {
 						<TableOfContents headings={headings} lang="fr" variant="inline" />
 						<slot />
 						<div data-article-end aria-hidden="true"></div>
+						{markdownPath && <MarkdownLink href={markdownPath} />}
 						<ShareButtons title={displayTitle} />
 						<AuthorBox />
 						<RelatedPosts posts={relatedPosts} lang="fr" />
