@@ -12,20 +12,24 @@
 		"empreinte": "959623cad82f078e"
 	},
 	"/blog/home-assistant-erreurs-a-eviter/": {
-		"date": "2026-02-01",
-		"empreinte": "547af158aeb29a40"
+		"date": "2026-12-31",
+		"empreinte": "7224e0d9ae293d48"
 	},
 	"/blog/mangeoire-oiseau-connectee/": {
 		"date": "2026-11-28",
 		"empreinte": "b2473ca61153376c"
+	},
+	"/blog/mode-maison-home-assistant/": {
+		"date": "2026-12-31",
+		"empreinte": "5d522ddb259205b7"
 	},
 	"/blog/prises-connectees-economies-automatisations/": {
 		"date": "2026-01-25",
 		"empreinte": "29ff6386ecbbe808"
 	},
 	"/blog/rappel-recharge-velo-electrique-home-assistant/": {
-		"date": "2026-10-20",
-		"empreinte": "fcab7b963cdcf82e"
+		"date": "2026-12-31",
+		"empreinte": "f3f38705a085a9b8"
 	},
 	"/blog/tablette-murale-home-assistant/": {
 		"date": "2026-12-04",
@@ -48,12 +52,16 @@
 		"empreinte": "94939e029e316bc2"
 	},
 	"/en/blog/ebike-charging-reminder-home-assistant/": {
-		"date": "2026-10-20",
-		"empreinte": "1483d7189d85a2f6"
+		"date": "2026-12-31",
+		"empreinte": "b4663461f552dcf5"
+	},
+	"/en/blog/home-assistant-house-modes/": {
+		"date": "2026-12-31",
+		"empreinte": "aa102bb05c10d04d"
 	},
 	"/en/blog/home-assistant-mistakes-to-avoid/": {
-		"date": "2026-02-01",
-		"empreinte": "b86f316b3890b360"
+		"date": "2026-12-31",
+		"empreinte": "e14e8e658d1ea559"
 	},
 	"/en/blog/smart-bird-feeder-camera/": {
 		"date": "2026-11-28",

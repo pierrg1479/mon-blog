@@ -1,0 +1,75 @@
+---
+// Grille d'exemples courts : une icône, un titre, une ou deux phrases (HTML permis dans le texte).
+// Liste HTML simple, donc lisible telle quelle dans la version .md.
+const ICONS = {
+  music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  trash: '<path d="M3 6h18M8 6V4h8v2M5 6l1 15h12l1-15M10 11v6M14 11v6"/>',
+  tablet: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M17.5 12h.01"/>',
+  droplet: '<path d="M12 3s6.5 6.6 6.5 11a6.5 6.5 0 0 1-13 0C5.5 9.6 12 3 12 3z"/>',
+  snow: '<path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9 3.5l3 3 3-3M9 20.5l3-3 3 3"/>',
+  tv: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+};
+
+export interface Props {
+  items: { icon: keyof typeof ICONS; title: string; text: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="example-cards not-prose" role="list">
+  {items.map(({ icon, title, text }) => (
+    <li class="example-cards__item">
+      <svg class="example-cards__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS[icon]} />
+      <p class="example-cards__title"><strong>{title}</strong></p>
+      <p class="example-cards__text" set:html={text} />
+    </li>
+  ))}
+</ul>
+
+<style>
+  .example-cards.example-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0 2.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .example-cards .example-cards__item {
+    margin: 0;
+    padding: 1.25rem;
+    border: 1px solid rgb(var(--gray-light));
+    border-radius: 14px;
+    background: rgba(var(--gray-light), 0.25);
+  }
+
+  .example-cards__icon {
+    display: block;
+    box-sizing: content-box;
+    padding: 0.5rem;
+    border-radius: 10px;
+    background: rgb(var(--accent));
+    color: #111827;
+  }
+
+  .example-cards .example-cards__title {
+    margin: 0.75rem 0 0.25rem;
+    line-height: 1.35;
+    color: rgb(var(--black));
+  }
+
+  .example-cards .example-cards__text {
+    margin: 0;
+    font-size: 0.975rem;
+    line-height: 1.55;
+    color: rgb(var(--gray-dark));
+  }
+
+  @media (max-width: 600px) {
+    .example-cards.example-cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -11,6 +11,7 @@ export const frToEnSlugMap = {
 	'tablette-murale-home-assistant': 'wall-mounted-home-assistant-tablet',
 	'mangeoire-oiseau-connectee': 'smart-bird-feeder-camera',
 	'boite-aux-lettres-connectee-home-assistant': 'smart-mailbox-sensor-home-assistant',
+	'mode-maison-home-assistant': 'home-assistant-house-modes',
 };
 
 /** Slug d'article EN → slug FR */

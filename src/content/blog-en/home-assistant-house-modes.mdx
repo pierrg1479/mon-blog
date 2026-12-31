@@ -1,0 +1,494 @@
+---
+h1: "House modes in Home Assistant: what they do and how I set mine up"
+title: 'Home Assistant House Modes: Home, Away, Vacation, Guest'
+description: "Create house modes in Home Assistant: home, away, vacation or guest, selected automatically and used by all your automations."
+pubDate: 'Dec 31 2026'
+heroImage: '../../assets/hero-home-assistant-house-modes-en.jpg'
+heroAlt: "Phone screen showing the list of house modes in Home Assistant: Weekday, Weekend, Away, Guest, Vacation and Staycation, with Staycation selected"
+author:
+  name: Pierre
+  avatar: '/hannibal-cercle.webp'
+  url: 'https://www.reddit.com/user/Patient-Gene703/'
+related: ['wall-mounted-home-assistant-tablet', 'home-assistant-mistakes-to-avoid']
+---
+
+import FaqBlock from '../../components/FaqBlock.astro';
+import ExampleCards from '../../components/ExampleCards.astro';
+import ReadAlso from '../../components/ReadAlso.astro';
+
+Opening the shutters when your alarm goes off is handy on a working Tuesday, and much less so on a Tuesday off. Without shared information, every automation has to guess on its own whether you are working, away or hosting friends.
+
+In my home, one dropdown answers that question for the whole house: the house mode. Here is what it does, how it sets itself most of the time, what it changes day to day, and the code to build your own in Home Assistant.
+
+<div class="callout callout--tip">
+  <p class="callout__title">In short</p>
+  <p class="callout__content">One dropdown holds the modes. One automation selects Weekday, Weekend or Away by itself. You only touch the dropdown for time off and guests, and your other automations adapt.</p>
+</div>
+
+## What is a house mode in Home Assistant?
+
+A house mode is a single piece of information that describes what is going on at home: someone is in, everyone is out, you are on vacation, or guests are staying. Your automations read it and adapt, instead of each one working out who is home and what day it is.
+
+My Christmas tree is a good example. Its smart plug used to need three automations: one for weekdays, one for weekends, and one for family presence on weekends. A single one has replaced them. It reads the mode and applies the matching schedule.
+
+The more automations you have, the more this pays off. In my home, around thirty active automations take the house mode into account. When I have time off, I change one dropdown and they all follow.
+
+## Home, away, vacation: which modes do you need?
+
+Start with three modes: Home, Away and Vacation. Only add another one if at least one automation has to behave differently.
+
+I have six. There is no mode called "Home": I split it into Weekday and Weekend, because the house doesn't run at the same pace.
+
+<figure style="margin: 1.5rem 0;">
+  <img src="/images/mode-maison-home-assistant/liste-modes-maison-home-assistant.webp" alt="House mode dropdown open in Home Assistant, in French, with six options: Weekday (Semaine), Weekend, Away (Absent), Vacation (Vacances), Guest (Invité) and Staycation (Vacances à la maison), the last one being selected" width="616" height="436" loading="lazy" decoding="async" style="display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; border: 1px solid rgba(128, 128, 128, 0.3); border-radius: 12px;" />
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">My list of modes in Home Assistant, in French. From top to bottom: Weekday, Weekend, Away, Vacation, Guest, Staycation.</figcaption>
+</figure>
+
+| Mode | When and by whom | Example in my home |
+|---|---|---|
+| Weekday (work) | Monday to Friday, automatic | The shutters follow the alarm clock. |
+| Weekend | Saturday and Sunday, automatic | The shutters wait until 9 am. |
+| Away | Empty house, automatic | The Christmas tree turns off. |
+| Vacation | Away for several days, by hand | The TV plug is off. |
+| Guest | Family or friends staying, by hand | The towel warmer stays on comfort, even when we go out. |
+| Staycation | Time off at home, by hand | No reminder to charge the e-bike. |
+
+Of the three manual modes, Staycation is the one I use most. I use Vacation and Guest less often.
+
+The difference between the two vacation modes matters. In Vacation, the house is empty and should go to sleep. In Staycation, everyone is home, but nobody is getting up for work.
+
+## How does a house mode work?
+
+A house mode is a dropdown plus one automation that picks the right option. Home Assistant handles everyday situations by itself, and a manual mode (Vacation, Guest, Staycation) always comes first.
+
+<figure style="margin: 1.5rem 0;">
+  <img src="/images/mode-maison-home-assistant/house-mode-priority.webp" alt="Three-step diagram. 1: is a manual mode on (Vacation, Guest, Staycation)? If yes, keep it. 2: is the house empty? If yes, Away. 3: what day is it? Monday to Friday, Weekday; Saturday and Sunday, Weekend." width="1600" height="940" loading="lazy" decoding="async" style="width: 100%; height: auto; border-radius: 8px;" />
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Home Assistant asks three questions in order and stops at the first answer.</figcaption>
+</figure>
+
+The automation asks these questions in order:
+
+1. **Is a manual mode on?** Vacation, Guest or Staycation: it keeps it, even if everyone leaves.
+2. **Is the house empty?** It selects Away.
+3. **What day is it?** Monday to Friday, it selects Weekday. Otherwise, Weekend.
+
+It runs when one of us has arrived or left for at least 5 minutes, every morning at 6 am, and whenever a manual mode is turned on or off. The 5-minute delay keeps a jumpy GPS position from changing the mode.
+
+## What the modes change in my home (a selection)
+
+This is a selection of the automations that use the house mode, not the full list.
+
+### The shutters don't open at the same time
+
+On weekdays, Home Assistant works out the opening time from dawn and the alarm on my phone. In Weekend or Staycation mode, it waits until 9 am. When I have time off, I have no automation to switch off.
+
+### The Christmas tree follows our routine
+
+On weekdays, it turns on with the alarm clock, then again in the evening. In Weekend, Staycation and Guest, it stays on all day. In Away and Vacation, it is off: I didn't want to leave it on unattended.
+
+### The towel warmer remembers the guests
+
+When the house is empty, the towel warmer drops to eco. In Vacation, it goes down to frost protection for the whole trip. In Guest mode, it stays on comfort even when we are out, because our guests may still be in.
+
+### Some reminders go quiet
+
+The reminder to plug in the e-bike isn't sent in Away, Vacation or Staycation: there is no commute to prepare for. It is just one condition added to an automation that already existed.
+
+<ReadAlso
+  slug="ebike-charging-reminder-home-assistant"
+  title="E-bike Charging Reminder and Rain Alert in Home Assistant"
+  lang="en"
+/>
+
+### Also, in brief
+
+<ExampleCards items={[
+  { icon: "music", title: "Wake-up music", text: "It starts a few minutes after my phone alarm, except in Vacation, Staycation and Guest." },
+  { icon: "trash", title: "Bin reminders", text: "I get a notification the evening before collection day. It isn’t sent in Vacation." },
+  { icon: "tablet", title: "Wall-mounted tablet", text: "Its screen turns off completely in Vacation, instead of staying on standby." },
+  { icon: "droplet", title: "Office dehumidifier", text: "It stops in Vacation. In Staycation, its morning hours shift later." },
+  { icon: "snow", title: "Portable air conditioner", text: "If it is still running, it turns off as soon as the house goes to Away or Vacation." },
+  { icon: "tv", title: "TV plug", text: "It is off in Vacation. I explain the principle in my article on <a href='/en/blog/smart-plugs-savings-automations/'>smart plugs</a>." },
+]} />
+
+### Heating stays with Tado
+
+Heating would be the most obvious example, yet I haven't linked it to the house mode. I did build the automations, then turned them off: Tado already handles away periods, and two systems driving the same radiators end up contradicting each other.
+
+There is also a subscription issue. [Tado limits its API to 100 requests per day](https://support.tado.com/en/articles/12165739-limitation-for-rest-api-usage) without the Auto-Assist subscription, versus 20,000 with it. I only subscribe for part of the year, so for now I leave Tado in charge. My figures are in [my Tado review after 2 years](/en/blog/tado-review-2-years-gas-savings/).
+
+## Patio mode, a mode of its own
+
+Patio mode tells Home Assistant that the evening is carrying on outside. I created it because the house thought the day was over while we were still sitting on the patio: the outdoor light went off after 5 minutes, the kitchen shutter closed and the night alarm armed itself.
+
+When I turn it on, the outdoor light stays on, the kitchen shutter stays open and the alarm waits until we are back inside. When I turn it off, everything goes back to normal. If I forget, I get a reminder, then the mode ends by itself during the night.
+
+Patio mode doesn't replace the current mode, it comes on top of it. On a Saturday evening outside, the house is in Weekend and in patio mode at the same time.
+
+The dropdown only holds one choice, though. If "Patio" were in it, selecting it would take the house out of Weekend mode. So I created a separate toggle, which I turn on in addition to the current mode.
+
+<div class="callout callout--note">
+  <p class="callout__title">Dropdown or toggle?</p>
+  <p class="callout__content">Situations that rule each other out belong in the dropdown: the house is in Away or in Weekend, never both. A situation that comes on top of the others deserves its own toggle, like patio mode.</p>
+</div>
+
+In the code, you only need to add a condition to the automations involved. This one stops the patio light from going back to automatic control:
+
+<details>
+<summary>View YAML code</summary>
+
+```yaml
+conditions:
+  - condition: state
+    entity_id: input_boolean.patio_mode
+    state: "off"
+```
+
+</details>
+
+## Create a house mode in Home Assistant, step by step
+
+You need a dropdown, possibly a few toggles, and one automation. Everything is created from the Home Assistant interface, with nothing extra to install.
+
+### Step 1: create the list of modes
+
+Go to Settings, Devices & services, Helpers, select Create helper, then [Dropdown](https://www.home-assistant.io/integrations/input_select/). Name it "House mode" and add one option per mode.
+
+Don't set an initial value: Home Assistant will then restore the last known mode after a restart.
+
+### Step 2: start with three modes
+
+To begin with, a Home, Away, Vacation dropdown and this automation are enough. It is a cut-down version of mine: it switches between Home and Away based on the number of people in the home zone, and leaves everything alone while Vacation is selected.
+
+<details>
+<summary>View YAML code</summary>
+
+```yaml
+alias: House - Mode selection (simple version)
+description: Home or Away based on presence. Vacation is set by hand.
+triggers:
+  - trigger: numeric_state
+    entity_id: zone.home
+    below: 1
+    for: "00:05:00"
+    id: leaving
+  - trigger: numeric_state
+    entity_id: zone.home
+    above: 0
+    id: arriving
+conditions:
+  - condition: not
+    conditions:
+      - condition: state
+        entity_id: input_select.house_mode
+        state: Vacation
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: leaving
+        sequence:
+          - action: input_select.select_option
+            target:
+              entity_id: input_select.house_mode
+            data:
+              option: Away
+      - conditions:
+          - condition: trigger
+            id: arriving
+        sequence:
+          - action: input_select.select_option
+            target:
+              entity_id: input_select.house_mode
+            data:
+              option: Home
+mode: single
+```
+
+</details>
+
+When you get back from vacation, select Home yourself: the automation then takes over again.
+
+### Step 3: add the manual modes
+
+My full version uses one [toggle helper](https://www.home-assistant.io/integrations/input_boolean/) per manual mode: `vacation_mode`, `guest_mode` and `staycation_mode`. They act as a memory: as long as one of them is on, the automation won't go back to Weekday or Away.
+
+The dropdown and the toggles stay in sync both ways. Selecting "Guest" in the dropdown turns the Guest toggle on and the other two off. Turning the Guest toggle off recalculates the mode.
+
+To move from one manual mode to another, use the dropdown rather than the toggles: if two toggles are on at once, Vacation wins, then Guest.
+
+<details>
+<summary>View YAML code</summary>
+
+```yaml
+alias: House - Automatic mode selection
+description: >-
+  Weekday, Weekend or Away based on presence and day. A manual mode
+  (Vacation, Guest, Staycation) always takes priority.
+triggers:
+  # Real presence changes, stable for 5 minutes
+  - trigger: state
+    entity_id:
+      - person.person_1
+      - person.person_2
+    to: null
+    for: "00:05:00"
+  # Switch from Weekend to Weekday, and back
+  - trigger: time
+    at: "06:00:00"
+  - trigger: state
+    entity_id:
+      - input_boolean.vacation_mode
+      - input_boolean.guest_mode
+      - input_boolean.staycation_mode
+    to: "on"
+  - trigger: state
+    entity_id: input_select.house_mode
+    id: mode_changed
+  - trigger: state
+    entity_id:
+      - input_boolean.vacation_mode
+      - input_boolean.guest_mode
+      - input_boolean.staycation_mode
+    to: "off"
+    id: manual_mode_off
+conditions:
+  # A toggle turned off by an automation must not trigger a new calculation,
+  # otherwise a choice made by hand in the dropdown would be overwritten
+  - condition: template
+    value_template: >-
+      {{ trigger.id != 'manual_mode_off'
+         or trigger.to_state.context.parent_id is none }}
+actions:
+  - choose:
+      # The mode just changed: align the three toggles
+      - conditions:
+          - condition: trigger
+            id: mode_changed
+        sequence:
+          - if:
+              - condition: state
+                entity_id: input_select.house_mode
+                state: Staycation
+            then:
+              - action: input_boolean.turn_on
+                target:
+                  entity_id: input_boolean.staycation_mode
+            else:
+              - action: input_boolean.turn_off
+                target:
+                  entity_id: input_boolean.staycation_mode
+          - if:
+              - condition: state
+                entity_id: input_select.house_mode
+                state: Vacation
+            then:
+              - action: input_boolean.turn_on
+                target:
+                  entity_id: input_boolean.vacation_mode
+            else:
+              - action: input_boolean.turn_off
+                target:
+                  entity_id: input_boolean.vacation_mode
+          - if:
+              - condition: state
+                entity_id: input_select.house_mode
+                state: Guest
+            then:
+              - action: input_boolean.turn_on
+                target:
+                  entity_id: input_boolean.guest_mode
+            else:
+              - action: input_boolean.turn_off
+                target:
+                  entity_id: input_boolean.guest_mode
+      # 1. A manual mode is on: it wins
+      - conditions:
+          - condition: state
+            entity_id: input_boolean.vacation_mode
+            state: "on"
+        sequence:
+          - action: input_select.select_option
+            target:
+              entity_id: input_select.house_mode
+            data:
+              option: Vacation
+      - conditions:
+          - condition: state
+            entity_id: input_boolean.guest_mode
+            state: "on"
+        sequence:
+          - action: input_select.select_option
+            target:
+              entity_id: input_select.house_mode
+            data:
+              option: Guest
+      - conditions:
+          - condition: state
+            entity_id: input_boolean.staycation_mode
+            state: "on"
+        sequence:
+          - action: input_select.select_option
+            target:
+              entity_id: input_select.house_mode
+            data:
+              option: Staycation
+      # 2. Nobody home
+      - conditions:
+          - condition: not
+            conditions:
+              - condition: state
+                entity_id: person.person_1
+                state: home
+          - condition: not
+            conditions:
+              - condition: state
+                entity_id: person.person_2
+                state: home
+        sequence:
+          - action: input_select.select_option
+            target:
+              entity_id: input_select.house_mode
+            data:
+              option: Away
+      # 3. Someone is home: the day decides
+      - conditions:
+          - condition: time
+            weekday:
+              - sat
+              - sun
+        sequence:
+          - action: input_select.select_option
+            target:
+              entity_id: input_select.house_mode
+            data:
+              option: Weekend
+    default:
+      - action: input_select.select_option
+        target:
+          entity_id: input_select.house_mode
+        data:
+          option: Weekday (work)
+mode: queued
+max: 3
+```
+
+</details>
+
+Replace the two `person` entities with your own, and keep exactly the same option names in the dropdown and in the code. I translated the names for this article; mine are in French.
+
+### Step 4: use the mode in your automations
+
+You can use the mode in two ways: as a condition, to block or allow an action, and as a trigger, to act as soon as it changes. The Christmas tree automation does both.
+
+Here is a lighter version of mine, with example times and without the alarm clock part:
+
+<details>
+<summary>View YAML code</summary>
+
+```yaml
+alias: Christmas tree - Follow the house mode
+triggers:
+  - trigger: time
+    at:
+      - "09:00:00"
+      - "18:00:00"
+      - "23:00:00"
+  - trigger: state
+    entity_id: input_select.house_mode
+    to: null
+  - trigger: homeassistant
+    event: start
+actions:
+  - choose:
+      # All day when we are home
+      - conditions:
+          - condition: state
+            entity_id: input_select.house_mode
+            state:
+              - Weekend
+              - Staycation
+              - Guest
+          - condition: time
+            after: "09:00:00"
+            before: "23:00:00"
+        sequence:
+          - action: switch.turn_on
+            target:
+              entity_id: switch.christmas_tree_plug
+      # Evenings only on weekdays
+      - conditions:
+          - condition: state
+            entity_id: input_select.house_mode
+            state: Weekday (work)
+          - condition: time
+            after: "18:00:00"
+            before: "23:00:00"
+        sequence:
+          - action: switch.turn_on
+            target:
+              entity_id: switch.christmas_tree_plug
+    # Away, Vacation or outside these hours: off
+    default:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.christmas_tree_plug
+mode: queued
+```
+
+</details>
+
+### Step 5: show the mode on your dashboard
+
+The mode should be visible and quick to change. On [my wall-mounted tablet](/en/blog/wall-mounted-home-assistant-tablet/), it sits in the top bar: tapping it opens the list of modes.
+
+<figure style="margin: 1.5rem 0;">
+  <img src="/images/mode-maison-home-assistant/mode-maison-dashboard-home-assistant.webp" alt="Top bar of my Home Assistant dashboard, in French: the house mode, Semaine (travail), meaning Weekday, comes first, followed by the presence of two people with blurred names and the e-bike battery" width="448" height="62" loading="lazy" decoding="async" style="display: block; width: 100%; max-width: 448px; height: auto; margin: 0 auto; border-radius: 8px;" />
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">The house mode comes first in the tablet's status bar (in French: "Semaine" means weekday). Names blurred.</figcaption>
+</figure>
+
+On a standard dashboard, an Entities card with `input_select.house_mode` shows the dropdown directly.
+
+## The pitfalls I ran into
+
+<div class="callout callout--warning">
+  <p class="callout__title">Two names that look alike</p>
+  <p class="callout__content">One day off, I picked Vacation instead of Staycation. Home Assistant assumed the house was empty and armed the alarm while we were in. The siren went off a few minutes later. The automation now checks that the house really is empty before arming, and otherwise asks me whether I mixed up the two modes.</p>
+</div>
+
+**The mode lags behind when you get home.** When I come home, the house stays in Away for a few minutes while my presence is confirmed. Anything that has to happen on arrival can't wait for Weekday mode: use a door opening as the trigger instead.
+
+**Guests are invisible.** `zone.home` [counts the people set up in Home Assistant](https://www.home-assistant.io/integrations/zone/), not your guests. Without a Guest mode, the house goes to sleep as soon as you leave, even if someone is still in the living room.
+
+**A manual choice can be overwritten.** Selecting "Weekend" on a Tuesday works, but only until the next calculation, at 6 am the next day at the latest. For a situation that lasts, you need a manual mode: that is what Staycation is for.
+
+## My advice: start small
+
+House modes are one of the things I recommend setting up early: not having them is one of [my 9 beginner mistakes](/en/blog/home-assistant-mistakes-to-avoid/). But six modes on day one is too many.
+
+Create Home, Away and Vacation, connect one or two harmless automations, such as a lamp or a plug, and live with them for a few weeks. Leave the alarm for last: it is the least forgiving when you pick the wrong mode.
+
+## FAQ
+
+<FaqBlock items={[
+  {
+    question: "Does Home Assistant have built-in house modes?",
+    answer: "No, there is no ready-made Home, Away, Vacation list. You can create one in a few minutes with a dropdown helper (<code>input_select</code>) and an automation."
+  },
+  {
+    question: "Should I use a dropdown or toggles?",
+    answer: "A dropdown for situations that rule each other out, such as Home, Away and Vacation. A separate toggle for anything that can come on top, such as an evening on the patio."
+  },
+  {
+    question: "How do I switch to away mode automatically?",
+    answer: "Trigger the automation when <code>zone.home</code> stays below 1 for 5 minutes, then select the Away option. The delay avoids false departures caused by an inaccurate GPS position."
+  },
+  {
+    question: "Do I need a Night mode?",
+    answer: "Not necessarily. I don't have one: the automations involved each have their own schedule. A Night mode becomes useful if several actions have to run together at bedtime."
+  },
+  {
+    question: "What if guests stay in the house without me?",
+    answer: "Turn on a Guest mode by hand before you leave. It keeps the house from switching to Away, since your guests aren't counted in the presence."
+  }
+]} />

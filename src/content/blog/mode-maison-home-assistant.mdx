@@ -1,0 +1,493 @@
+---
+h1: "Les modes de maison dans Home Assistant : à quoi ça sert et comment je les ai mis en place"
+title: 'Mode maison Home Assistant : présent, absent, vacances'
+description: "Créez un mode maison dans Home Assistant : présent, absent, vacances ou invité, choisi tout seul et utilisé par vos automatisations."
+pubDate: 'Dec 31 2026'
+heroImage: '../../assets/hero-mode-maison-home-assistant.jpg'
+heroAlt: "Écran de téléphone avec la liste des modes de maison dans Home Assistant : Semaine, Week-end, Absent, Invité, Vacances et Vacances à la maison, ce dernier étant sélectionné"
+author:
+  name: Pierre
+  avatar: '/hannibal-cercle.webp'
+  url: 'https://www.reddit.com/user/Patient-Gene703/'
+related: ['tablette-murale-home-assistant', 'home-assistant-erreurs-a-eviter']
+---
+
+import FaqBlock from '../../components/FaqBlock.astro';
+import ExampleCards from '../../components/ExampleCards.astro';
+import ReadAlso from '../../components/ReadAlso.astro';
+
+Ouvrir les volets à l'heure du réveil, c'est pratique un mardi de travail, beaucoup moins un mardi de congé. Sans information commune, chaque automatisation doit deviner seule si vous travaillez, si vous êtes parti ou si vous recevez du monde.
+
+Chez moi, une liste déroulante répond à cette question pour toute la maison : c'est le mode maison. Voici à quoi il sert, comment il se choisit presque tout seul, ce qu'il change au quotidien, et le code pour créer le vôtre dans Home Assistant.
+
+<div class="callout callout--tip">
+  <p class="callout__title">L'essentiel</p>
+  <p class="callout__content">Une liste déroulante contient les modes. Une automatisation choisit Semaine, Week-end ou Absent toute seule. Vous ne touchez à la liste que pour les vacances et les invités, et vos autres automatisations s'adaptent.</p>
+</div>
+
+## À quoi sert un mode de maison dans Home Assistant ?
+
+Un mode de maison est une information unique qui décrit la situation du foyer : présent, absent, en vacances, avec des invités. Vos automatisations la lisent pour adapter leur comportement, au lieu de recalculer chacune qui est là et quel jour on est.
+
+Le sapin de Noël en est un bon exemple. J'avais trois automatisations pour sa prise connectée : une pour la semaine, une pour le week-end, une pour la présence de la famille le week-end. Elles sont remplacées par une seule, qui lit le mode et applique l'horaire correspondant.
+
+L'intérêt grandit avec l'installation. Chez moi, une trentaine d'automatisations actives tiennent compte du mode maison. Quand je suis en congé, je change une seule liste, et toutes suivent.
+
+## Présent, absent, vacances : quels modes choisir ?
+
+Commencez par trois modes : Présent, Absent et Vacances. N'en ajoutez un que si au moins une automatisation doit se comporter différemment.
+
+J'en ai six. « Présent » n'existe pas sous ce nom : je l'ai séparé en Semaine et Week-end, parce que la maison ne vit pas au même rythme.
+
+<figure style="margin: 1.5rem 0;">
+  <img src="/images/mode-maison-home-assistant/liste-modes-maison-home-assistant.webp" alt="Liste déroulante « Mode maison » ouverte dans Home Assistant, avec six options : Semaine (travail), Week-end, Absent, Vacances, Invité et Vacances à la maison, cette dernière étant sélectionnée" width="616" height="436" loading="lazy" decoding="async" style="display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; border: 1px solid rgba(128, 128, 128, 0.3); border-radius: 12px;" />
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Ma liste des modes, ouverte dans Home Assistant.</figcaption>
+</figure>
+
+| Mode | Quand et par qui | Exemple chez moi |
+|---|---|---|
+| Semaine (travail) | Du lundi au vendredi, automatique | Les volets suivent le réveil. |
+| Week-end | Samedi et dimanche, automatique | Les volets attendent 9 h. |
+| Absent | Maison vide, automatique | Le sapin s'éteint. |
+| Vacances | Départ de plusieurs jours, à la main | La prise de la télévision est coupée. |
+| Invité | Proches à la maison, à la main | Le sèche-serviettes reste en confort, même si nous sortons. |
+| Vacances à la maison | Congés sans partir, à la main | Pas de rappel pour recharger le vélo. |
+
+Des trois modes manuels, Vacances à la maison est celui qui me sert le plus. J'utilise Vacances et Invité plus rarement.
+
+La différence entre les deux modes de vacances est importante. En Vacances, la maison est vide et doit se mettre en veille. En Vacances à la maison, tout le monde est là, mais personne ne se lève pour aller travailler.
+
+## Comment fonctionne le mode maison ?
+
+Le mode maison repose sur une liste déroulante et une automatisation qui choisit la bonne option. Home Assistant gère seul les situations courantes, et un mode manuel (Vacances, Invité, Vacances à la maison) passe toujours avant.
+
+<figure style="margin: 1.5rem 0;">
+  <img src="/images/mode-maison-home-assistant/priorite-modes-maison.webp" alt="Schéma en trois étapes. 1 : un mode manuel est-il actif (Vacances, Invité, Vacances à la maison) ? Si oui, il est gardé. 2 : la maison est-elle vide ? Si oui, mode Absent. 3 : quel jour est-on ? Lundi à vendredi, mode Semaine ; samedi et dimanche, mode Week-end." width="1600" height="940" loading="lazy" decoding="async" style="width: 100%; height: auto; border-radius: 8px;" />
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Home Assistant pose trois questions dans l'ordre et s'arrête à la première réponse.</figcaption>
+</figure>
+
+L'automatisation pose ces questions dans l'ordre :
+
+1. **Un mode manuel est-il actif ?** Vacances, Invité ou Vacances à la maison : elle le garde, même si la maison se vide.
+2. **La maison est-elle vide ?** Elle choisit Absent.
+3. **Quel jour est-on ?** Du lundi au vendredi, elle choisit Semaine. Sinon, Week-end.
+
+Elle se lance quand la présence de l'un de nous a changé depuis 5 minutes, chaque matin à 6 h, et quand un mode manuel est activé ou coupé. Le délai de 5 minutes évite de changer de mode pour une position GPS qui saute.
+
+## Ce que les modes changent chez moi (extrait)
+
+Voici un extrait des automatisations qui utilisent le mode maison, pas la liste complète.
+
+### Les volets n'ouvrent pas à la même heure
+
+En semaine, Home Assistant calcule l'heure d'ouverture à partir de l'aube et du réveil du téléphone. En mode Week-end ou Vacances à la maison, il attend 9 h. Pendant les congés, je n'ai aucune automatisation à couper.
+
+### Le sapin suit le rythme de la maison
+
+En semaine, il s'allume avec le réveil, puis en soirée. En Week-end, Vacances à la maison et Invité, il reste allumé toute la journée. En Absent et en Vacances, il est éteint : je ne voulais pas le laisser allumé sans surveillance.
+
+### Le sèche-serviettes n'oublie pas les invités
+
+Quand la maison est vide, le sèche-serviettes passe en éco. En Vacances, il descend en hors-gel pour tout le séjour. En mode Invité, il garde le confort même si nous sommes sortis, car nos invités, eux, peuvent être restés.
+
+### Certains rappels se taisent
+
+Le rappel pour brancher le vélo électrique ne part ni en Absent, ni en Vacances, ni en Vacances à la maison : il n'y a pas de trajet à préparer. C'est une simple condition ajoutée à une automatisation qui existait déjà.
+
+<ReadAlso
+  slug="rappel-recharge-velo-electrique-home-assistant"
+  title="Vélo électrique Bosch et Home Assistant : recharge et météo"
+/>
+
+### Et aussi, en bref
+
+<ExampleCards items={[
+  { icon: "music", title: "Musique du réveil", text: "Elle se lance quelques minutes après l’alarme du téléphone, sauf en Vacances, Vacances à la maison et Invité." },
+  { icon: "trash", title: "Rappels de poubelles", text: "La veille de la collecte, je reçois une notification. Elle ne part pas en Vacances." },
+  { icon: "tablet", title: "Tablette murale", text: "Son écran s’éteint complètement en Vacances, au lieu de rester en veille." },
+  { icon: "droplet", title: "Déshumidificateur du bureau", text: "Il s’arrête en Vacances. En Vacances à la maison, son créneau du matin commence plus tard." },
+  { icon: "snow", title: "Climatisation mobile", text: "Si elle tourne encore, elle s’éteint dès que la maison passe en Absent ou en Vacances." },
+  { icon: "tv", title: "Prise de la télévision", text: "Elle est coupée en Vacances. Le principe est dans mon article sur <a href='/blog/prises-connectees-economies-automatisations/'>les prises connectées</a>." },
+]} />
+
+### Le chauffage reste géré par Tado
+
+Le chauffage serait l'exemple le plus évident, et pourtant je ne l'ai pas relié au mode maison. J'avais créé les automatisations, je les ai désactivées : Tado gère déjà l'absence, et deux systèmes qui pilotent les mêmes radiateurs finissent par se contredire.
+
+Il y a aussi une question d'abonnement. [Tado limite son API à 100 requêtes par jour](https://support.tado.com/en/articles/12165739-limitation-for-rest-api-usage) sans l'abonnement Auto-Assist, contre 20 000 avec. Je ne suis abonné qu'une partie de l'année, donc je laisse pour l'instant la main à Tado. Mes chiffres sont dans [mon retour après 2 ans avec Tado](/blog/tado-retour-2-ans-economies-gaz/).
+
+## Le mode terrasse, un mode à part
+
+Le mode terrasse dit à Home Assistant que la soirée continue dehors. Je l'ai créé parce que la maison croyait la journée terminée alors que nous étions encore sur la terrasse : la lumière extérieure s'éteignait au bout de 5 minutes, le volet de la cuisine se fermait et l'alarme de nuit s'armait.
+
+Quand je l'active, la lumière extérieure reste allumée, le volet de la cuisine reste ouvert et l'alarme attend que nous soyons rentrés. Quand je le coupe, tout revient en place. En cas d'oubli, je reçois un rappel, puis le mode s'arrête tout seul dans la nuit.
+
+Le mode terrasse ne remplace pas le mode en cours, il s'y ajoute. Un samedi soir dehors, la maison est en Week-end et en mode terrasse en même temps.
+
+Or la liste déroulante ne garde qu'un seul choix. Si « Terrasse » en faisait partie, le sélectionner ferait quitter le mode Week-end. J'ai donc créé un interrupteur à part, que j'active en plus du mode en cours.
+
+<div class="callout callout--note">
+  <p class="callout__title">Liste ou interrupteur ?</p>
+  <p class="callout__content">Deux situations qui s'excluent vont dans la liste : la maison est en Absent ou en Week-end, jamais les deux. Une situation qui s'ajoute aux autres mérite son propre interrupteur, comme le mode terrasse.</p>
+</div>
+
+Côté code, il suffit d'ajouter une condition aux automatisations concernées. Celle-ci empêche la lumière de la terrasse de repasser en gestion automatique :
+
+<details>
+<summary>Voir le code YAML</summary>
+
+```yaml
+conditions:
+  - condition: state
+    entity_id: input_boolean.mode_terrasse
+    state: "off"
+```
+
+</details>
+
+## Créer un mode maison dans Home Assistant, étape par étape
+
+Il faut une liste déroulante, éventuellement quelques interrupteurs, et une automatisation. Tout se crée depuis l'interface de Home Assistant, sans module supplémentaire.
+
+### Étape 1 : créer la liste des modes
+
+Dans Paramètres, Appareils et services, Entrées, créez une entrée de type liste déroulante ([`input_select`](https://www.home-assistant.io/integrations/input_select/)). Nommez-la « Mode maison » et ajoutez une option par mode.
+
+Ne définissez pas de valeur de départ : Home Assistant reprendra alors le dernier mode connu après un redémarrage.
+
+### Étape 2 : commencer avec trois modes
+
+Pour débuter, une liste Présent, Absent, Vacances et cette automatisation suffisent. C'est une version réduite de la mienne : elle passe de Présent à Absent selon le nombre de personnes dans la zone « maison », et ne touche à rien tant que Vacances est sélectionné.
+
+<details>
+<summary>Voir le code YAML</summary>
+
+```yaml
+alias: Maison - Choix du mode (version simple)
+description: Présent ou Absent selon la présence. Vacances se choisit à la main.
+triggers:
+  - trigger: numeric_state
+    entity_id: zone.home
+    below: 1
+    for: "00:05:00"
+    id: depart
+  - trigger: numeric_state
+    entity_id: zone.home
+    above: 0
+    id: retour
+conditions:
+  - condition: not
+    conditions:
+      - condition: state
+        entity_id: input_select.mode_maison
+        state: Vacances
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: depart
+        sequence:
+          - action: input_select.select_option
+            target:
+              entity_id: input_select.mode_maison
+            data:
+              option: Absent
+      - conditions:
+          - condition: trigger
+            id: retour
+        sequence:
+          - action: input_select.select_option
+            target:
+              entity_id: input_select.mode_maison
+            data:
+              option: Présent
+mode: single
+```
+
+</details>
+
+Au retour de vacances, choisissez vous-même Présent : l'automatisation reprend ensuite la main.
+
+### Étape 3 : ajouter les modes manuels
+
+Ma version complète utilise un interrupteur ([`input_boolean`](https://www.home-assistant.io/integrations/input_boolean/)) par mode manuel : `mode_vacances`, `mode_invite` et `vacances_a_la_maison`. Ils servent de mémoire : tant que l'un d'eux est activé, l'automatisation ne revient pas à Semaine ou Absent.
+
+La liste et les interrupteurs restent synchronisés dans les deux sens. Choisir « Invité » dans la liste active l'interrupteur Invité et coupe les deux autres. Couper l'interrupteur Invité relance le calcul du mode.
+
+Pour passer d'un mode manuel à un autre, utilisez la liste plutôt que les interrupteurs : si deux interrupteurs sont activés en même temps, c'est Vacances qui gagne, puis Invité.
+
+<details>
+<summary>Voir le code YAML</summary>
+
+```yaml
+alias: Maison - Sélection automatique du mode
+description: >-
+  Semaine, Week-end ou Absent selon la présence et le jour. Un mode manuel
+  (Vacances, Invité, Vacances à la maison) reste prioritaire.
+triggers:
+  # Vrais changements de présence, stables depuis 5 minutes
+  - trigger: state
+    entity_id:
+      - person.personne_1
+      - person.personne_2
+    to: null
+    for: "00:05:00"
+  # Passage de Week-end à Semaine, et inversement
+  - trigger: time
+    at: "06:00:00"
+  - trigger: state
+    entity_id:
+      - input_boolean.mode_vacances
+      - input_boolean.mode_invite
+      - input_boolean.vacances_a_la_maison
+    to: "on"
+  - trigger: state
+    entity_id: input_select.mode_maison
+    id: mode_change
+  - trigger: state
+    entity_id:
+      - input_boolean.mode_vacances
+      - input_boolean.mode_invite
+      - input_boolean.vacances_a_la_maison
+    to: "off"
+    id: mode_manuel_coupe
+conditions:
+  # Un interrupteur coupé par une automatisation ne relance pas le calcul,
+  # sinon un choix fait à la main dans la liste serait écrasé
+  - condition: template
+    value_template: >-
+      {{ trigger.id != 'mode_manuel_coupe'
+         or trigger.to_state.context.parent_id is none }}
+actions:
+  - choose:
+      # Le mode vient de changer : aligner les trois interrupteurs
+      - conditions:
+          - condition: trigger
+            id: mode_change
+        sequence:
+          - if:
+              - condition: state
+                entity_id: input_select.mode_maison
+                state: Vacances à la maison
+            then:
+              - action: input_boolean.turn_on
+                target:
+                  entity_id: input_boolean.vacances_a_la_maison
+            else:
+              - action: input_boolean.turn_off
+                target:
+                  entity_id: input_boolean.vacances_a_la_maison
+          - if:
+              - condition: state
+                entity_id: input_select.mode_maison
+                state: Vacances
+            then:
+              - action: input_boolean.turn_on
+                target:
+                  entity_id: input_boolean.mode_vacances
+            else:
+              - action: input_boolean.turn_off
+                target:
+                  entity_id: input_boolean.mode_vacances
+          - if:
+              - condition: state
+                entity_id: input_select.mode_maison
+                state: Invité
+            then:
+              - action: input_boolean.turn_on
+                target:
+                  entity_id: input_boolean.mode_invite
+            else:
+              - action: input_boolean.turn_off
+                target:
+                  entity_id: input_boolean.mode_invite
+      # 1. Un mode manuel est actif : il gagne
+      - conditions:
+          - condition: state
+            entity_id: input_boolean.mode_vacances
+            state: "on"
+        sequence:
+          - action: input_select.select_option
+            target:
+              entity_id: input_select.mode_maison
+            data:
+              option: Vacances
+      - conditions:
+          - condition: state
+            entity_id: input_boolean.mode_invite
+            state: "on"
+        sequence:
+          - action: input_select.select_option
+            target:
+              entity_id: input_select.mode_maison
+            data:
+              option: Invité
+      - conditions:
+          - condition: state
+            entity_id: input_boolean.vacances_a_la_maison
+            state: "on"
+        sequence:
+          - action: input_select.select_option
+            target:
+              entity_id: input_select.mode_maison
+            data:
+              option: Vacances à la maison
+      # 2. Personne à la maison
+      - conditions:
+          - condition: not
+            conditions:
+              - condition: state
+                entity_id: person.personne_1
+                state: home
+          - condition: not
+            conditions:
+              - condition: state
+                entity_id: person.personne_2
+                state: home
+        sequence:
+          - action: input_select.select_option
+            target:
+              entity_id: input_select.mode_maison
+            data:
+              option: Absent
+      # 3. Quelqu'un est là : le jour décide
+      - conditions:
+          - condition: time
+            weekday:
+              - sat
+              - sun
+        sequence:
+          - action: input_select.select_option
+            target:
+              entity_id: input_select.mode_maison
+            data:
+              option: Week-end
+    default:
+      - action: input_select.select_option
+        target:
+          entity_id: input_select.mode_maison
+        data:
+          option: Semaine (travail)
+mode: queued
+max: 3
+```
+
+</details>
+
+Remplacez les deux entités `person` par les vôtres, et gardez exactement les mêmes noms d'options dans la liste et dans le code.
+
+### Étape 4 : utiliser le mode dans vos automatisations
+
+Le mode sert de deux façons : comme condition, pour bloquer ou autoriser une action, et comme déclencheur, pour agir dès qu'il change. L'automatisation du sapin utilise les deux.
+
+Voici une version allégée de la mienne, avec des horaires d'exemple et sans l'allumage au réveil :
+
+<details>
+<summary>Voir le code YAML</summary>
+
+```yaml
+alias: Sapin de Noël - Selon le mode maison
+triggers:
+  - trigger: time
+    at:
+      - "09:00:00"
+      - "18:00:00"
+      - "23:00:00"
+  - trigger: state
+    entity_id: input_select.mode_maison
+    to: null
+  - trigger: homeassistant
+    event: start
+actions:
+  - choose:
+      # Toute la journée quand on est à la maison
+      - conditions:
+          - condition: state
+            entity_id: input_select.mode_maison
+            state:
+              - Week-end
+              - Vacances à la maison
+              - Invité
+          - condition: time
+            after: "09:00:00"
+            before: "23:00:00"
+        sequence:
+          - action: switch.turn_on
+            target:
+              entity_id: switch.prise_sapin
+      # Le soir seulement en semaine
+      - conditions:
+          - condition: state
+            entity_id: input_select.mode_maison
+            state: Semaine (travail)
+          - condition: time
+            after: "18:00:00"
+            before: "23:00:00"
+        sequence:
+          - action: switch.turn_on
+            target:
+              entity_id: switch.prise_sapin
+    # Absent, Vacances ou hors horaires : éteint
+    default:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.prise_sapin
+mode: queued
+```
+
+</details>
+
+### Étape 5 : afficher le mode sur le dashboard
+
+Le mode doit se voir et se changer en un geste. Sur [ma tablette murale](/blog/tablette-murale-home-assistant/), il est affiché dans la barre du haut : un appui dessus ouvre la liste des modes.
+
+<figure style="margin: 1.5rem 0;">
+  <img src="/images/mode-maison-home-assistant/mode-maison-dashboard-home-assistant.webp" alt="Barre du haut du dashboard Home Assistant : le mode maison « Semaine (travail) » en premier, suivi de la présence de deux personnes aux prénoms floutés et de la batterie du vélo" width="448" height="62" loading="lazy" decoding="async" style="display: block; width: 100%; max-width: 448px; height: auto; margin: 0 auto; border-radius: 8px;" />
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Le mode maison ouvre la barre d'état de la tablette. Prénoms floutés.</figcaption>
+</figure>
+
+Sur un dashboard classique, une carte Entités avec `input_select.mode_maison` affiche directement la liste déroulante.
+
+## Les pièges que j'ai rencontrés
+
+<div class="callout callout--warning">
+  <p class="callout__title">Deux noms trop proches</p>
+  <p class="callout__content">Un jour de congé, j'ai choisi Vacances au lieu de Vacances à la maison. Home Assistant a cru la maison vide et a armé l'alarme alors que nous étions là. La sirène s'est déclenchée quelques minutes plus tard. Depuis, l'automatisation vérifie que la maison est vraiment vide avant d'armer, et me demande sinon si je n'ai pas confondu les deux modes.</p>
+</div>
+
+**Le mode est en retard au retour.** Quand je rentre, la maison reste en Absent quelques minutes, le temps que la présence soit confirmée. Une action qui doit partir dès l'arrivée ne peut pas attendre le mode Semaine : utilisez plutôt l'ouverture d'une porte comme déclencheur.
+
+**Les invités sont invisibles.** `zone.home` [compte les personnes déclarées dans Home Assistant](https://www.home-assistant.io/integrations/zone/), pas vos invités. Sans mode Invité, la maison se met en veille dès que vous sortez, même si quelqu'un est resté dans le salon.
+
+**Un choix manuel peut être écrasé.** Choisir « Week-end » un mardi fonctionne, mais seulement jusqu'au prochain calcul, au plus tard le lendemain à 6 h. Pour une situation qui dure, il faut un mode manuel : c'est le rôle de Vacances à la maison.
+
+## Mon avis : commencez petit
+
+Le mode maison est l'un des réglages que je conseille de poser tôt : son absence fait partie de [mes 9 erreurs de débutant](/blog/home-assistant-erreurs-a-eviter/). Mais six modes dès le premier jour, c'est trop.
+
+Créez Présent, Absent et Vacances, reliez une ou deux automatisations sans risque, comme une lampe ou une prise, et vivez avec quelques semaines. Gardez l'alarme pour la fin : c'est celle qui pardonne le moins un mauvais choix dans la liste.
+
+## FAQ
+
+<FaqBlock items={[
+  {
+    question: "Home Assistant a-t-il un mode maison intégré ?",
+    answer: "Non, pas sous la forme d'une liste Présent, Absent, Vacances prête à l'emploi. Il se crée en quelques minutes avec une liste déroulante (<code>input_select</code>) et une automatisation."
+  },
+  {
+    question: "Faut-il une liste déroulante ou des interrupteurs ?",
+    answer: "Une liste déroulante pour les situations qui s'excluent, comme Présent, Absent et Vacances. Un interrupteur séparé pour ce qui peut s'ajouter, comme une soirée en terrasse."
+  },
+  {
+    question: "Comment passer automatiquement en mode absent ?",
+    answer: "Déclenchez l'automatisation quand <code>zone.home</code> passe sous 1 pendant 5 minutes, puis sélectionnez l'option Absent. Le délai évite les fausses absences dues à une position GPS imprécise."
+  },
+  {
+    question: "Faut-il créer un mode Nuit ?",
+    answer: "Pas forcément. Je n'en ai pas : les automatisations concernées ont chacune leur propre horaire. Un mode Nuit devient utile si plusieurs actions doivent partir ensemble au coucher."
+  },
+  {
+    question: "Que faire quand des invités restent seuls à la maison ?",
+    answer: "Activez un mode Invité à la main avant de partir. Il empêche la maison de passer en Absent, alors que vos invités ne sont pas comptés dans la présence."
+  }
+]} />
