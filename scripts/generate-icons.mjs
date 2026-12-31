@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -6,20 +6,19 @@ import sharp from 'sharp';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const publicDir = join(__dirname, '..', 'public');
 
-// Path-based lightning bolt SVG for reliable rasterisation (librsvg cannot
-// render emoji text).  The browser-facing favicon.svg uses an <text>⚡</text>
-// element that the browser renders with the system emoji font.
-const lightningSvg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <path d="M295 32 L112 272 L232 272 L176 480 L400 240 L272 240 Z"
-        fill="#F4C622" stroke="#D4A017" stroke-width="8" stroke-linejoin="round"/>
-</svg>`);
+// Source unique : public/favicon.svg (pastille jaune, éclair noir).
+// L'icône iOS et celles du manifest sont recadrées par le téléphone : coins pleins.
+const roundedSvg = await readFile(join(publicDir, 'favicon.svg'));
+const squareSvg = Buffer.from(roundedSvg.toString().replace(' rx="6"', ''));
+const render = (svg, size) =>
+	sharp(svg, { density: (72 * size) / 24 }).resize(size, size).png().toBuffer();
 
 const outputs = [
-	{ name: 'apple-touch-icon.png', size: 180 },
+	{ name: 'apple-touch-icon.png', size: 180, square: true },
 	{ name: 'favicon-48.png', size: 48 },
 	{ name: 'favicon-96.png', size: 96 },
-	{ name: 'icon-192.png', size: 192 },
-	{ name: 'icon-512.png', size: 512 },
+	{ name: 'icon-192.png', size: 192, square: true },
+	{ name: 'icon-512.png', size: 512, square: true },
 ];
 
 /** Build a multi-size ICO file from PNG buffers (PNG-in-ICO format). */
@@ -60,14 +59,14 @@ async function ensureIcons() {
 	await mkdir(publicDir, { recursive: true });
 
 	await Promise.all(
-		outputs.map(async ({ name, size }) => {
+		outputs.map(async ({ name, size, square }) => {
 			const destination = join(publicDir, name);
 
 			// Skip generation if the file already exists to support local overrides.
 			try {
 				await writeFile(
 					destination,
-					await sharp(lightningSvg).resize(size, size).png().toBuffer(),
+					await render(square ? squareSvg : roundedSvg, size),
 					{ flag: 'wx' }
 				);
 				console.log(`Generated ${name} (${size}x${size})`);
@@ -86,7 +85,7 @@ async function ensureIcons() {
 	try {
 		const icoSizes = [16, 32, 48];
 		const pngBuffers = await Promise.all(
-			icoSizes.map((s) => sharp(lightningSvg).resize(s, s).png().toBuffer())
+			icoSizes.map((s) => render(roundedSvg, s))
 		);
 		await writeFile(icoPath, buildIco(pngBuffers, icoSizes), { flag: 'wx' });
 		console.log(`Generated favicon.ico (${icoSizes.join(', ')})`);

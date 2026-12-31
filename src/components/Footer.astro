@@ -1,4 +1,5 @@
 ---
+import Logo from './Logo.astro';
 // Pied de page du site (FR et EN)
 import Analytics from '@vercel/analytics/astro';
 
@@ -43,7 +44,7 @@ const t = {
 <footer class="site-footer">
 	<div class="site-footer__inner">
 		<div class="site-footer__brand">
-			<a href={t.home} class="site-footer__logo"><span aria-hidden="true">⚡</span> The Optimization Guy</a>
+			<a href={t.home} class="site-footer__logo"><Logo /></a>
 			<p class="site-footer__tagline">{t.tagline}</p>
 		</div>
 
@@ -114,10 +115,11 @@ const t = {
 	}
 
 	.site-footer .site-footer__logo {
+		position: relative;
+		display: inline-block;
 		color: rgb(var(--black));
-		font-size: 0.95rem;
-		font-weight: 700;
 		text-decoration: none;
+		--logo-height: 26px;
 	}
 
 	.site-footer__tagline {

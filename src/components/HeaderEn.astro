@@ -1,6 +1,6 @@
 ---
 import HeaderLink from './HeaderLink.astro';
-import { SITE_TITLE } from '../consts';
+import Logo from './Logo.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
@@ -12,7 +12,7 @@ const { langHref = '/' } = Astro.props;
 <header>
 	<nav class="nav">
 		<div class="nav-left">
-			<a href="/en/" class="brand">⚡ {SITE_TITLE}</a>
+			<a href="/en/" class="brand"><Logo /></a>
 		</div>
 		<div class="nav-center">
 			<div class="internal-links desktop">
@@ -172,9 +172,9 @@ const { langHref = '/' } = Astro.props;
 	.brand {
 		text-decoration: none;
 		color: rgb(var(--black));
-		font-weight: 700;
-		font-size: 1em;
-		white-space: nowrap;
+		position: relative;
+		display: block;
+		--logo-height: 32px;
 	}
 	:global(.dark) .brand {
 		color: rgb(255, 255, 255);
@@ -349,7 +349,13 @@ const { langHref = '/' } = Astro.props;
 			gap: 0.5em;
 		}
 		.brand {
-			font-size: 0.95em;
+			--logo-height: 25px;
+		}
+	}
+
+	@media (max-width: 370px) {
+		.brand {
+			--logo-height: 19px;
 		}
 	}
 
