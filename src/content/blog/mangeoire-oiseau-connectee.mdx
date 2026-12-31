@@ -1,5 +1,5 @@
 ---
-h1: "Mangeoire connectée avec caméra : j'ai fabriqué mon Bird Buddy maison"
+h1: "Mangeoire connectée avec caméra : j'ai fabriqué mon Bird Buddy maison"
 title: 'Mangeoire connectée avec caméra : fabrication et réglages'
 description: 'Fabriquez une mangeoire connectée avec caméra 🐦 qui reconnaît les oiseaux en local : matériel, installation et réglages Frigate.'
 pubDate: 'Nov 28 2026'
@@ -40,14 +40,14 @@ Si vous partez de zéro, sans serveur, le calcul est différent : il faut compt
 
 ## Le matériel utilisé
 
-- **Caméra** : [Reolink Lumus Pro](https://reolink.com/fr/product/lumus-pro/), caméra Wi-Fi alimentée sur secteur, 60 €
-- **Hub** : Reolink Hub 1 Lite, qui relaie le flux vidéo de la caméra, 50 €. Chez moi, il est indispensable : la caméra refusait l'identifiant de Frigate en direct (erreur 401), le hub l'accepte.
-- **Lentilles de rapprochement** : un jeu de filtres macro 37 mm (+1, +2, +4, +10), 15,40 €. J'utilise la +4.
+- **Caméra** : [Reolink Lumus Pro](https://reolink.com/fr/product/lumus-pro/), caméra Wi-Fi alimentée sur secteur, 60 €
+- **Hub** : Reolink Hub 1 Lite, qui relaie le flux vidéo de la caméra, 50 €. Chez moi, il est indispensable : la caméra refusait l'identifiant de Frigate en direct (erreur 401), le hub l'accepte.
+- **Lentilles de rapprochement** : un jeu de filtres macro 37 mm (+1, +2, +4, +10), 15,40 €. J'utilise la +4.
 - **Wi-Fi** : une borne mesh Deco ajoutée dans la cabane de jardin, juste à côté de la caméra
-- **Serveur** : un mini PC NiPoGi sous Proxmox, 200 €, acheté pour mon homelab. Frigate y tourne dans un conteneur, à côté du reste.
+- **Serveur** : un mini PC NiPoGi sous Proxmox, 200 €, acheté pour mon homelab. Frigate y tourne dans un conteneur, à côté du reste.
 - **Home Assistant Green** : il héberge Mosquitto, le serveur MQTT qui transmet les événements de Frigate
 - **Logiciels** : [Frigate](https://frigate.video/) (gratuit, open source), n8n pour l'automatisation, Notion pour l'historique, Slack pour les messages
-- **Mangeoire** : [mangeoire murale Garden Locker](https://www.amazon.fr/dp/B091CZ8WS3) en acier, avec toit, perchoir et grand plateau, 38 €.
+- **Mangeoire** : [mangeoire murale Garden Locker](https://www.amazon.fr/dp/B091CZ8WS3) en acier, avec toit, perchoir et grand plateau, 38 €.
 
 <div class="callout callout--tip">
   <p class="callout__title">Conseil : une caméra sur secteur, jamais sur batterie</p>
@@ -57,7 +57,7 @@ Si vous partez de zéro, sans serveur, le calcul est différent : il faut compt
 <AffiliateInline
   href="https://amzn.to/3Nd9M3a"
   title="Caméra Reolink Lumus Pro"
-  price="À partir de 60 €"
+  price="À partir de 60 €"
   imageSrc="/images/equipment/reolink-lumus-pro.webp"
   imageAlt="Caméra Wi-Fi Reolink Lumus Pro"
   cta="Voir le produit"
@@ -70,7 +70,7 @@ Si vous partez de zéro, sans serveur, le calcul est différent : il faut compt
 
 ### Où placer une mangeoire avec caméra ?
 
-Placez-la à un endroit avec une alimentation sur secteur à portée et un bon signal Wi-Fi, avec l'objectif de la caméra à 15 ou 20 cm du perchoir, là où l'oiseau se pose. Choisissez aussi un arrière-plan qui bouge peu : des arbres ou une haie derrière la mangeoire déclenchent la détection de mouvement en continu. Et évitez une mangeoire-cage : les barreaux gênent la détection.
+Placez-la à un endroit avec une alimentation sur secteur à portée et un bon signal Wi-Fi, avec l'objectif de la caméra à 15 ou 20 cm du perchoir, là où l'oiseau se pose. Choisissez aussi un arrière-plan qui bouge peu : des arbres ou une haie derrière la mangeoire déclenchent la détection de mouvement en continu. Et évitez une mangeoire-cage : les barreaux gênent la détection.
 
 Ma première installation plaçait la caméra en face d'une mangeoire-cage, avec de la végétation derrière : Frigate n'y a détecté aucun oiseau, et les arbres qui bougeaient occupaient son processeur pour rien. Aujourd'hui, une mangeoire murale ouverte est fixée contre la cabane de jardin, et la caméra est sur le côté de la mangeoire, face au perchoir. Il a fallu ajouter une borne Wi-Fi dans la cabane, et masquer dans Frigate les arbres et le romarin qui bougent derrière.
 
@@ -85,7 +85,7 @@ Ma première installation plaçait la caméra en face d'une mangeoire-cage, avec
 <AffiliateInline
   href="https://www.amazon.fr/dp/B091CZ8WS3"
   title="Mangeoire murale Garden Locker"
-  price="À partir de 38 €"
+  price="À partir de 38 €"
   imageSrc="/images/equipment/mangeoire-garden-locker.webp"
   imageAlt="Mangeoire murale Garden Locker en acier gris avec toit, plateau de graines et perchoir en bois"
   cta="Voir le produit"
@@ -95,7 +95,7 @@ Ma première installation plaçait la caméra en face d'une mangeoire-cage, avec
 ### Installer et connecter la mangeoire et la caméra
 
 1. Fixez la mangeoire contre un mur ou un support : la mienne est fixée contre la cabane de jardin.
-2. Fixez la caméra sur le côté de la mangeoire, face au perchoir, avec l'objectif à 15 ou 20 cm de l'endroit où l'oiseau se pose et la lentille de rapprochement +4 devant l'objectif.
+2. Fixez la caméra sur le côté de la mangeoire, face au perchoir, avec l'objectif à 15 ou 20 cm de l'endroit où l'oiseau se pose et la lentille de rapprochement +4 devant l'objectif.
 3. Branchez la caméra sur secteur.
 4. Dans l'application Reolink, connectez la caméra au Wi-Fi et ajoutez-la au hub.
 5. Dans l'application Deco, choisissez la borne la plus proche comme borne préférée de la caméra.
@@ -118,7 +118,7 @@ Ma première installation plaçait la caméra en face d'une mangeoire-cage, avec
 
 ### Quels réglages pour filmer les oiseaux ?
 
-Côté caméra, un flux en 2560 × 1440 à 15 images par seconde pour l'enregistrement, et le petit flux en 640 × 360 pour la détection. Côté Frigate, une zone limitée à la mangeoire, un masque sur ce qui bouge, des seuils de détection des oiseaux à 0,5 (la valeur par défaut) et 0,65 (au lieu de 0,7), et l'espèce retenue à partir de 90 % de confiance.
+Côté caméra, un flux en 2560 × 1440 à 15 images par seconde pour l'enregistrement, et le petit flux en 640 × 360 pour la détection. Côté Frigate, une zone limitée à la mangeoire, un masque sur ce qui bouge, des seuils de détection des oiseaux à 0,5 (la valeur par défaut) et 0,65 (au lieu de 0,7), et l'espèce retenue à partir de 90 % de confiance.
 
 Le détail de chaque réglage est dans les sections suivantes : la configuration de Frigate juste en dessous, et le flux vidéo dans la partie dépannage.
 
@@ -135,7 +135,7 @@ Le trajet d'une visite, étape par étape :
 
 1. La caméra envoie deux flux au hub Reolink : un petit flux en 640 × 360 pour la détection, un flux en 2560 × 1440 pour l'enregistrement.
 2. Frigate analyse le petit flux à 5 images par seconde et cherche l'objet « bird » dans la zone de la mangeoire.
-3. Quand un oiseau est vu, Frigate le passe à son [modèle de classification des oiseaux](https://docs.frigate.video/configuration/bird_classification), un MobileNet entraîné sur iNaturalist qui connaît 964 espèces. Il tourne sur le processeur, hors ligne une fois téléchargé. L'espèce n'est retenue que si le modèle est sûr à 90 % ou plus, le seuil par défaut.
+3. Quand un oiseau est vu, Frigate le passe à son [modèle de classification des oiseaux](https://docs.frigate.video/configuration/bird_classification), un MobileNet entraîné sur iNaturalist qui connaît 964 espèces. Il tourne sur le processeur, hors ligne une fois téléchargé. L'espèce n'est retenue que si le modèle est sûr à 90 % ou plus, le seuil par défaut.
 4. À la fin de la visite, Frigate publie l'événement sur MQTT.
 5. n8n reçoit l'événement, crée une fiche dans Notion (espèce, photo, date, score) et publie dans Slack la photo et un extrait de 25 secondes au plus.
 6. Le dernier jour du mois, un second workflow n8n publie le bilan du mois.
@@ -161,7 +161,7 @@ Reste à activer la reconnaissance des espèces. Dans Frigate, elle se trouve da
 Une fois la classification activée, l'Explorer de Frigate affiche pour chaque oiseau suivi l'espèce trouvée par le modèle, avec les étapes de sa visite.
 
 <figure style="margin: 1.5rem 0;">
-  <img src="/images/mangeoire-oiseau-connectee/frigate-espece-reconnue-explorer.webp" width="989" height="606" alt="Fenêtre Détails de l'objet suivi dans l'Explorer de Frigate : l'oiseau sur le perchoir de la mangeoire, et à droite l'espèce European Robin avec les étapes de la visite (détection, entrée dans la zone autour_mangeoire, sortie) et leurs scores, de 96 à 99 %" style="display: block; width: 100%; max-width: 989px; margin: 0 auto; border-radius: 8px;" />
+  <img src="/images/mangeoire-oiseau-connectee/frigate-espece-reconnue-explorer.webp" width="989" height="606" alt="Fenêtre Détails de l'objet suivi dans l'Explorer de Frigate : l'oiseau sur le perchoir de la mangeoire, et à droite l'espèce European Robin avec les étapes de la visite (détection, entrée dans la zone autour_mangeoire, sortie) et leurs scores, de 96 à 99 %" style="display: block; width: 100%; max-width: 989px; margin: 0 auto; border-radius: 8px;" />
   <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Une visite dans l'Explorer de Frigate : en tête, l'espèce trouvée par le modèle (European Robin, le nom anglais du rouge-gorge familier), puis l'arrivée de l'oiseau, son entrée dans la zone de la mangeoire et sa sortie, chacune avec son score de détection.</figcaption>
 </figure>
 
@@ -177,8 +177,8 @@ Pour chaque visite retenue, le workflow :
 4. publie dans Slack un message court, la photo, l'extrait et un bouton vers la visite entière dans Frigate.
 
 <figure style="margin: 1.5rem 0;">
-  <img src="/images/mangeoire-oiseau-connectee/message-slack-rougegorge.webp" width="1592" height="886" alt="Message Slack d'une visite de rouge-gorge familier : nom de l'espèce, lien vers la fiche Notion, bouton vers la visite entière dans Frigate, extrait vidéo de 17 secondes et photo du rouge-gorge sur le perchoir encadrée par la détection bird à 98 %" style="display: block; width: 100%; max-width: 796px; margin: 0 auto; border-radius: 8px;" />
-  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Une visite telle qu'elle arrive dans Slack : un extrait court, la photo de Frigate et le bouton vers la visite entière. Le cadre « bird 98 % » est la détection de l'oiseau ; l'espèce, rouge-gorge familier, vient ensuite du modèle de classification.</figcaption>
+  <img src="/images/mangeoire-oiseau-connectee/message-slack-rougegorge.webp" width="1592" height="886" alt="Message Slack d'une visite de rouge-gorge familier : nom de l'espèce, lien vers la fiche Notion, bouton vers la visite entière dans Frigate, extrait vidéo de 17 secondes et photo du rouge-gorge sur le perchoir encadrée par la détection bird à 98 %" style="display: block; width: 100%; max-width: 796px; margin: 0 auto; border-radius: 8px;" />
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Une visite telle qu'elle arrive dans Slack : un extrait court, la photo de Frigate et le bouton vers la visite entière. Le cadre « bird 98 % » est la détection de l'oiseau ; l'espèce, rouge-gorge familier, vient ensuite du modèle de classification.</figcaption>
 </figure>
 
 Les noms d'oiseaux s'affichent en français. Frigate ne donne que le nom anglais, donc n8n le convertit avec une table qui couvre les 964 espèces du modèle, et refuse de produire le workflow si un nom manque.
@@ -190,15 +190,15 @@ Les noms d'oiseaux s'affichent en français. Frigate ne donne que le nom anglais
 
 ### Le bilan du mois et le graphique des heures
 
-Le dernier jour du mois à 21 h 30, un second workflow lit la base Notion et publie un bilan dans un canal Slack dédié : le nombre de passages et d'espèces, le classement, l'heure de pointe, le premier et le dernier oiseau de la journée, un graphique des heures de visite et la photo de l'oiseau rare du mois. Le graphique est dessiné directement dans n8n, sans service extérieur.
+Le dernier jour du mois à 21 h 30, un second workflow lit la base Notion et publie un bilan dans un canal Slack dédié : le nombre de passages et d'espèces, le classement, l'heure de pointe, le premier et le dernier oiseau de la journée, un graphique des heures de visite et la photo de l'oiseau rare du mois. Le graphique est dessiné directement dans n8n, sans service extérieur.
 
 <figure style="margin: 1.5rem 0;">
-  <img src="/images/mangeoire-oiseau-connectee/bilan-mois-slack.webp" width="660" height="718" alt="Bilan du mois de novembre dans Slack : 146 passages de 5 espèces en 11 jours de visite, classement avec le rouge-gorge familier en tête à 68 %, heure de pointe entre 8 h et 9 h, premier et dernier oiseau de la journée" style="display: block; width: 100%; max-width: 660px; margin: 0 auto; border-radius: 8px;" />
-  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Le bilan du mois dans Slack, ici en version d'essai : 146 passages de 5 espèces en 11 jours, le rouge-gorge en tête avec 68 % des passages.</figcaption>
+  <img src="/images/mangeoire-oiseau-connectee/bilan-mois-slack.webp" width="660" height="718" alt="Bilan du mois de novembre dans Slack : 146 passages de 5 espèces en 11 jours de visite, classement avec le rouge-gorge familier en tête à 68 %, heure de pointe entre 8 h et 9 h, premier et dernier oiseau de la journée" style="display: block; width: 100%; max-width: 660px; margin: 0 auto; border-radius: 8px;" />
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Le bilan du mois dans Slack, ici en version d'essai : 146 passages de 5 espèces en 11 jours, le rouge-gorge en tête avec 68 % des passages.</figcaption>
 </figure>
 
 <figure style="margin: 1.5rem 0;">
-  <img src="/images/mangeoire-oiseau-connectee/bilan-mois-graphique-heures-oiseau-rare.webp" width="845" height="732" alt="Graphique des heures de visite des oiseaux, avec un pic de 1,6 passage par jour entre 8 h et 9 h, suivi de la photo du pigeon biset, oiseau rare du mois vu une seule fois" style="display: block; width: 100%; max-width: 845px; margin: 0 auto; border-radius: 8px;" />
+  <img src="/images/mangeoire-oiseau-connectee/bilan-mois-graphique-heures-oiseau-rare.webp" width="845" height="732" alt="Graphique des heures de visite des oiseaux, avec un pic de 1,6 passage par jour entre 8 h et 9 h, suivi de la photo du pigeon biset, oiseau rare du mois vu une seule fois" style="display: block; width: 100%; max-width: 845px; margin: 0 auto; border-radius: 8px;" />
   <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">La suite du bilan : le graphique des heures de visite, dessiné par n8n, puis l'oiseau rare du mois avec le lien vers sa visite dans Frigate.</figcaption>
 </figure>
 
@@ -210,27 +210,27 @@ J'ai commencé ce projet en début d'année, et je n'ai eu un résultat satisfai
 
 Mon premier réflexe a été de tout faire tourner sur le Home Assistant Green. Il est trop peu puissant pour analyser la vidéo en continu, et surtout il n'a pas assez d'espace disque pour stocker les enregistrements.
 
-Le Home Assistant Green n'a que 32 Go de stockage eMMC ([fiche officielle](https://www.home-assistant.io/green/)), et avec tout ce qui était déjà installé sur le mien, il ne me restait que 8 Go de libre. Pour donner un ordre de grandeur : en 1080p, mes vidéos pesaient environ 130 Mo par minute d'oiseau, de quoi remplir ces 8 Go en à peine une heure de visites. Même sur le mini PC, j'ai dû limiter la conservation des vidéos à 3 jours. Le projet n'a vraiment démarré qu'avec le mini PC acheté pour mon homelab.
+Le Home Assistant Green n'a que 32 Go de stockage eMMC ([fiche officielle](https://www.home-assistant.io/green/)), et avec tout ce qui était déjà installé sur le mien, il ne me restait que 8 Go de libre. Pour donner un ordre de grandeur : en 1080p, mes vidéos pesaient environ 130 Mo par minute d'oiseau, de quoi remplir ces 8 Go en à peine une heure de visites. Même sur le mini PC, j'ai dû limiter la conservation des vidéos à 3 jours. Le projet n'a vraiment démarré qu'avec le mini PC acheté pour mon homelab.
 
 ### Le Wi-Fi trop faible dans la cabane de jardin
 
 La caméra est près de la cabane de jardin, où le Wi-Fi était trop faible et créait des perturbations. J'ai donc ajouté une borne Wi-Fi mesh Deco dans la cabane.
 
-Ça n'a pas suffi tout de suite. Les premières vidéos étaient saccadées, avec des trous de plusieurs secondes : la caméra restait accrochée à une borne lointaine, avec 1,7 % de pertes et des pointes à 460 ms. En choisissant la borne de la cabane comme borne préférée dans l'application Deco, je suis passé à 0 % de pertes et 12 ms en moyenne.
+Ça n'a pas suffi tout de suite. Les premières vidéos étaient saccadées, avec des trous de plusieurs secondes : la caméra restait accrochée à une borne lointaine, avec 1,7 % de pertes et des pointes à 460 ms. En choisissant la borne de la cabane comme borne préférée dans l'application Deco, je suis passé à 0 % de pertes et 12 ms en moyenne.
 
-La portée radio dehors m'a aussi posé problème avec [ma boîte aux lettres connectée](/blog/boite-aux-lettres-connectee-home-assistant/), en Zigbee cette fois : le capteur de la porte n'a remonté aucune ouverture tant que je n'avais pas rapproché un répéteur.
+La portée radio dehors m'a aussi posé problème avec [ma boîte aux lettres connectée](/blog/boite-aux-lettres-connectee-home-assistant/), en Zigbee cette fois : le capteur de la porte n'a remonté aucune ouverture tant que je n'avais pas rapproché un répéteur.
 
 ### Le cadrage : des arbres qui bougent derrière
 
-Derrière la mangeoire, il y a des arbres, une haie et un romarin. Avec le vent, Frigate voyait du mouvement 61 % du temps et faisait 17,2 analyses par seconde pour un flux de 5 images par seconde : il examine plusieurs morceaux de chaque image où quelque chose bouge. Son processeur tournait à 37 %, pour rien.
+Derrière la mangeoire, il y a des arbres, une haie et un romarin. Avec le vent, Frigate voyait du mouvement 61 % du temps et faisait 17,2 analyses par seconde pour un flux de 5 images par seconde : il examine plusieurs morceaux de chaque image où quelque chose bouge. Son processeur tournait à 37 %, pour rien.
 
-Un masque de mouvement sur les arbres et une zone limitée à la mangeoire ont tout changé : 0,1 à 10,4 analyses par seconde, et un processeur entre 11 et 22 %, sur une première mesure de quelques minutes, de nuit. J'ai dû refaire ce masque à chaque déplacement de la caméra.
+Un masque de mouvement sur les arbres et une zone limitée à la mangeoire ont tout changé : 0,1 à 10,4 analyses par seconde, et un processeur entre 11 et 22 %, sur une première mesure de quelques minutes, de nuit. J'ai dû refaire ce masque à chaque déplacement de la caméra.
 
 ### La mangeoire-cage : aucun oiseau détecté
 
-Ma première mangeoire était une mangeoire-cage, et j'avais rapproché la caméra à environ 30 cm pour que l'oiseau soit grand dans l'image. Résultat : 0 détection en 7 jours. Deux causes probables : les barreaux de la cage, derrière lesquels l'oiseau est en partie caché, et la mise au point (sur une capture de jour, la mangeoire était floue et le fond net).
+Ma première mangeoire était une mangeoire-cage, et j'avais rapproché la caméra à environ 30 cm pour que l'oiseau soit grand dans l'image. Résultat : 0 détection en 7 jours. Deux causes probables : les barreaux de la cage, derrière lesquels l'oiseau est en partie caché, et la mise au point (sur une capture de jour, la mangeoire était floue et le fond net).
 
-Je l'ai remplacée par la mangeoire murale Garden Locker, ouverte, fixée contre la cabane de jardin. Le lendemain, j'ai posé la tige en bois fournie avec la mangeoire, qui sert de perchoir, j'ai remis des graines, et j'ai élargi la zone de Frigate pour couvrir tout le perchoir. Une heure plus tard, la première mésange charbonnière était reconnue, avec un score de 97 %, sans lentille de rapprochement. C'est surtout le perchoir qui a compté : les oiseaux ont enfin un endroit dégagé où se poser, face à la caméra.
+Je l'ai remplacée par la mangeoire murale Garden Locker, ouverte, fixée contre la cabane de jardin. Le lendemain, j'ai posé la tige en bois fournie avec la mangeoire, qui sert de perchoir, j'ai remis des graines, et j'ai élargi la zone de Frigate pour couvrir tout le perchoir. Une heure plus tard, la première mésange charbonnière était reconnue, avec un score de 97 %, sans lentille de rapprochement. C'est surtout le perchoir qui a compté : les oiseaux ont enfin un endroit dégagé où se poser, face à la caméra.
 
 Mon conseil : évitez les mangeoires-cages, et prévoyez un perchoir bien visible, entièrement dans la zone de Frigate.
 
@@ -242,18 +242,18 @@ La Lumus Pro a une mise au point fixe, réglée pour filmer loin : un oiseau à
 
 J'ai d'abord acheté une lentille +1 seule : achat inutile, l'oiseau restait flou. J'ai ensuite pris un kit complet (+1, +2, +4, +10), et c'est la +4 qui convient. Le bon choix dépend de la distance entre l'objectif et l'endroit où l'oiseau se pose :
 
-- **+4** si l'oiseau se pose à 15 ou 20 cm de l'objectif, avec une zone nette d'environ 5 cm ;
-- **+2** entre 35 et 50 cm ;
-- **+10** à éviter : la zone nette tombe à environ 1 cm.
+- **+4** si l'oiseau se pose à 15 ou 20 cm de l'objectif, avec une zone nette d'environ 5 cm ;
+- **+2** entre 35 et 50 cm ;
+- **+10** à éviter : la zone nette tombe à environ 1 cm.
 
 Avec la +4, les graines du plateau sont nettes et le fond est flou. C'est exactement l'effet recherché.
 
 <AffiliateInline
   href="https://www.amazon.fr/dp/B0F9WGMYZ5"
   title="Kit de lentilles close-up +1, +2, +4, +10"
-  price="À partir de 21 €"
+  price="À partir de 21 €"
   imageSrc="/images/equipment/kit-lentilles-close-up-37mm.webp"
-  imageAlt="Kit de quatre lentilles de rapprochement close-up +1, +2, +4 et +10 en 37 mm"
+  imageAlt="Kit de quatre lentilles de rapprochement close-up +1, +2, +4 et +10 en 37 mm"
   cta="Voir le produit"
   dataAff="kit-lentilles-close-up-37mm"
 />
@@ -272,16 +272,16 @@ Petit bricolage à prévoir : la Lumus Pro n'a aucun système d'accroche pour u
 
 ### Le stockage des vidéos
 
-**L'enregistrement sur mouvement.** Pour comprendre pourquoi aucun oiseau n'était détecté, j'ai fait enregistrer à Frigate tout ce qui bougeait. Avec les arbres, la haie et les insectes devant l'infrarouge la nuit, Frigate écrivait 2 à 3 Go par heure. Le disque est monté à 89 % et ne gardait que 8 heures de vidéo. La sauvegarde de la nuit contenait 17,6 Go de vidéos nocturnes, sans un seul oiseau.
+**L'enregistrement sur mouvement.** Pour comprendre pourquoi aucun oiseau n'était détecté, j'ai fait enregistrer à Frigate tout ce qui bougeait. Avec les arbres, la haie et les insectes devant l'infrarouge la nuit, Frigate écrivait 2 à 3 Go par heure. Le disque est monté à 89 % et ne gardait que 8 heures de vidéo. La sauvegarde de la nuit contenait 17,6 Go de vidéos nocturnes, sans un seul oiseau.
 
-**La taille des vidéos.** En 1080p, mes vidéos montaient à environ 17 Mbit/s. En une seule journée, j'avais déjà 7,5 Go de vidéo pour 60 minutes de visites. J'ai réduit la conservation à 3 jours et je ne garde que les moments où l'oiseau est visible.
+**La taille des vidéos.** En 1080p, mes vidéos montaient à environ 17 Mbit/s. En une seule journée, j'avais déjà 7,5 Go de vidéo pour 60 minutes de visites. J'ai réduit la conservation à 3 jours et je ne garde que les moments où l'oiseau est visible.
 
 <div class="callout callout--warning">
   <p class="callout__title">Calculez le stockage avant d'activer l'enregistrement</p>
-  <p class="callout__content">Avec mon ancien réglage en 1080p, à 130 Mo par minute d'oiseau, une semaine de visites dépassait vite 30 Go. Gardez seulement les alertes et les détections, sur quelques jours, et excluez les vidéos de Frigate de vos sauvegardes.</p>
+  <p class="callout__content">Avec mon ancien réglage en 1080p, à 130 Mo par minute d'oiseau, une semaine de visites dépassait vite 30 Go. Gardez seulement les alertes et les détections, sur quelques jours, et excluez les vidéos de Frigate de vos sauvegardes.</p>
 </div>
 
-Les vidéos trop lourdes ont aussi fait planter n8n. Un rouge-gorge qui reste plusieurs minutes, c'est un clip de plusieurs centaines de Mo (plus de 500 Mo pour une visite de 4 minutes) : n8n manquait de mémoire et redémarrait, sans fiche ni message. Depuis, n8n ne demande à Frigate qu'un extrait de 25 secondes au plus (autour de 60 Mo avec mon ancien réglage en 1080p), et un bouton renvoie vers la visite entière.
+Les vidéos trop lourdes ont aussi fait planter n8n. Un rouge-gorge qui reste plusieurs minutes, c'est un clip de plusieurs centaines de Mo (plus de 500 Mo pour une visite de 4 minutes) : n8n manquait de mémoire et redémarrait, sans fiche ni message. Depuis, n8n ne demande à Frigate qu'un extrait de 25 secondes au plus (autour de 60 Mo avec mon ancien réglage en 1080p), et un bouton renvoie vers la visite entière.
 
 ### Des vidéos plus nettes en changeant deux réglages
 
@@ -296,7 +296,7 @@ La vidéo n'est plus compressée qu'une fois au lieu de deux. Elle est gardée e
 
 Autre effet : avec un débit plafonné à 4096 kbit/s, une minute d'oiseau pèse au plus 30 Mo environ, quatre fois moins qu'avec mon ancien réglage en 1080p.
 
-<YouTube id="POPyKWqNrHA" title="Mésange charbonnière qui trie les graines sur le plateau de la mangeoire connectée pendant plus de deux minutes" caption="Une mésange charbonnière reste 2 min 34 sur le plateau : la visite entière enregistrée par Frigate avec ces réglages, en 1440p et 15 images/s (80 Mo)." poster="/images/mangeoire-oiseau-connectee/video-mesange-charbonniere-mangeoire-apercu.webp" />
+<YouTube id="POPyKWqNrHA" title="Mésange charbonnière qui trie les graines sur le plateau de la mangeoire connectée pendant plus de deux minutes" caption="Une mésange charbonnière reste 2 min 34 sur le plateau : la visite entière enregistrée par Frigate avec ces réglages, en 1440p et 15 images/s (80 Mo)." poster="/images/mangeoire-oiseau-connectee/video-mesange-charbonniere-mangeoire-apercu.webp" />
 
 ### La reconnaissance des espèces
 
@@ -308,7 +308,7 @@ Autre surprise : avec la version 0.18 de Frigate, le nom de l'espèce est pass�
 
 Cette table complète est arrivée tard. Avant, une espèce absente de ma liste gardait son nom anglais : au bout de dix jours de visites, 10 fiches sur 154 s'affichaient ainsi, comme « Hermit Thrush ». Les noms viennent pour l'essentiel d'iNaturalist (835) et de Wikidata (86), et les 43 restants ont été complétés à la main, en privilégiant l'usage en France. Le générateur du workflow refuse maintenant de se lancer s'il manque un seul nom français.
 
-Enfin, Frigate découpe une visite en plusieurs passages dès qu'il perd l'oiseau quelques secondes : un rouge-gorge resté 4 minutes a donné 9 passages. Deux réglages ont résolu le problème : garder l'oiseau 10 secondes quand il disparaît (`max_disappeared`) et clore une visite seulement après 2 minutes sans oiseau (`cutoff_time`).
+Enfin, Frigate découpe une visite en plusieurs passages dès qu'il perd l'oiseau quelques secondes : un rouge-gorge resté 4 minutes a donné 9 passages. Deux réglages ont résolu le problème : garder l'oiseau 10 secondes quand il disparaît (`max_disappeared`) et clore une visite seulement après 2 minutes sans oiseau (`cutoff_time`).
 
 ## Le résultat en images
 
@@ -344,11 +344,11 @@ Aujourd'hui, elle tourne sans que j'y pense. Les visites arrivent dans Slack, le
   },
   {
     question: "Où placer une mangeoire avec caméra ?",
-    answer: "À un endroit avec une prise de courant à portée et un bon signal Wi-Fi, l'objectif de la caméra à 15 ou 20 cm du perchoir où l'oiseau se pose (avec une lentille +4). Évitez un arrière-plan d'arbres ou de haie qui bougent, et préférez une mangeoire ouverte à une mangeoire-cage, dont les barreaux gênent la détection."
+    answer: "À un endroit avec une prise de courant à portée et un bon signal Wi-Fi, l'objectif de la caméra à 15 ou 20 cm du perchoir où l'oiseau se pose (avec une lentille +4). Évitez un arrière-plan d'arbres ou de haie qui bougent, et préférez une mangeoire ouverte à une mangeoire-cage, dont les barreaux gênent la détection."
   },
   {
     question: "Quelle caméra choisir pour une mangeoire à oiseaux ?",
-    answer: "Une caméra alimentée sur secteur, jamais sur batterie : Frigate doit analyser le flux en continu, et une caméra sur batterie dort entre deux mouvements. Il faut aussi un flux RTSP lisible par Frigate. La mise au point compte autant que la résolution : avec une caméra à mise au point fixe comme la Reolink Lumus Pro, il faut une lentille de rapprochement pour filmer net un oiseau posé à 15 ou 20 cm de l'objectif."
+    answer: "Une caméra alimentée sur secteur, jamais sur batterie : Frigate doit analyser le flux en continu, et une caméra sur batterie dort entre deux mouvements. Il faut aussi un flux RTSP lisible par Frigate. La mise au point compte autant que la résolution : avec une caméra à mise au point fixe comme la Reolink Lumus Pro, il faut une lentille de rapprochement pour filmer net un oiseau posé à 15 ou 20 cm de l'objectif."
   },
   {
     question: "Un Home Assistant Green suffit-il pour une mangeoire connectée ?",

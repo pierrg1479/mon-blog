@@ -1,10 +1,10 @@
 ---
-h1: "Ma boîte aux lettres connectée : Home Assistant me prévient quand le facteur passe"
+h1: "Ma boîte aux lettres connectée : Home Assistant me prévient quand le facteur passe"
 title: 'Boîte aux lettres connectée Home Assistant : alerte courrier'
 description: "Recevez une alerte 📬 dès que le facteur passe : boîte aux lettres connectée à Home Assistant, notification qui s'efface seule et carte de dashboard."
 pubDate: 'Dec 04 2026'
 heroImage: '../../assets/hero-notification-courrier-boite-aux-lettres.jpg'
-heroAlt: "Écran de téléphone à 17:09 avec la notification Home Assistant « Boîte aux lettres : Du courrier est arrivé ! »"
+heroAlt: "Écran de téléphone à 17:09 avec la notification Home Assistant « Boîte aux lettres : Du courrier est arrivé ! »"
 author:
   name: Pierre
   avatar: '/hannibal-cercle.webp'
@@ -18,35 +18,35 @@ import AffiliateInline from '../../components/AffiliateInline.astro';
 
 Ouvrir la boîte aux lettres pour constater qu'elle est vide, c'est du temps perdu. Ma boîte est à 6 ou 7 mètres de l'entrée du garage, et je ne voulais plus faire l'aller-retour juste pour vérifier si du courrier était arrivé.
 
-Depuis un an, Home Assistant me prévient sur le téléphone quand le facteur est passé, et l'alerte disparaît toute seule dès que quelqu'un relève le courrier. Voici l'installation complète : deux capteurs à 22 € en tout (hors hub Tapo), quatre automatisations, la notification, la carte du dashboard, et le raté que j'ai dû corriger.
+Depuis un an, Home Assistant me prévient sur le téléphone quand le facteur est passé, et l'alerte disparaît toute seule dès que quelqu'un relève le courrier. Voici l'installation complète : deux capteurs à 22 € en tout (hors hub Tapo), quatre automatisations, la notification, la carte du dashboard, et le raté que j'ai dû corriger.
 
-## Pourquoi domotiser sa boîte aux lettres ?
+## Pourquoi domotiser sa boîte aux lettres ?
 
 Domotiser sa boîte aux lettres sert à savoir, sans sortir, si le facteur est passé. Avec Home Assistant, l'alerte s'efface aussi quand le courrier a été relevé, donc elle dit toujours la vérité.
 
-J'avais deux besoins :
+J'avais deux besoins :
 
-- être prévenu quand du courrier arrive, sur le téléphone et sur la tablette murale ;
+- être prévenu quand du courrier arrive, sur le téléphone et sur la tablette murale ;
 - savoir si quelqu'un l'a déjà relevé, pour ne pas faire le trajet pour rien.
 
 Le deuxième point est souvent oublié. Une alerte qui reste affichée alors que la boîte est vide, on finit par ne plus la regarder.
 
-## Le matériel : deux capteurs, deux rôles
+## Le matériel : deux capteurs, deux rôles
 
 Un seul capteur ne répond pas aux deux besoins. J'en utilise deux, chacun avec son rôle.
 
 <figure style="margin: 1.5rem 0;">
-  <img src="/images/boite-aux-lettres-connectee-home-assistant/interieur-boite-aux-lettres-deux-capteurs.webp" alt="Intérieur d'une boîte aux lettres en métal blanc, vu par la porte de relève ouverte : le détecteur de mouvement Tapo T100 collé au plafond en haut à gauche, le capteur d'ouverture Sonoff en bas à gauche contre la paroi, et au fond la face avant de la boîte" width="1200" height="1600" loading="lazy" decoding="async" style="display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; border-radius: 8px;" />
-  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Ma boîte aux lettres vue par la porte de relève : le détecteur de mouvement au plafond, en haut à gauche, et le capteur d'ouverture en bas à gauche.</figcaption>
+  <img src="/images/boite-aux-lettres-connectee-home-assistant/interieur-boite-aux-lettres-deux-capteurs.webp" alt="Intérieur d'une boîte aux lettres en métal blanc, vu par la porte de relève ouverte : le détecteur de mouvement Tapo T100 collé au plafond en haut à gauche, le capteur d'ouverture Sonoff en bas à gauche contre la paroi, et au fond la face avant de la boîte" width="1200" height="1600" loading="lazy" decoding="async" style="display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; border-radius: 8px;" />
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Ma boîte aux lettres vue par la porte de relève : le détecteur de mouvement au plafond, en haut à gauche, et le capteur d'ouverture en bas à gauche.</figcaption>
 </figure>
 
 ### Un détecteur de mouvement dans la boîte, pour l'arrivée
 
-Un détecteur de mouvement TP-Link Tapo T100 est collé au plafond de la boîte avec l'adhésif double face fourni. Quand le facteur glisse le courrier par la fente, le détecteur le voit tomber et passe à « mouvement détecté ».
+Un détecteur de mouvement TP-Link Tapo T100 est collé au plafond de la boîte avec l'adhésif double face fourni. Quand le facteur glisse le courrier par la fente, le détecteur le voit tomber et passe à « mouvement détecté ».
 
-Le Tapo T100 ne fonctionne pas seul : il passe par un hub Tapo. Le mien est un H500, qui relie aussi d'autres capteurs Tapo de la maison. Dans Home Assistant, le hub et ses capteurs arrivent par l'intégration TP-Link Smart Home.
+Le Tapo T100 ne fonctionne pas seul : il passe par un hub Tapo. Le mien est un H500, qui relie aussi d'autres capteurs Tapo de la maison. Dans Home Assistant, le hub et ses capteurs arrivent par l'intégration TP-Link Smart Home.
 
-Le T100 communique en 868 MHz et fonctionne avec une pile CR2450. TP-Link annonce deux ans d'autonomie à raison de 50 détections par jour, et une plage de fonctionnement de 0 à 40 °C, que l'hiver dépasse dans une boîte aux lettres dehors. Chez moi, il a passé l'hiver dernier sans aucun souci.
+Le T100 communique en 868 MHz et fonctionne avec une pile CR2450. TP-Link annonce deux ans d'autonomie à raison de 50 détections par jour, et une plage de fonctionnement de 0 à 40 °C, que l'hiver dépasse dans une boîte aux lettres dehors. Chez moi, il a passé l'hiver dernier sans aucun souci.
 
 <figure style="margin: 1.5rem 0;">
   <img src="/images/boite-aux-lettres-connectee-home-assistant/tapo-t100-plafond-boite-aux-lettres.webp" alt="Le détecteur de mouvement Tapo T100, blanc et rond, collé dans un angle du plafond d'une boîte aux lettres en métal blanc, vu d'en dessous, avec le mur de brique au-dessus de la boîte" width="1200" height="1600" loading="lazy" decoding="async" style="display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; border-radius: 8px;" />
@@ -56,7 +56,7 @@ Le T100 communique en 868 MHz et fonctionne avec une pile CR2450. TP-Link annonc
 <AffiliateInline
   href="https://amzn.to/45Sw28P"
   title="Détecteur de mouvement Tapo T100"
-  price="Payé 12 €"
+  price="Payé 12 €"
   imageSrc="/images/equipment/detecteur-mouvement-tapo-t100.webp"
   cta="Voir le produit"
   dataAff="tapo-t100"
@@ -64,14 +64,14 @@ Le T100 communique en 868 MHz et fonctionne avec une pile CR2450. TP-Link annonc
 
 ### Un capteur d'ouverture sur la porte, pour la relève
 
-Ma boîte est une boîte aux lettres normalisée classique, en métal, avec une porte de relève à l'arrière. Un capteur d'ouverture Sonoff SNZB-04P surveille cette porte : le capteur est collé à l'intérieur de la boîte, contre la paroi, au ras de l'ouverture, et son aimant sur la porte. Quand quelqu'un ouvre la boîte pour prendre le courrier, l'aimant s'éloigne du capteur et Home Assistant le sait.
+Ma boîte est une boîte aux lettres normalisée classique, en métal, avec une porte de relève à l'arrière. Un capteur d'ouverture Sonoff SNZB-04P surveille cette porte : le capteur est collé à l'intérieur de la boîte, contre la paroi, au ras de l'ouverture, et son aimant sur la porte. Quand quelqu'un ouvre la boîte pour prendre le courrier, l'aimant s'éloigne du capteur et Home Assistant le sait.
 
 Ce capteur est en Zigbee, relié à ZHA, l'intégration Zigbee de Home Assistant. Il remonte aussi une alerte d'arrachement, que je n'utilise pas ici.
 
 <figure style="margin: 1.5rem 0;">
   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; align-items: start; max-width: 640px; margin: 0 auto;">
     <img src="/images/boite-aux-lettres-connectee-home-assistant/sonoff-snzb-04p-paroi-boite-aux-lettres.webp" alt="Le capteur d'ouverture Sonoff SNZB-04P, boîtier blanc, collé en bas de la paroi intérieure de la boîte aux lettres, juste à côté du bord de la porte de relève ouverte" width="1200" height="1600" loading="lazy" decoding="async" style="width: 100%; height: auto; margin: 0; border-radius: 8px;" />
-    <img src="/images/boite-aux-lettres-connectee-home-assistant/aimant-porte-releve-boite-aux-lettres.webp" alt="La porte de relève ouverte, vue de l'intérieur : le petit aimant blanc du capteur Sonoff collé dans son coin inférieur" width="900" height="1200" loading="lazy" decoding="async" style="width: 100%; height: auto; margin: 0; border-radius: 8px;" />
+    <img src="/images/boite-aux-lettres-connectee-home-assistant/aimant-porte-releve-boite-aux-lettres.webp" alt="La porte de relève ouverte, vue de l'intérieur : le petit aimant blanc du capteur Sonoff collé dans son coin inférieur" width="900" height="1200" loading="lazy" decoding="async" style="width: 100%; height: auto; margin: 0; border-radius: 8px;" />
   </div>
   <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">À gauche, le capteur Sonoff contre la paroi, au ras de la porte de relève (ouverte ici). À droite, son aimant, collé sur la porte.</figcaption>
 </figure>
@@ -79,7 +79,7 @@ Ce capteur est en Zigbee, relié à ZHA, l'intégration Zigbee de Home Assistant
 <AffiliateInline
   href="https://www.domadoo.fr/fr/produits-de-domotique/7058-sonoff-capteur-de-porte-ou-fenetre-zigbee-30-snzb-04p.html?domid=129"
   title="Capteur d'ouverture Sonoff SNZB-04P"
-  price="Payé 10 €"
+  price="Payé 10 €"
   imageSrc="/images/equipment/sonoff-zigbee-30-snzb-04p.webp"
   cta="Voir le produit"
   dataAff="sonoff-snzb-04p"
@@ -87,34 +87,34 @@ Ce capteur est en Zigbee, relié à ZHA, l'intégration Zigbee de Home Assistant
 
 | Capteur | Ce qu'il détecte | Mon avis |
 |---|---|---|
-| Tapo T100 (12 €), dans la boîte | Le courrier qui tombe par la fente | Signal au maximum (3 sur 3) malgré la boîte en métal, rien à régler. |
-| Sonoff SNZB-04P (10 €), à la porte | L'ouverture pour relever le courrier | Liaison Zigbee fragile depuis la boîte, il a fallu rapprocher un répéteur. |
+| Tapo T100 (12 €), dans la boîte | Le courrier qui tombe par la fente | Signal au maximum (3 sur 3) malgré la boîte en métal, rien à régler. |
+| Sonoff SNZB-04P (10 €), à la porte | L'ouverture pour relever le courrier | Liaison Zigbee fragile depuis la boîte, il a fallu rapprocher un répéteur. |
 | Hub Tapo H500 | Relie le T100 à Home Assistant | Indispensable pour le T100. Il relie aussi d'autres capteurs Tapo chez moi. |
 
-## Comment Home Assistant sait que le courrier est arrivé ?
+## Comment Home Assistant sait que le courrier est arrivé ?
 
 Home Assistant considère que le courrier est arrivé quand le détecteur de la boîte voit un mouvement pendant 5 secondes, sans alerte en cours et sans ouverture de la boîte dans les 5 dernières minutes. Il envoie alors la notification et retient l'heure du courrier.
 
-L'automatisation suit ces étapes :
+L'automatisation suit ces étapes :
 
-1. Le détecteur de la boîte passe à « mouvement détecté » et le reste 5 secondes.
+1. Le détecteur de la boîte passe à « mouvement détecté » et le reste 5 secondes.
 2. Home Assistant vérifie qu'aucune alerte courrier n'est déjà en cours.
 3. Il vérifie que la boîte n'a été ni ouverte, ni marquée comme relevée dans les 5 dernières minutes.
 4. Il note l'heure du courrier, envoie la notification au téléphone et en crée une dans Home Assistant.
-5. Il marque l'alerte comme en cours : tant qu'elle l'est, un autre mouvement ne renvoie rien.
+5. Il marque l'alerte comme en cours : tant qu'elle l'est, un autre mouvement ne renvoie rien.
 
-L'état du courrier tient dans des entrées (helpers), à créer dans Paramètres, Appareils et services, Entrées :
+L'état du courrier tient dans des entrées (helpers), à créer dans Paramètres, Appareils et services, Entrées :
 
-- `input_boolean.courrier_notifie` : une alerte est en cours ;
-- `input_boolean.courrier_recupere` : le courrier a été relevé ;
-- `input_datetime.date_du_courrier` : l'heure de la dernière arrivée ;
+- `input_boolean.courrier_notifie` : une alerte est en cours ;
+- `input_boolean.courrier_recupere` : le courrier a été relevé ;
+- `input_datetime.date_du_courrier` : l'heure de la dernière arrivée ;
 - `input_datetime.boite_aux_lettres_derniere_recuperation` et `input_datetime.boite_aux_lettres_dernier_mouvement` : l'heure de la dernière relève et du dernier mouvement.
 
 ### Éviter les fausses alertes quand on relève le courrier
 
-Quand on ouvre la boîte pour prendre le courrier, le détecteur voit la main. Dans l'historique de Home Assistant, le mouvement arrive 1 à 2 secondes après l'ouverture de la porte, à chaque relève. Sans précaution, chaque relève déclencherait une alerte « courrier arrivé ».
+Quand on ouvre la boîte pour prendre le courrier, le détecteur voit la main. Dans l'historique de Home Assistant, le mouvement arrive 1 à 2 secondes après l'ouverture de la porte, à chaque relève. Sans précaution, chaque relève déclencherait une alerte « courrier arrivé ».
 
-D'où la fenêtre de 5 minutes : un mouvement qui suit de moins de 5 minutes une ouverture de la porte, ou un appui sur « relevé », est ignoré. Sur les 10 derniers jours, la porte a été ouverte 4 fois sans alerte en cours, et aucune de ces ouvertures n'a déclenché de fausse alerte.
+D'où la fenêtre de 5 minutes : un mouvement qui suit de moins de 5 minutes une ouverture de la porte, ou un appui sur « relevé », est ignoré. Sur les 10 derniers jours, la porte a été ouverte 4 fois sans alerte en cours, et aucune de ces ouvertures n'a déclenché de fausse alerte.
 
 L'heure de la dernière ouverture est enregistrée par une automatisation, plutôt que lue sur le capteur. Le capteur Zigbee change d'état à chaque reconnexion, ce qui faussait le calcul.
 
@@ -180,28 +180,28 @@ mode: single
 
 ## La notification sur le téléphone
 
-La notification part sur mon téléphone Android, avec l'application Home Assistant. Elle est réglée pour ne pas passer inaperçue, puis pour disparaître dès qu'elle n'a plus lieu d'être :
+La notification part sur mon téléphone Android, avec l'application Home Assistant. Elle est réglée pour ne pas passer inaperçue, puis pour disparaître dès qu'elle n'a plus lieu d'être :
 
-- `channel: courrier` : un [canal de notification](https://companion.home-assistant.io/docs/notifications/notifications-basic/#notification-channels) à part, pour régler sur le téléphone le son et l'importance de cette alerte sans toucher aux autres ;
-- `priority: high` et `ttl: 0` : d'après la [documentation de l'application](https://companion.home-assistant.io/docs/notifications/critical-notifications/), la notification sonne tout de suite, même quand le téléphone est posé écran éteint depuis longtemps ;
-- `sticky: true` : elle ne disparaît pas quand on la touche ;
-- `clickAction` : la toucher ouvre le dashboard du téléphone ;
+- `channel: courrier` : un [canal de notification](https://companion.home-assistant.io/docs/notifications/notifications-basic/#notification-channels) à part, pour régler sur le téléphone le son et l'importance de cette alerte sans toucher aux autres ;
+- `priority: high` et `ttl: 0` : d'après la [documentation de l'application](https://companion.home-assistant.io/docs/notifications/critical-notifications/), la notification sonne tout de suite, même quand le téléphone est posé écran éteint depuis longtemps ;
+- `sticky: true` : elle ne disparaît pas quand on la touche ;
+- `clickAction` : la toucher ouvre le dashboard du téléphone ;
 - `tag: mailbox_delivery` : un nom qui permet de l'effacer plus tard.
 
 J'utilise le même principe de canal et de tag pour [le rappel de recharge du vélo électrique](/blog/rappel-recharge-velo-electrique-home-assistant/).
 
 <figure style="margin: 1.5rem 0;">
-  <img src="/images/boite-aux-lettres-connectee-home-assistant/notification-courrier-telephone-android.webp" alt="Notification Home Assistant dans le volet d'un téléphone Android, avec l'icône de boîte aux lettres, le titre « Boîte aux lettres » et le message « Du courrier est arrivé ! »" width="875" height="264" loading="lazy" decoding="async" style="display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; border-radius: 8px;" />
-  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">La notification dans le volet de mon téléphone Android : le titre et le message viennent de l'automatisation ci-dessus.</figcaption>
+  <img src="/images/boite-aux-lettres-connectee-home-assistant/notification-courrier-telephone-android.webp" alt="Notification Home Assistant dans le volet d'un téléphone Android, avec l'icône de boîte aux lettres, le titre « Boîte aux lettres » et le message « Du courrier est arrivé ! »" width="875" height="264" loading="lazy" decoding="async" style="display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; border-radius: 8px;" />
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">La notification dans le volet de mon téléphone Android : le titre et le message viennent de l'automatisation ci-dessus.</figcaption>
 </figure>
 
 ### Une alerte qui s'efface toute seule
 
-Le courrier est considéré comme relevé dans trois cas :
+Le courrier est considéré comme relevé dans trois cas :
 
-1. la porte de relève de la boîte s'ouvre ;
-2. quelqu'un touche la carte « Courrier dans la boîte » du dashboard ;
-3. un nouveau mouvement arrive plus de 2 minutes après l'alerte (un secours, expliqué plus bas).
+1. la porte de relève de la boîte s'ouvre ;
+2. quelqu'un touche la carte « Courrier dans la boîte » du dashboard ;
+3. un nouveau mouvement arrive plus de 2 minutes après l'alerte (un secours, expliqué plus bas).
 
 Home Assistant efface alors la notification du téléphone avec le message spécial [`clear_notification`](https://companion.home-assistant.io/docs/notifications/notifications-basic/#clearing) et le même tag, puis retire celle de Home Assistant. Dans l'historique, la notification disparaît une demi-seconde après l'ouverture de la porte.
 
@@ -210,7 +210,7 @@ Si personne ne relève le courrier, la notification du téléphone s'efface à m
 <details>
 <summary>Voir le code YAML</summary>
 
-Suivi des arrivées et des relèves :
+Suivi des arrivées et des relèves :
 
 ```yaml
 alias: Boîte aux lettres - Suivi courrier
@@ -269,7 +269,7 @@ actions:
 mode: queued
 ```
 
-Effacement de la notification à la relève :
+Effacement de la notification à la relève :
 
 ```yaml
 alias: Courrier - Effacer la notification (relève)
@@ -299,7 +299,7 @@ actions:
 mode: single
 ```
 
-Remise à zéro à minuit :
+Remise à zéro à minuit :
 
 ```yaml
 alias: Courrier - Remise à zéro à minuit
@@ -329,13 +329,13 @@ mode: single
 
 ## La carte courrier sur le dashboard
 
-Sur la tablette murale et sur le dashboard du téléphone, une carte « Courrier dans la boîte » apparaît seulement quand du courrier attend. Un appui dessus le marque comme relevé, ce qui efface aussi la notification du téléphone.
+Sur la tablette murale et sur le dashboard du téléphone, une carte « Courrier dans la boîte » apparaît seulement quand du courrier attend. Un appui dessus le marque comme relevé, ce qui efface aussi la notification du téléphone.
 
-Cette carte fait partie de la zone « À penser » de [mon dashboard sur tablette murale](/blog/tablette-murale-home-assistant/), où une carte n'apparaît que si elle demande une action. Quand il n'y a ni courrier, ni poubelle à sortir, ni fenêtre ouverte, il reste une seule ligne verte : « Rien à signaler ».
+Cette carte fait partie de la zone « À penser » de [mon dashboard sur tablette murale](/blog/tablette-murale-home-assistant/), où une carte n'apparaît que si elle demande une action. Quand il n'y a ni courrier, ni poubelle à sortir, ni fenêtre ouverte, il reste une seule ligne verte : « Rien à signaler ».
 
 <figure style="margin: 1.5rem 0;">
-  <img src="/images/boite-aux-lettres-connectee-home-assistant/carte-courrier-dashboard-tablette.webp" alt="Zone « À penser » du dashboard Home Assistant de la tablette murale, avec une carte orange « Courrier dans la boîte » et la consigne « Toucher une fois récupéré »" width="924" height="236" loading="lazy" decoding="async" style="display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; border-radius: 8px;" />
-  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">La carte dans la zone « À penser » de la tablette murale. Elle n'apparaît que lorsque du courrier attend.</figcaption>
+  <img src="/images/boite-aux-lettres-connectee-home-assistant/carte-courrier-dashboard-tablette.webp" alt="Zone « À penser » du dashboard Home Assistant de la tablette murale, avec une carte orange « Courrier dans la boîte » et la consigne « Toucher une fois récupéré »" width="924" height="236" loading="lazy" decoding="async" style="display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; border-radius: 8px;" />
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">La carte dans la zone « À penser » de la tablette murale. Elle n'apparaît que lorsque du courrier attend.</figcaption>
 </figure>
 
 Sur le téléphone, une deuxième carte donne l'état de la boîte en permanence, avec la date et l'heure du dernier passage du facteur.
@@ -345,7 +345,7 @@ Sur le téléphone, une deuxième carte donne l'état de la boîte en permanence
 
 Les deux cartes utilisent la carte Template de [Mushroom](https://github.com/piitaya/lovelace-mushroom), installée via HACS. Le style est retiré.
 
-La carte de la zone « À penser » :
+La carte de la zone « À penser » :
 
 ```yaml
 type: custom:mushroom-template-card
@@ -364,7 +364,7 @@ visibility:
     state: "off"
 ```
 
-La carte d'état du téléphone :
+La carte d'état du téléphone :
 
 ```yaml
 type: custom:mushroom-template-card
@@ -388,71 +388,71 @@ hold_action:
 
 </details>
 
-<ReadAlso slug="tablette-murale-home-assistant" title="Tablette murale Home Assistant : mon installation complète" />
+<ReadAlso slug="tablette-murale-home-assistant" title="Tablette murale Home Assistant : mon installation complète" />
 
 ## Le capteur de porte qui ne remontait rien
 
-Le raté de cette installation vient du capteur Zigbee de la porte. Pendant 10 jours, il n'a remonté aucune ouverture : il passait sans arrêt de « fermé » à « indisponible », signe d'une liaison trop faible depuis la boîte en métal, à 6 ou 7 mètres de la maison. La notification ne s'effaçait donc jamais seule, seul le bouton du dashboard marchait.
+Le raté de cette installation vient du capteur Zigbee de la porte. Pendant 10 jours, il n'a remonté aucune ouverture : il passait sans arrêt de « fermé » à « indisponible », signe d'une liaison trop faible depuis la boîte en métal, à 6 ou 7 mètres de la maison. La notification ne s'effaçait donc jamais seule, seul le bouton du dashboard marchait.
 
-Le Zigbee utilise la bande 2,4 GHz, et un capteur à pile ne relaie rien : il dépend du routeur Zigbee le plus proche, comme une prise connectée ou un répéteur. Le Tapo T100, en 868 MHz, est dans la même boîte et n'a pas eu ce problème.
+Le Zigbee utilise la bande 2,4 GHz, et un capteur à pile ne relaie rien : il dépend du routeur Zigbee le plus proche, comme une prise connectée ou un répéteur. Le Tapo T100, en 868 MHz, est dans la même boîte et n'a pas eu ce problème.
 
-J'ai d'abord contourné le problème dans Home Assistant : un deuxième mouvement plus de 2 minutes après l'alerte compte comme une relève, puisque relever le courrier fait réagir le détecteur. Ce deuxième mouvement arrivait alors 9 à 12 minutes après la livraison.
+J'ai d'abord contourné le problème dans Home Assistant : un deuxième mouvement plus de 2 minutes après l'alerte compte comme une relève, puisque relever le courrier fait réagir le détecteur. Ce deuxième mouvement arrivait alors 9 à 12 minutes après la livraison.
 
-Puis j'ai réglé la cause : j'ai déplacé un répéteur Zigbee Aeotec près de la porte du garage, au plus près de la boîte. Depuis, le capteur remonte chaque ouverture, avec une qualité de lien (LQI) de 156 sur 255. Si vos capteurs Zigbee décrochent, les répéteurs font une vraie différence : j'en parle dans [mes erreurs à éviter avec Home Assistant](/blog/home-assistant-erreurs-a-eviter/).
+Puis j'ai réglé la cause : j'ai déplacé un répéteur Zigbee Aeotec près de la porte du garage, au plus près de la boîte. Depuis, le capteur remonte chaque ouverture, avec une qualité de lien (LQI) de 156 sur 255. Si vos capteurs Zigbee décrochent, les répéteurs font une vraie différence : j'en parle dans [mes erreurs à éviter avec Home Assistant](/blog/home-assistant-erreurs-a-eviter/).
 
 <div class="callout callout--warning">
-  <p class="callout__title">Limite : un deuxième passage du facteur</p>
-  <p class="callout__content">Le secours par mouvement a un défaut. Si le facteur repasse plus de 2 minutes après le premier dépôt, Home Assistant croit que le courrier a été relevé et efface l'alerte. Ce secours est toujours en place chez moi.</p>
+  <p class="callout__title">Limite : un deuxième passage du facteur</p>
+  <p class="callout__content">Le secours par mouvement a un défaut. Si le facteur repasse plus de 2 minutes après le premier dépôt, Home Assistant croit que le courrier a été relevé et efface l'alerte. Ce secours est toujours en place chez moi.</p>
 </div>
 
 ## Mon avis et mes conseils
 
-Après un an dans cette configuration, mon avis est simple : c'est très fiable. Je n'ai eu ni courrier manqué, ni fausse alerte, et le détecteur de la boîte n'a jamais posé de problème, hiver compris.
+Après un an dans cette configuration, mon avis est simple : c'est très fiable. Je n'ai eu ni courrier manqué, ni fausse alerte, et le détecteur de la boîte n'a jamais posé de problème, hiver compris.
 
-Sur les 10 derniers jours, la durée de l'historique détaillé de Home Assistant :
+Sur les 10 derniers jours, la durée de l'historique détaillé de Home Assistant :
 
-- 3 alertes « courrier arrivé », chacune suivie d'une ouverture de la boîte ;
-- courrier relevé 8, 24 et 47 minutes après l'alerte ;
-- notification effacée une demi-seconde après chaque ouverture ;
+- 3 alertes « courrier arrivé », chacune suivie d'une ouverture de la boîte ;
+- courrier relevé 8, 24 et 47 minutes après l'alerte ;
+- notification effacée une demi-seconde après chaque ouverture ;
 - 4 ouvertures sans alerte en cours, et aucune fausse alerte.
 
-Mes conseils si vous vous lancez :
+Mes conseils si vous vous lancez :
 
 - **Deux capteurs, deux rôles.** Un pour l'arrivée, un pour la relève. Avec un seul, l'alerte ne sait pas quand s'effacer.
-- **Vérifiez la radio avant de coller.** Regardez la qualité du lien dans Home Assistant pendant quelques jours : une boîte aux lettres dehors est un cas difficile pour le Zigbee.
+- **Vérifiez la radio avant de coller.** Regardez la qualité du lien dans Home Assistant pendant quelques jours : une boîte aux lettres dehors est un cas difficile pour le Zigbee.
 - **Ignorez le mouvement qui suit une ouverture.** Sinon, chaque relève renvoie une alerte.
 - **Faites effacer l'alerte.** Un tag et `clear_notification` suffisent. Une notification qui reste affichée à tort finit ignorée.
 - **Prévoyez une remise à zéro la nuit,** pour qu'un oubli ne bloque pas l'alerte du lendemain.
 
 ## Conclusion
 
-Une boîte aux lettres connectée avec Home Assistant tient en deux capteurs et quatre automatisations. Ce qui fait la différence, c'est moins la détection du courrier que celle de la relève : une alerte qui s'efface au bon moment reste crédible. L'objectif de départ est atteint : je sais s'il y a du courrier sans aller ouvrir la boîte.
+Une boîte aux lettres connectée avec Home Assistant tient en deux capteurs et quatre automatisations. Ce qui fait la différence, c'est moins la détection du courrier que celle de la relève : une alerte qui s'efface au bon moment reste crédible. L'objectif de départ est atteint : je sais s'il y a du courrier sans aller ouvrir la boîte.
 
 ## FAQ
 
 <FaqBlock items={[
   {
-    question: "Quel capteur mettre dans une boîte aux lettres pour Home Assistant ?",
+    question: "Quel capteur mettre dans une boîte aux lettres pour Home Assistant ?",
     answer: "Un détecteur de mouvement à l'intérieur pour voir le courrier arriver, et un capteur d'ouverture sur la porte de relève pour savoir qu'il a été pris. Chez moi, ce sont un Tapo T100 (868 MHz, avec un hub Tapo) et un Sonoff SNZB-04P en Zigbee."
   },
   {
-    question: "Un capteur Zigbee fonctionne-t-il dans une boîte aux lettres dehors ?",
-    answer: "Oui, mais la liaison peut être trop faible. Ma boîte est à 6 ou 7 mètres de la maison, et le capteur de porte Zigbee n'a rien remonté pendant 10 jours : vérifiez la qualité du lien (LQI) dans Home Assistant avant de compter dessus."
+    question: "Un capteur Zigbee fonctionne-t-il dans une boîte aux lettres dehors ?",
+    answer: "Oui, mais la liaison peut être trop faible. Ma boîte est à 6 ou 7 mètres de la maison, et le capteur de porte Zigbee n'a rien remonté pendant 10 jours : vérifiez la qualité du lien (LQI) dans Home Assistant avant de compter dessus."
   },
   {
-    question: "Une boîte aux lettres en métal empêche-t-elle le capteur de communiquer ?",
-    answer: "Chez moi, non : les deux capteurs communiquent depuis l'intérieur de ma boîte en métal, et le Tapo T100 garde le signal au maximum. Pour le capteur Zigbee de la porte, j'ai quand même dû rapprocher un répéteur Zigbee de la boîte."
+    question: "Une boîte aux lettres en métal empêche-t-elle le capteur de communiquer ?",
+    answer: "Chez moi, non : les deux capteurs communiquent depuis l'intérieur de ma boîte en métal, et le Tapo T100 garde le signal au maximum. Pour le capteur Zigbee de la porte, j'ai quand même dû rapprocher un répéteur Zigbee de la boîte."
   },
   {
-    question: "Comment ne pas recevoir d'alerte quand je relève moi-même le courrier ?",
-    answer: "Ignorez les mouvements qui suivent une ouverture de la boîte. Dans mon automatisation, un mouvement moins de 5 minutes après une ouverture ou un appui sur « relevé » ne déclenche rien."
+    question: "Comment ne pas recevoir d'alerte quand je relève moi-même le courrier ?",
+    answer: "Ignorez les mouvements qui suivent une ouverture de la boîte. Dans mon automatisation, un mouvement moins de 5 minutes après une ouverture ou un appui sur « relevé » ne déclenche rien."
   },
   {
-    question: "Faut-il un capteur sur la porte de la boîte aux lettres ?",
+    question: "Faut-il un capteur sur la porte de la boîte aux lettres ?",
     answer: "Ce n'est pas obligatoire, mais c'est le moyen le plus sûr de savoir que le courrier a été relevé. Sans lui, il faut deviner la relève, par exemple avec un deuxième mouvement, et un deuxième passage du facteur peut alors effacer l'alerte à tort."
   },
   {
-    question: "Une boîte aux lettres connectée détecte-t-elle les colis ?",
-    answer: "Pas en tant que tels : le détecteur voit un mouvement, quel que soit l'objet glissé dans la boîte. Un colis trop gros pour la fente, laissé à côté, n'est pas détecté."
+    question: "Une boîte aux lettres connectée détecte-t-elle les colis ?",
+    answer: "Pas en tant que tels : le détecteur voit un mouvement, quel que soit l'objet glissé dans la boîte. Un colis trop gros pour la fente, laissé à côté, n'est pas détecté."
   }
 ]} />

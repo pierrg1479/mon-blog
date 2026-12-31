@@ -14,14 +14,14 @@ author:
 import FaqBlock from '../../components/FaqBlock.astro';
 import AffiliateInline from '../../components/AffiliateInline.astro';
 
-Au début, la domotique, c'est grisant : une ampoule qui s'allume "toute seule", un capteur qui vous prévient, un bouton qui déclenche une scène… Et puis la réalité arrive. Chez nous, le déclic a été simple : quand un truc bug au mauvais moment (le matin pressé, ou le soir quand tout le monde est fatigué), la domotique ne "fait plus cool". Elle devient une source de friction.
+Au début, la domotique, c'est grisant : une ampoule qui s'allume "toute seule", un capteur qui vous prévient, un bouton qui déclenche une scène… Et puis la réalité arrive. Chez nous, le déclic a été simple : quand un truc bug au mauvais moment (le matin pressé, ou le soir quand tout le monde est fatigué), la domotique ne "fait plus cool". Elle devient une source de friction.
 
-Après un an et une cinquantaine d'appareils, j'ai compris que le vrai enjeu n'est pas d'ajouter des gadgets. C'est de construire une installation stable, compréhensible, et acceptable au quotidien : économies, sécurité, réseau solide… et zéro prise de tête.
+Après un an et une cinquantaine d'appareils, j'ai compris que le vrai enjeu n'est pas d'ajouter des gadgets. C'est de construire une installation stable, compréhensible, et acceptable au quotidien : économies, sécurité, réseau solide… et zéro prise de tête.
 
 Voici les erreurs qui m'ont fait perdre du temps (et de l'énergie)… et les choix qui changent tout pour une domotique simple, fiable, et qui reste agréable à vivre.
 
 <div class="callout callout--warning">
-  <p class="callout__title">Petite précision :</p>
+  <p class="callout__title">Petite précision :</p>
   <p class="callout__content">Cette liste n’a pas vocation à être exhaustive. Il existe évidemment plein d’autres erreurs possibles (et d’autres sujets importants). Mais ce sont celles qui m’ont réellement posé problème, en fonction de mes objectifs et surtout à mesure que mon installation a grandi et que mes besoins ont évolué. Autrement dit, c’est le retour d’expérience le plus utile que j’aurais aimé lire avant de me lancer.</p>
 </div>
 
@@ -34,8 +34,8 @@ Le piège classique, c'est de penser "fonctionnalités". Alors qu'en maison, vou
 - **Un système doit être accepté.** La domotique passe beaucoup mieux si elle apporte du confort, des économies et de la sécurité, sans casser les habitudes.
 
 <div class="callout callout--tip">
-  <p class="callout__title">Règle essentielle : conservez un fonctionnement "normal"</p>
-  <p class="callout__content">Interrupteurs, volets, chauffage : gardez un comportement cohérent, même si la partie "smart" tombe. La domotique doit améliorer la maison, pas la remplacer.</p>
+  <p class="callout__title">Règle essentielle : conservez un fonctionnement "normal"</p>
+  <p class="callout__content">Interrupteurs, volets, chauffage : gardez un comportement cohérent, même si la partie "smart" tombe. La domotique doit améliorer la maison, pas la remplacer.</p>
 </div>
 
 ## ⚠️ Les erreurs que j'éviterais… et quoi faire à la place
@@ -52,12 +52,12 @@ Le piège classique, c'est de penser "fonctionnalités". Alors qu'en maison, vou
 
 ### 1) Mettre du Wi-Fi partout "parce que c'est simple"
 
-**Erreur :** multiplier les objets Wi-Fi (ampoules, prises, caméras, alarmes…), puis découvrir les joies de la saturation, des déconnexions, des mises à jour… et du "tout dépend d'Internet".
+**Erreur :** multiplier les objets Wi-Fi (ampoules, prises, caméras, alarmes…), puis découvrir les joies de la saturation, des déconnexions, des mises à jour… et du "tout dépend d'Internet".
 
-> **Retour d'expérience (qui calme) :** pendant des vacances, ma box Internet a planté. Coupure.
-> Résultat immédiat : plus de visibilité sur les caméras, plus de retour sur l'alarme, et une sensation très désagréable de ne plus savoir ce qu'il se passe à la maison. Ça génère du stress pour rien… et c'est exactement le contraire de l'objectif.
+> **Retour d'expérience (qui calme) :** pendant des vacances, ma box Internet a planté. Coupure.
+> Résultat immédiat : plus de visibilité sur les caméras, plus de retour sur l'alarme, et une sensation très désagréable de ne plus savoir ce qu'il se passe à la maison. Ça génère du stress pour rien… et c'est exactement le contraire de l'objectif.
 
-**À la place :**
+**À la place :**
 
 - utilisez Zigbee comme protocole par défaut pour les capteurs/prises/ampoules,
 - gardez le Wi-Fi pour ce qui le justifie vraiment,
@@ -68,20 +68,20 @@ Le piège classique, c'est de penser "fonctionnalités". Alors qu'en maison, vou
   <p class="callout__content">Un Wi-Fi "mesh" utilise plusieurs points d'accès qui travaillent ensemble pour couvrir la maison sans zones mortes. Ça change tout si vous avez des étages, des murs épais, ou beaucoup d'objets connectés.</p>
 </div>
 
-**Et ma solution "anti-crise", ultra pratique :** je me suis équipé d'une prise GSM avec une carte SIM.
+**Et ma solution "anti-crise", ultra pratique :** je me suis équipé d'une prise GSM avec une carte SIM.
 Elle me permet d'éteindre et rallumer la prise de la box à distance, même sans Internet (puisqu'elle passe par le réseau mobile).
-Franchement : c'est simple, ça évite de paniquer, et je recommande.
+Franchement : c'est simple, ça évite de paniquer, et je recommande.
 
 <AffiliateInline
   href="https://amzn.to/4as2GAU"
   title="Prise GSM avec carte SIM"
-  price="À partir de 30 €"
+  price="À partir de 30 €"
   imageSrc="/images/equipment/prise-gsm-sim.webp"
   cta="Voir le produit"
   dataAff="prise-gsm-sim"
 />
 
-**Bon réflexe :**
+**Bon réflexe :**
 
 - tout ce qui est "infrastructure" → Ethernet quand possible (box, switch, points d'accès, serveur, NVR),
 - le Wi-Fi → pour le mobile et ce qui ne peut pas être câblé.
@@ -90,24 +90,24 @@ Franchement : c'est simple, ça évite de paniquer, et je recommande.
 
 Avec 10 appareils, presque tout est "facile". Avec 50, le moindre choix initial peut devenir une galère.
 
-**Erreur :** partir sur ZHA "pour aller vite", puis regretter quand l'installation grossit.
+**Erreur :** partir sur ZHA "pour aller vite", puis regretter quand l'installation grossit.
 
-**À la place :** si vous savez que vous allez monter en charge, partez directement sur Zigbee2MQTT.
+**À la place :** si vous savez que vous allez monter en charge, partez directement sur Zigbee2MQTT.
 
 <div class="callout callout--note">
   <p class="callout__title">Définition — ZHA vs Zigbee2MQTT</p>
-  <p class="callout__content"><strong>ZHA :</strong> intégré à Home Assistant, simple pour débuter.<br/><strong>Zigbee2MQTT :</strong> plus de compatibilité et de réglages fins, souvent plus confortable quand le parc grandit (diagnostic, options, support de périphériques).</p>
+  <p class="callout__content"><strong>ZHA :</strong> intégré à Home Assistant, simple pour débuter.<br/><strong>Zigbee2MQTT :</strong> plus de compatibilité et de réglages fins, souvent plus confortable quand le parc grandit (diagnostic, options, support de périphériques).</p>
 </div>
 
-**Retour d'expérience : les répéteurs, ça change tout.**
-J'ai ajouté 2 répéteurs Zigbee Aeotec : un dans le garage, et un à l'autre bout de la maison.
-Résultat : mon réseau Zigbee est devenu beaucoup plus stable. Moins de capteurs "injoignables", moins de latence, moins de "pourquoi ça ne répond pas ?".
+**Retour d'expérience : les répéteurs, ça change tout.**
+J'ai ajouté 2 répéteurs Zigbee Aeotec : un dans le garage, et un à l'autre bout de la maison.
+Résultat : mon réseau Zigbee est devenu beaucoup plus stable. Moins de capteurs "injoignables", moins de latence, moins de "pourquoi ça ne répond pas ?".
 C'est aussi en rapprochant un répéteur que j'ai réglé le capteur Zigbee de [ma boîte aux lettres connectée](/blog/boite-aux-lettres-connectee-home-assistant/), qui ne remontait plus aucune ouverture.
 
 <AffiliateInline
   href="https://www.domadoo.fr/fr/peripheriques/6288-aeotec-repeteur-routeur-zigbee-range-extender-zi-wg001-1220000017078.html?domid=129"
   title="Répéteur Zigbee Aeotec"
-  price="À partir de 30 €"
+  price="À partir de 30 €"
   imageSrc="/images/equipment/aotec-zigbee-repetiteur.webp"
   cta="Voir le produit"
   dataAff="aeotec-zigbee-repeteur"
@@ -118,7 +118,7 @@ C'est aussi en rapprochant un répéteur que j'ai réglé le capteur Zigbee de [
   <p class="callout__content">Un réseau mesh est un réseau où certains appareils peuvent relayer le signal. En Zigbee, les appareils sur secteur (prises, modules, répéteurs) servent de relais et renforcent la portée.</p>
 </div>
 
-**3 actions qui évitent 80 % des problèmes Zigbee :**
+**3 actions qui évitent 80 % des problèmes Zigbee :**
 
 1. Placez le coordinateur intelligemment (pas collé au serveur, rallonge USB si besoin).
 2. Ajoutez des appareils Zigbee sur secteur (prises, modules, répéteurs) pour renforcer le maillage.
@@ -126,39 +126,39 @@ C'est aussi en rapprochant un répéteur que j'ai réglé le capteur Zigbee de [
 
 ### 3) Multiplier les marques, donc les hubs et les apps
 
-**Erreur :** acheter "le meilleur produit" de 8 marques différentes, puis vous retrouver avec :
+**Erreur :** acheter "le meilleur produit" de 8 marques différentes, puis vous retrouver avec :
 
 - plusieurs hubs,
 - plusieurs apps,
 - des intégrations hétérogènes,
 - une maintenance permanente.
 
-**Mon cas concret (et ce que je referais autrement) :**
+**Mon cas concret (et ce que je referais autrement) :**
 J'ai commencé avec des caméras Blink (je ne recommande pas), puis j'ai migré sur Tapo, et enfin sur Reolink.
-Et au passage, j'ai accumulé les ponts/hubs : 2 hubs Tapo, 1 hub Tado, 2 hubs SwitchBot, 1 hub Reolink, etc.
+Et au passage, j'ai accumulé les ponts/hubs : 2 hubs Tapo, 1 hub Tado, 2 hubs SwitchBot, 1 hub Reolink, etc.
 
-Ça fonctionne… mais ça complexifie tout : mises à jour, comportements différents, comptes, dépendances, et diagnostic plus long quand il y a un souci. Sans compter que ça prend de la place et nécessite des prises disponibles.
+Ça fonctionne… mais ça complexifie tout : mises à jour, comportements différents, comptes, dépendances, et diagnostic plus long quand il y a un souci. Sans compter que ça prend de la place et nécessite des prises disponibles.
 
-**À la place :**
+**À la place :**
 
-- fixez-vous une règle simple : 2 à 3 marques max par catégorie (capteurs, éclairage, caméras…),
+- fixez-vous une règle simple : 2 à 3 marques max par catégorie (capteurs, éclairage, caméras…),
 - privilégiez les appareils interopérables (local, standards, intégrations stables),
 - évitez les produits qui vous enferment dans une app/hub "obligatoire" si ce n'est pas un choix assumé.
 
 <div class="callout callout--tip">
-  <p class="callout__title">Objectif : réduire la charge mentale</p>
+  <p class="callout__title">Objectif : réduire la charge mentale</p>
   <p class="callout__content">Moins de marques = moins de docs, moins de firmwares, moins de comportements différents, et plus de stabilité.</p>
 </div>
 
 ### 4) Choisir des caméras sur batterie quand on veut du RTSP / un NVR
 
-**Erreur :** la caméra sur batterie paraît pratique… jusqu'au moment où vous voulez un flux fiable, exploitable, et continu.
+**Erreur :** la caméra sur batterie paraît pratique… jusqu'au moment où vous voulez un flux fiable, exploitable, et continu.
 
-**À la place :**
+**À la place :**
 
 - privilégiez des caméras filaires,
 - vérifiez le support du flux RTSP avant achat,
-- si possible : réseau stable (idéalement câblé).
+- si possible : réseau stable (idéalement câblé).
 
 De mon côté, je me suis équipé de caméras de la marque Reolink qui disposent de cette option et s'intègrent parfaitement à Home Assistant.
 
@@ -167,7 +167,7 @@ De mon côté, je me suis équipé de caméras de la marque Reolink qui disposen
   <p class="callout__content">RTSP est un protocole qui permet de récupérer un flux vidéo "standard". C'est souvent la base pour intégrer proprement une caméra dans un système de surveillance/NVR.</p>
 </div>
 
-**Pourquoi les caméras sur batterie posent souvent problème :**
+**Pourquoi les caméras sur batterie posent souvent problème :**
 
 - elles coupent le flux pour économiser l'énergie,
 - elles se réveillent trop tard,
@@ -177,9 +177,9 @@ De mon côté, je me suis équipé de caméras de la marque Reolink qui disposen
 
 C'est typiquement le genre d'erreur qu'on regrette… quand les murs sont déjà finis.
 
-**Erreur :** placer les prises comme dans une maison "non domotisée", puis bricoler derrière (rallonges, chargeurs visibles, capteurs impossibles à alimenter).
+**Erreur :** placer les prises comme dans une maison "non domotisée", puis bricoler derrière (rallonges, chargeurs visibles, capteurs impossibles à alimenter).
 
-**À la place :** prévoyez des prises stratégiques (et parfois à des hauteurs différentes) pour :
+**À la place :** prévoyez des prises stratégiques (et parfois à des hauteurs différentes) pour :
 
 - brancher discrètement des rubans LED,
 - alimenter des capteurs de présence souvent sur secteur,
@@ -191,34 +191,34 @@ C'est typiquement le genre d'erreur qu'on regrette… quand les murs sont déjà
     • Derrière les rideaux (rubans LED)<br/>
     • Proche des entrées (capteurs, répéteurs, sonnette)<br/>
     • En hauteur / coin plafond (capteurs de présence alimentés)<br/>
-    • Placards / buanderie (infrastructure : hubs, switch, box, onduleur)<br/>
+    • Placards / buanderie (infrastructure : hubs, switch, box, onduleur)<br/>
     • Meuble TV (alim discrète, réseau, éclairage)
   </p>
 </div>
 
 ### 6) Sous-estimer la machine quand on vise de la vidéo / IA
 
-**Constat :** une base type Home Assistant Green est parfaite pour démarrer. Mais dès que vous ajoutez vidéo, analyse, et stockage, ça peut devenir trop juste.
+**Constat :** une base type Home Assistant Green est parfaite pour démarrer. Mais dès que vous ajoutez vidéo, analyse, et stockage, ça peut devenir trop juste.
 
-**Erreur :** dimensionner pour aujourd'hui, puis rajouter Frigate, des caméras, et du traitement.
+**Erreur :** dimensionner pour aujourd'hui, puis rajouter Frigate, des caméras, et du traitement.
 
-**À la place :**
+**À la place :**
 
-- démarrez léger si vous débutez, mais si la vidéo est dans votre roadmap : passez plus tôt sur un mini-PC (ou équivalent),
+- démarrez léger si vous débutez, mais si la vidéo est dans votre roadmap : passez plus tôt sur un mini-PC (ou équivalent),
 - mettez le serveur et le réseau au propre (Ethernet, stockage, sauvegardes).
 
 <div class="callout callout--warning">
   <p class="callout__title">Pourquoi la marge compte</p>
-  <p class="callout__content">Je suis actuellement dans ce cas de figure : je souhaite mettre en place Frigate sur quelques caméras (reconnaissance d'oiseaux notamment), avec stockage des vidéos. Le Home Assistant Green est trop peu puissant pour cela. Mise à jour : j'ai finalement installé Frigate sur un mini PC, je raconte tout dans mon article sur la <a href="/blog/mangeoire-oiseau-connectee/">mangeoire connectée avec caméra</a>.</p>
+  <p class="callout__content">Je suis actuellement dans ce cas de figure : je souhaite mettre en place Frigate sur quelques caméras (reconnaissance d'oiseaux notamment), avec stockage des vidéos. Le Home Assistant Green est trop peu puissant pour cela. Mise à jour : j'ai finalement installé Frigate sur un mini PC, je raconte tout dans mon article sur la <a href="/blog/mangeoire-oiseau-connectee/">mangeoire connectée avec caméra</a>.</p>
 </div>
 
 ### 7) Vouloir tout automatiser tout de suite
 
-**Erreur :** commencer par des automatisations "critiques" (chauffage, volets, lumières principales), et créer de la frustration au premier bug.
+**Erreur :** commencer par des automatisations "critiques" (chauffage, volets, lumières principales), et créer de la frustration au premier bug.
 
-**À la place :** commencez par des automatisations sans risque : si ça rate, personne ne râle.
+**À la place :** commencez par des automatisations sans risque : si ça rate, personne ne râle.
 
-**Exemples très safe :**
+**Exemples très safe :**
 
 - allumer une lumière d'ambiance le soir,
 - notification "porte restée ouverte",
@@ -231,9 +231,9 @@ C'est typiquement le genre d'erreur qu'on regrette… quand les murs sont déjà
 
 ### 8) Ne pas mettre des "modes maison" dès le début
 
-**Erreur :** empiler des automatisations indépendantes, puis ne plus comprendre "pourquoi ça s'allume" ou "pourquoi ça ne s'allume pas".
+**Erreur :** empiler des automatisations indépendantes, puis ne plus comprendre "pourquoi ça s'allume" ou "pourquoi ça ne s'allume pas".
 
-**À la place :** implémentez vite 3–4 modes :
+**À la place :** implémentez vite 3–4 modes :
 
 - Présent
 - Absent
@@ -250,18 +250,18 @@ Je détaille mes modes et leur code dans [mon guide des modes de maison dans Hom
 
 ### 9) Acheter des capteurs à piles "exotiques"
 
-**Erreur :** choisir des capteurs avec des piles peu courantes (souvent chères, difficiles à trouver).
+**Erreur :** choisir des capteurs avec des piles peu courantes (souvent chères, difficiles à trouver).
 
-**À la place :**
+**À la place :**
 
 - privilégiez les capteurs en pile standard (AA / AAA / CR2032…),
-- ou mieux : des capteurs alimentés quand c'est possible (certains capteurs de présence mmWave, modules sur secteur, etc.).
+- ou mieux : des capteurs alimentés quand c'est possible (certains capteurs de présence mmWave, modules sur secteur, etc.).
 
-**Exemple vécu :**
+**Exemple vécu :**
 
-> J'ai plusieurs bots SwitchBot, et ils tournent avec des piles CR2. Sauf que la CR2, ce n'est pas la pile qu'on a dans le tiroir "au cas où". Dans le magasin à côté de chez moi, c'est 3 à 4 € la pile. Le jour où vous en avez 2 ou 3 à remplacer la même semaine, ça pique. Et surtout : vous perdez du temps à courir après une pile "pas standard", au lieu de faire un remplacement en 30 secondes.
+> J'ai plusieurs bots SwitchBot, et ils tournent avec des piles CR2. Sauf que la CR2, ce n'est pas la pile qu'on a dans le tiroir "au cas où". Dans le magasin à côté de chez moi, c'est 3 à 4 € la pile. Le jour où vous en avez 2 ou 3 à remplacer la même semaine, ça pique. Et surtout : vous perdez du temps à courir après une pile "pas standard", au lieu de faire un remplacement en 30 secondes.
 
-**À l'inverse :** j'aime beaucoup les capteurs IKEA parce qu'une bonne partie tourne avec des piles AAA. Et ça, c'est le luxe : on en trouve partout, c'est moins cher, et vous pouvez en stocker facilement.
+**À l'inverse :** j'aime beaucoup les capteurs IKEA parce qu'une bonne partie tourne avec des piles AAA. Et ça, c'est le luxe : on en trouve partout, c'est moins cher, et vous pouvez en stocker facilement.
 
 <div class="callout callout--tip">
   <p class="callout__title">Astuce simple</p>
@@ -295,37 +295,37 @@ Je détaille mes modes et leur code dans [mon guide des modes de maison dans Hom
 | Tout migrer d'un coup | Migrez par zones (une pièce / une catégorie), stabilisez, puis étendez |
 | Ajouter des dépendances cloud sans besoin | Privilégiez le local et les standards |
 | Acheter au coup par coup | Standardisez, sinon vous vous créez un puzzle impossible à maintenir |
-| Acheter sans prévoir les retours | La domotique, c'est comme le bricolage : tester fait partie du jeu. Prenez là où renvoyer est simple (l'esprit "Leroy Merlin", version domotique) |
+| Acheter sans prévoir les retours | La domotique, c'est comme le bricolage : tester fait partie du jeu. Prenez là où renvoyer est simple (l'esprit "Leroy Merlin", version domotique) |
 
 ## ✅ Conclusion
 
 Si je devais résumer, les vraies erreurs en domotique ne viennent pas d'un capteur mal placé ou d'une automatisation mal réglée.
-Elles viennent de décisions prises "au feeling" : une marque de plus, un protocole de plus, une caméra "vite fait", un stockage sous-dimensionné.
+Elles viennent de décisions prises "au feeling" : une marque de plus, un protocole de plus, une caméra "vite fait", un stockage sous-dimensionné.
 
 Avec le temps, ça crée un système fragile.
-Pas forcément visible au début, mais qui finit par coûter cher : instabilité, maintenance, bidouilles, dépannage permanent.
+Pas forcément visible au début, mais qui finit par coûter cher : instabilité, maintenance, bidouilles, dépannage permanent.
 
-Aujourd'hui, j'ai une règle simple : je préfère une domotique cohérente à une domotique qui part dans tous les sens.
+Aujourd'hui, j'ai une règle simple : je préfère une domotique cohérente à une domotique qui part dans tous les sens.
 Moins de surprises, moins de dépendances, plus de continuité.
-Et c'est là que Home Assistant devient ce qu'il devrait être : un outil qui s'efface.
+Et c'est là que Home Assistant devient ce qu'il devrait être : un outil qui s'efface.
 
 ## FAQ
 
 <FaqBlock items={[
   {
-    question: "ZHA ou Zigbee2MQTT : je choisis quoi pour démarrer ?",
-    answer: "Si vous débutez et que vous avez peu d'appareils, ZHA est simple et rapide à prendre en main.<br/><br/>Si vous visez une installation qui va grossir, Zigbee2MQTT est souvent plus confortable sur la durée : compatibilité, réglages, diagnostic. Le vrai \"bon choix\", c'est surtout celui que vous ne devrez pas migrer dans 6 mois."
+    question: "ZHA ou Zigbee2MQTT : je choisis quoi pour démarrer ?",
+    answer: "Si vous débutez et que vous avez peu d'appareils, ZHA est simple et rapide à prendre en main.<br/><br/>Si vous visez une installation qui va grossir, Zigbee2MQTT est souvent plus confortable sur la durée : compatibilité, réglages, diagnostic. Le vrai \"bon choix\", c'est surtout celui que vous ne devrez pas migrer dans 6 mois."
   },
   {
-    question: "Est-ce que le Wi-Fi est vraiment à éviter en domotique ?",
-    answer: "Non. Le Wi-Fi n'est pas \"mauvais\". Il devient problématique quand vous en mettez partout, surtout sur des appareils critiques ou nombreux. La bonne approche :<ul><li><strong>Zigbee</strong> pour la masse (capteurs, prises, éclairage)</li><li><strong>Wi-Fi</strong> pour quelques usages ciblés, sur un réseau solide (mesh si besoin)</li></ul>"
+    question: "Est-ce que le Wi-Fi est vraiment à éviter en domotique ?",
+    answer: "Non. Le Wi-Fi n'est pas \"mauvais\". Il devient problématique quand vous en mettez partout, surtout sur des appareils critiques ou nombreux. La bonne approche :<ul><li><strong>Zigbee</strong> pour la masse (capteurs, prises, éclairage)</li><li><strong>Wi-Fi</strong> pour quelques usages ciblés, sur un réseau solide (mesh si besoin)</li></ul>"
   },
   {
-    question: "Comment éviter le stress \"plus d'internet = plus de caméras/alarme\" ?",
-    answer: "La clé, c'est de prévoir un plan B. Exemple simple et très efficace : une prise GSM (carte SIM) qui permet de redémarrer la box à distance, même quand Internet est KO.<br/><br/>Et si vous voulez aller plus loin : privilégiez des équipements qui gardent un fonctionnement local minimal, même sans cloud."
+    question: "Comment éviter le stress \"plus d'internet = plus de caméras/alarme\" ?",
+    answer: "La clé, c'est de prévoir un plan B. Exemple simple et très efficace : une prise GSM (carte SIM) qui permet de redémarrer la box à distance, même quand Internet est KO.<br/><br/>Et si vous voulez aller plus loin : privilégiez des équipements qui gardent un fonctionnement local minimal, même sans cloud."
   },
   {
-    question: "Par quoi commencer pour ne pas se dégoûter de Home Assistant ?",
-    answer: "Commencez par des automatisations non critiques : si ça bug, ça ne casse pas la maison.<br/><br/>Ensuite, mettez rapidement en place des modes maison (Présent / Absent / Nuit). C'est ce qui rend votre installation lisible, stable, et compréhensible… même 1 an plus tard."
+    question: "Par quoi commencer pour ne pas se dégoûter de Home Assistant ?",
+    answer: "Commencez par des automatisations non critiques : si ça bug, ça ne casse pas la maison.<br/><br/>Ensuite, mettez rapidement en place des modes maison (Présent / Absent / Nuit). C'est ce qui rend votre installation lisible, stable, et compréhensible… même 1 an plus tard."
   }
 ]} />

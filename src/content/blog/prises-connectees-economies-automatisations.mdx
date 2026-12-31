@@ -1,5 +1,5 @@
 ---
-h1: "Comment j'ai réduit ma consommation avec des prises connectées ?"
+h1: "Comment j'ai réduit ma consommation avec des prises connectées ?"
 title: "Prise connectée : comment j'ai réduit ma facture de 238€ ?"
 description: "Mesurez vos appareils avec des prises connectées, repérez les gaspilleurs et automatisez avec Home Assistant : heures creuses et sécurité."
 pubDate: "Jan 25 2026"
@@ -14,40 +14,40 @@ import AffiliateInline from '../../components/AffiliateInline.astro';
 import ReadAlso from '../../components/ReadAlso.astro';
 import FaqBlock from '../../components/FaqBlock.astro';
 
-On entend souvent que les veilles coûtent cher. Parfois c’est vrai, parfois c’est largement surestimé. La seule façon de trancher : mesurer chez vous, avec vos habitudes, vos appareils, votre tarif.
+On entend souvent que les veilles coûtent cher. Parfois c’est vrai, parfois c’est largement surestimé. La seule façon de trancher : mesurer chez vous, avec vos habitudes, vos appareils, votre tarif.
 
-J’ai donc fait un audit à la maison avec des prises connectées et Home Assistant : suivi de puissance, historique, identification des périodes inutiles. En quelques jours, on voit très vite ce qui pèse réellement sur la facture… et ce qui ne mérite pas qu’on y passe du temps.
+J’ai donc fait un audit à la maison avec des prises connectées et Home Assistant : suivi de puissance, historique, identification des périodes inutiles. En quelques jours, on voit très vite ce qui pèse réellement sur la facture… et ce qui ne mérite pas qu’on y passe du temps.
 
-Dans cet article, je vous partage la méthode complète pour reproduire l’approche : mesurer, prioriser, automatiser intelligemment (calendriers, seuils, heures creuses), et sécuriser les appareils à risque (coupures automatiques, garde-fous).
+Dans cet article, je vous partage la méthode complète pour reproduire l’approche : mesurer, prioriser, automatiser intelligemment (calendriers, seuils, heures creuses), et sécuriser les appareils à risque (coupures automatiques, garde-fous).
 
-## 🧰 Mon matériel : 60 € pour tout contrôler
+## 🧰 Mon matériel : 60 € pour tout contrôler
 
 ### Les prises que j'utilise au quotidien
 
-J'ai commencé comme beaucoup de monde, avec des prises Tapo. C'était simple, pas cher, et ça m'a permis de faire mes premiers tests sans me prendre la tête. Très vite, ça m'a surtout appris une chose : ce n'est pas “la domotique” qui fait économiser, c'est le fait de mesurer et piloter les bons appareils.
+J'ai commencé comme beaucoup de monde, avec des prises Tapo. C'était simple, pas cher, et ça m'a permis de faire mes premiers tests sans me prendre la tête. Très vite, ça m'a surtout appris une chose : ce n'est pas “la domotique” qui fait économiser, c'est le fait de mesurer et piloter les bons appareils.
 
 Ensuite, j'ai migré vers du Zigbee. C'est un protocole radio pensé pour la maison connectée, avec une bonne stabilité et une faible consommation. Et surtout, ça s'intègre très bien à Home Assistant.
 
-Pour mesurer et couper ce qui compte vraiment sans exploser le budget, j'ai démarré avec 4 prises Tapo P110 en Wi-Fi. Puis je suis passé à 2 prises Zigbee Sonoff S60ZBTPF, que je privilégie désormais pour une raison très simple : elles sont ultra-compactes (elles ne condamnent pas la prise d'à côté) et s'intègrent parfaitement à Home Assistant.
+Pour mesurer et couper ce qui compte vraiment sans exploser le budget, j'ai démarré avec 4 prises Tapo P110 en Wi-Fi. Puis je suis passé à 2 prises Zigbee Sonoff S60ZBTPF, que je privilégie désormais pour une raison très simple : elles sont ultra-compactes (elles ne condamnent pas la prise d'à côté) et s'intègrent parfaitement à Home Assistant.
 
 #### Prises Tapo P110 (Wi-Fi) - 4 unités
-- **Prix :** ~10 €/unité
-- **Protocole :** Wi-Fi 2.4 GHz
-- **Mesure :** Puissance instantanée (W), énergie cumulée (kWh)
-- **Intégration HA :** Native via composant Tapo
-- **Gros bouton physique :** Activation/désactivation tactile très pratique
-- **Utilisées pour :** TV, ampli, robot cuisine, bureau télétravail
+- **Prix :** ~10 €/unité
+- **Protocole :** Wi-Fi 2.4 GHz
+- **Mesure :** Puissance instantanée (W), énergie cumulée (kWh)
+- **Intégration HA :** Native via composant Tapo
+- **Gros bouton physique :** Activation/désactivation tactile très pratique
+- **Utilisées pour :** TV, ampli, robot cuisine, bureau télétravail
 
 <AffiliateInline
   href="https://amzn.to/4bfaTcB"
   title="Prise connectée Tapo P110"
-  price="À partir de 10 €"
+  price="À partir de 10 €"
   imageSrc="/images/equipment/tapo-p110.webp"
   cta="Voir le produit"
   dataAff="tapo-p110"
 />
 
-**Avantages Tapo P110 :**
+**Avantages Tapo P110 :**
 
 | Avantages | Détails |
 | --- | --- |
@@ -56,7 +56,7 @@ Pour mesurer et couper ce qui compte vraiment sans exploser le budget, j'ai dém
 | ✅ Application standalone fonctionnelle | Pratique pour la famille |
 | ✅ Mesure précise et fiable | Suivi clair des consommations |
 
-**Inconvénients :**
+**Inconvénients :**
 
 | Inconvénients | Détails |
 | --- | --- |
@@ -64,22 +64,22 @@ Pour mesurer et couper ce qui compte vraiment sans exploser le budget, j'ai dém
 | ❌ Wi-Fi 2.4 GHz uniquement | Charge le réseau si nombreuses prises |
 
 #### Prises Sonoff S60ZBTPF (Zigbee) - 2 unités
-- **Prix :** ~10 €/unité
-- **Protocole :** Zigbee 3.0
-- **Mesure :** Puissance, énergie, tension, intensité
-- **Format ultra-compact :** Ne bloque pas les prises voisines sur multiprise
-- **Utilisées pour :** Déshumidificateur garage, déshumidificateur bureau
+- **Prix :** ~10 €/unité
+- **Protocole :** Zigbee 3.0
+- **Mesure :** Puissance, énergie, tension, intensité
+- **Format ultra-compact :** Ne bloque pas les prises voisines sur multiprise
+- **Utilisées pour :** Déshumidificateur garage, déshumidificateur bureau
 
 <AffiliateInline
   href="https://www.domadoo.fr/fr/produits-zigbee/7851-sonoff-prise-connectee-zigbee-16a-mesure-consommation.html?domid=129"
   title="Prise connectée Zigbee Sonoff S60ZBTPF"
-  price="À partir de 10 €"
+  price="À partir de 10 €"
   imageSrc="/images/sonoff-iplug-zigbee-smart-plug-s60zbtpf.webp"
   cta="Voir le produit"
   dataAff="sonoff-s60zbtpf"
 />
 
-**Avantages Sonoff S60ZBTPF :**
+**Avantages Sonoff S60ZBTPF :**
 
 | Avantages | Détails |
 | --- | --- |
@@ -90,102 +90,102 @@ Pour mesurer et couper ce qui compte vraiment sans exploser le budget, j'ai dém
 | ✅ Bouton physique présent et fonctionnel | Utilisable sans application |
 
 <div class="callout callout--tip">
-  <p class="callout__content">💬 <strong>Mon conseil :</strong> Si je devais tout refaire, je prendrais <strong>100% Sonoff S60ZBTPF</strong> pour leur format compact. Sur une multiprise de bureau ou cuisine, elles ne gênent aucune autre prise. C'est un détail qui change tout au quotidien.</p>
+  <p class="callout__content">💬 <strong>Mon conseil :</strong> Si je devais tout refaire, je prendrais <strong>100% Sonoff S60ZBTPF</strong> pour leur format compact. Sur une multiprise de bureau ou cuisine, elles ne gênent aucune autre prise. C'est un détail qui change tout au quotidien.</p>
 </div>
 
-Note : le budget “~60 €” correspond aux prises connectées. Le capteur d’humidité (si vous n’en avez pas déjà un) est un ajout optionnel.
+Note : le budget “~60 €” correspond aux prises connectées. Le capteur d’humidité (si vous n’en avez pas déjà un) est un ajout optionnel.
 
 ## 🔎 Détecter les appareils qui consomment inutilement
 
 <figure>
-  <img src="/images/consommation-veille-tv.webp" alt="Graphique de consommation électrique d'une TV en veille montrant des pics de 20W toutes les 5 minutes" width="800" height="400" loading="lazy" decoding="async" />
-  <figcaption>Pics de consommation (20W) toutes les 5 minutes alors que ma TV est éteinte</figcaption>
+  <img src="/images/consommation-veille-tv.webp" alt="Graphique de consommation électrique d'une TV en veille montrant des pics de 20W toutes les 5 minutes" width="800" height="400" loading="lazy" decoding="async" />
+  <figcaption>Pics de consommation (20W) toutes les 5 minutes alors que ma TV est éteinte</figcaption>
 </figure>
 
 ### La méthode d'audit en 3 étapes
 
 Avant d'automatiser quoi que ce soit, j'ai passé **2 semaines à tout mesurer**. Impossible d'optimiser sans chiffres précis.
 
-#### Étape 1 : Installer une prise connectée sur chaque appareil suspect
+#### Étape 1 : Installer une prise connectée sur chaque appareil suspect
 
-J'ai ciblé :
+J'ai ciblé :
 - Tout appareil avec une LED allumée en permanence
 - Tout ce qui reste branché 24h/24 sans utilisation continue
 - Les gros consommateurs évidents (chauffage d'appoint, déshumidificateurs)
 
-#### Étape 2 : Observer pendant 1 à 2 semaines
+#### Étape 2 : Observer pendant 1 à 2 semaines
 
-Home Assistant enregistre automatiquement :
+Home Assistant enregistre automatiquement :
 - La consommation instantanée (W)
 - La consommation cumulée (kWh)
 - Les plages horaires d'utilisation réelle
 
-#### Étape 3 : Analyser et prioriser
+#### Étape 3 : Analyser et prioriser
 
-Je me suis posé 3 questions pour chaque appareil :
-1. Combien consomme-t-il en veille ? (seuil : > 5W = cible prioritaire)
-2. Combien d'heures par jour est-il allumé inutilement ?
-3. Quel impact annuel en € ? (calcul : kWh × 0,17 €)
+Je me suis posé 3 questions pour chaque appareil :
+1. Combien consomme-t-il en veille ? (seuil : > 5W = cible prioritaire)
+2. Combien d'heures par jour est-il allumé inutilement ?
+3. Quel impact annuel en € ? (calcul : kWh × 0,17 €)
 
 <div class="callout callout--warning">
-  <p class="callout__content">⚠️ J'ai volontairement <strong>exclu la box internet</strong> de ce système. Couper internet couperait mes caméras de surveillance, mes notifications push et certaines automatisations. La perte théorique de 18 €/an ne vaut pas le risque opérationnel.</p>
+  <p class="callout__content">⚠️ J'ai volontairement <strong>exclu la box internet</strong> de ce système. Couper internet couperait mes caméras de surveillance, mes notifications push et certaines automatisations. La perte théorique de 18 €/an ne vaut pas le risque opérationnel.</p>
 </div>
 
 ### Les coupables identifiés
 
-Voici le résultat de mon audit, classé par **impact économique décroissant** :
+Voici le résultat de mon audit, classé par **impact économique décroissant** :
 
 | Appareil | Consommation | Problème détecté | Potentiel annuel avant optimisation (estimation) |
 |----------|--------------|------------------|----------------------|
-| **🥇 Déshumidificateur garage** | 360W actif | Fonctionnement non optimisé | **166 €** |
-| **🥈 Déshumidificateur bureau** | 150W actif | Plages horaires trop larges | 75 € |
-| Robot cuisine | 12W veille | Branché 23h/jour inutilement | 17 € |
-| Bureau télétravail | 6W veille | Branché la nuit la semaine et le week-end  | 13 € |
-| TV salon | 9W veille | Veille toute la journée | 10 € |
-| Ampli NAD | 6W veille | Veille 17h/jour | 6 € |
+| **🥇 Déshumidificateur garage** | 360W actif | Fonctionnement non optimisé | **166 €** |
+| **🥈 Déshumidificateur bureau** | 150W actif | Plages horaires trop larges | 75 € |
+| Robot cuisine | 12W veille | Branché 23h/jour inutilement | 17 € |
+| Bureau télétravail | 6W veille | Branché la nuit la semaine et le week-end  | 13 € |
+| TV salon | 9W veille | Veille toute la journée | 10 € |
+| Ampli NAD | 6W veille | Veille 17h/jour | 6 € |
 
 Ce tableau sert à repérer les gros postes (potentiel “avant optimisation”). Les économies réellement obtenues sont détaillées plus bas, après mise en place des automatisations.
 
 ### Ce que j'ai appris sur les veilles
 
-**Les veilles "classiques" (TV, ampli, robot, bureau) :**
-- Impact unitaire modéré : 6 à 17 €/an par appareil
-- **Économie totale cumulée : 46 €/an** pour 4 appareils
-- Solution simple : calendriers horaires
+**Les veilles "classiques" (TV, ampli, robot, bureau) :**
+- Impact unitaire modéré : 6 à 17 €/an par appareil
+- **Économie totale cumulée : 46 €/an** pour 4 appareils
+- Solution simple : calendriers horaires
 
-**Les appareils actifs mal pilotés (des déshumidificateurs dans mon cas) :**
-- Impact massif : 75 à 166 €/an par appareil
-- **Économie totale cumulée : 192 €/an** pour 2 appareils
-- Solution : calendriers intelligents + optimisation heures creuses
+**Les appareils actifs mal pilotés (des déshumidificateurs dans mon cas) :**
+- Impact massif : 75 à 166 €/an par appareil
+- **Économie totale cumulée : 192 €/an** pour 2 appareils
+- Solution : calendriers intelligents + optimisation heures creuses
 
 <div class="callout callout--note">
-  <p class="callout__content">✅ <strong>Conclusion :</strong> Les gros gains sont dans les gros consommateurs, pas dans la chasse aux veilles. Privilégiez les appareils &gt; 100W avant de multiplier les prises sur des veilles à 2W.</p>
+  <p class="callout__content">✅ <strong>Conclusion :</strong> Les gros gains sont dans les gros consommateurs, pas dans la chasse aux veilles. Privilégiez les appareils &gt; 100W avant de multiplier les prises sur des veilles à 2W.</p>
 </div>
 
 ## ⚙️ Optimiser la consommation d'appareils énergivores
 
-### Déshumidificateur garage : calendrier intelligent
+### Déshumidificateur garage : calendrier intelligent
 
 **Ma situation de départ**
 - Maison ancienne (1949) avec garage très humide
-- Humidité ambiante : **~80%** (problème de condensation et moisissures)
+- Humidité ambiante : **~80%** (problème de condensation et moisissures)
 - Déshumidificateur 360W que je savais très gourmand
 - Allumages manuels aléatoires + quelques oublis
 
-**Mon objectif :** Atteindre 76% d'humidité tout en minimisant la consommation
+**Mon objectif :** Atteindre 76% d'humidité tout en minimisant la consommation
 
-**La solution : un calendrier de 6h/jour, calé sur les bons moments**
+**La solution : un calendrier de 6h/jour, calé sur les bons moments**
 
-Après quelques jours de mesures, j'ai arrêté de "le faire tourner quand j'y pense". À la place, j'ai créé un planning simple : faire fonctionner le déshumidificateur quand c'est le plus utile, tout en profitant au maximum des heures creuses.
+Après quelques jours de mesures, j'ai arrêté de "le faire tourner quand j'y pense". À la place, j'ai créé un planning simple : faire fonctionner le déshumidificateur quand c'est le plus utile, tout en profitant au maximum des heures creuses.
 
-L'idée est double :
-- **Tarif :** privilégier les heures creuses quand c'est possible.
-- **Efficacité :** viser les périodes où l'humidité monte naturellement (nuit, matin, milieu de journée).
+L'idée est double :
+- **Tarif :** privilégier les heures creuses quand c'est possible.
+- **Efficacité :** viser les périodes où l'humidité monte naturellement (nuit, matin, milieu de journée).
 
-**Programme retenu :**
-- **22h → 00h** (2h) : heures creuses + humidité nocturne
-- **4h → 6h** (2h) : heures creuses + condensation du matin
-- **12h → 14h** (2h) : pic d'humidité en journée
+**Programme retenu :**
+- **22h → 00h** (2h) : heures creuses + humidité nocturne
+- **4h → 6h** (2h) : heures creuses + condensation du matin
+- **12h → 14h** (2h) : pic d'humidité en journée
 
 Soit **6h/jour**, dont **4h en heures creuses**.
 
@@ -205,45 +205,45 @@ Soit **6h/jour**, dont **4h en heures creuses**.
 
 **Résultats après 6 mois**
 
-En gardant ce rythme, j'ai obtenu un résultat stable, sans y penser une seule fois :
-- Consommation annuelle estimée : 788 kWh
-- Dont 526 kWh en heures creuses (donc une grosse partie au meilleur tarif)
-- Humidité garage stabilisée : **~76%** (objectif atteint)
-- **Économie mesurée : 166 €/an**
+En gardant ce rythme, j'ai obtenu un résultat stable, sans y penser une seule fois :
+- Consommation annuelle estimée : 788 kWh
+- Dont 526 kWh en heures creuses (donc une grosse partie au meilleur tarif)
+- Humidité garage stabilisée : **~76%** (objectif atteint)
+- **Économie mesurée : 166 €/an**
 
-### Déshumidificateur bureau : pilotage par seuil d'humidité
+### Déshumidificateur bureau : pilotage par seuil d'humidité
 
 **Ma situation de départ**
 - Déshumidificateur 150W avec capteur interne approximatif
 - Déclenchements trop fréquents… ou pas assez, selon les jours
 - Des cycles parfois inutiles, donc du bruit et de la conso pour rien
 
-**La solution : capteur externe + automatisation**
+**La solution : capteur externe + automatisation**
 
 Plutôt que de faire confiance au capteur intégré (souvent mal placé et imprécis), j'ai externalisé la mesure. J'ai installé un Tapo T310 au bon endroit, puis j'ai laissé Home Assistant décider quand il faut vraiment agir.
 
 <AffiliateInline
   href="https://amzn.to/3La0TXD"
   title="Capteur de température et humidité Tapo T310"
-  price="À partir de 20 €"
+  price="À partir de 20 €"
   imageSrc="/images/equipment/tapo-t310.webp"
   cta="Voir le produit"
   dataAff="tapo-t310"
 />
 
-L'objectif est simple : déshumidifier uniquement quand c'est nécessaire, s'arrêter dès que le niveau redevient correct, et éviter les déclenchements la nuit.
+L'objectif est simple : déshumidifier uniquement quand c'est nécessaire, s'arrêter dès que le niveau redevient correct, et éviter les déclenchements la nuit.
 
 **Configuration appliquée (ce que fait réellement l’automatisation)**
 
-Démarrage : le déshumidificateur se lance quand l’humidité dépasse 60 %.
+Démarrage : le déshumidificateur se lance quand l’humidité dépasse 60 %.
 
-Arrêt : il s’éteint dès que l’humidité repasse sous 60 % (un seul seuil, volontairement simple).
+Arrêt : il s’éteint dès que l’humidité repasse sous 60 % (un seul seuil, volontairement simple).
 
-Plages horaires : l’automatisation n’est active que sur des créneaux définis (plusieurs plages en semaine, une plage plus large le week-end). Objectif : éviter qu’il tourne “pour rien” en continu.
+Plages horaires : l’automatisation n’est active que sur des créneaux définis (plusieurs plages en semaine, une plage plus large le week-end). Objectif : éviter qu’il tourne “pour rien” en continu.
 
-À adapter : si vos horaires sont différents, modifiez juste les créneaux — le reste ne change pas.
+À adapter : si vos horaires sont différents, modifiez juste les créneaux — le reste ne change pas.
 
-Astuce : si vous constatez des démarrages/arrêts trop fréquents, vous pouvez ajouter une temporisation ou une hystérésis (deux seuils). Ici j’ai choisi la simplicité.
+Astuce : si vous constatez des démarrages/arrêts trop fréquents, vous pouvez ajouter une temporisation ou une hystérésis (deux seuils). Ici j’ai choisi la simplicité.
 
 <div style={{display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center'}}>
   <figure style={{flex: '1 1 45%', minWidth: '280px', margin: 0}}>
@@ -276,8 +276,8 @@ Astuce : si vous constatez des démarrages/arrêts trop fréquents, vous pouvez 
 
 **Résultats**
 - Fonctionnement variable selon la météo, avec un pilotage calé sur les créneaux définis
-- Humidité maintenue autour de 60 % (zone confort)
-- **Économie mesurée : 26 €/an** par rapport au fonctionnement "anarchique" du départ
+- Humidité maintenue autour de 60 % (zone confort)
+- **Économie mesurée : 26 €/an** par rapport au fonctionnement "anarchique" du départ
 
 **Le YAML complet de l'automatisation**
 ```yaml
@@ -359,96 +359,96 @@ actions:
         action: switch.turn_off
 mode: restart
 ```
-## 📈 ROI : où vos prises connectées rapportent vraiment
+## 📈 ROI : où vos prises connectées rapportent vraiment
 
 Toutes les prises connectées ne se rentabilisent pas au même rythme. Sur les veilles, on gratte des euros petit à petit. Sur les appareils énergivores, le gain peut être immédiat, parce qu'on évite des heures de fonctionnement inutiles. Voilà le comparatif, chiffres à l'appui.
 
 | Catégorie | Appareils concernés | Investissement | Économie annuelle | ROI estimé |
 | --- | --- | --- | --- | --- |
-| Veilles | TV salon (9W), ampli NAD (6W), robot cuisine (12W), bureau télétravail (6W) | 40 € (4× Tapo P110) | 46 €/an | ~10 mois |
-| Énergivores | Déshumidificateur garage (360W), déshumidificateur bureau (150W) | 20 € (2× Sonoff S60ZBTPF) | 192 €/an | ~1,2 mois |
+| Veilles | TV salon (9W), ampli NAD (6W), robot cuisine (12W), bureau télétravail (6W) | 40 € (4× Tapo P110) | 46 €/an | ~10 mois |
+| Énergivores | Déshumidificateur garage (360W), déshumidificateur bureau (150W) | 20 € (2× Sonoff S60ZBTPF) | 192 €/an | ~1,2 mois |
 
 <div class="callout callout--tip">
   <p class="callout__title">Oui, les veilles se rentabilisent.</p>
-  <p class="callout__content">Mais le vrai "coup de turbo" sur le ROI vient des appareils qui consomment fort. Ici, le retour sur investissement est environ 8× plus rapide côté énergivores que côté veilles. Moralité : si vous devez prioriser, commencez par ce qui chauffe, souffle, compresse… bref, ce qui tourne longtemps et fort.</p>
+  <p class="callout__content">Mais le vrai "coup de turbo" sur le ROI vient des appareils qui consomment fort. Ici, le retour sur investissement est environ 8× plus rapide côté énergivores que côté veilles. Moralité : si vous devez prioriser, commencez par ce qui chauffe, souffle, compresse… bref, ce qui tourne longtemps et fort.</p>
 </div>
 
 ## 🔋 Optimiser les charges des appareils
 
 Au-delà des économies directes, les prises connectées permettent d'**optimiser les charges** et de développer de **bonnes pratiques**.
 
-### Optimisation de la charge : heures creuses, et arrêt automatique quand c’est fini
+### Optimisation de la charge : heures creuses, et arrêt automatique quand c’est fini
 
-Pour la charge, je cherche surtout un truc simple : charger en priorité la nuit (quand c’est moins cher), et couper automatiquement dès que la charge est terminée. Comme ça, je ne laisse pas un chargeur alimenté pour rien, et je garde la main si j’ai besoin de recharger en journée.
+Pour la charge, je cherche surtout un truc simple : charger en priorité la nuit (quand c’est moins cher), et couper automatiquement dès que la charge est terminée. Comme ça, je ne laisse pas un chargeur alimenté pour rien, et je garde la main si j’ai besoin de recharger en journée.
 
-**Configuration appliquée :**
+**Configuration appliquée :**
 - Prise connectée dédiée au chargeur
 - Calendrier préférentiel 23h → 7h (heures creuses)
 - Arrêt automatique à la fin de charge, en surveillant la baisse de puissance (quand la consommation retombe durablement sous un seuil)
 
-Au quotidien, c’est exactement ce que je voulais : ça optimise le tarif “par défaut”, et ça évite les charges qui traînent inutilement… sans me forcer à respecter un horaire à la minute près.
+Au quotidien, c’est exactement ce que je voulais : ça optimise le tarif “par défaut”, et ça évite les charges qui traînent inutilement… sans me forcer à respecter un horaire à la minute près.
 
 <ReadAlso
   slug="automatisation-recharge-velo-heures-creuses"
   title="Automatiser la recharge de son vélo électrique en heures creuses"
 />
 
-## 🛡️ Sécurité : coupure automatique pour éviter les oublis
+## 🛡️ Sécurité : coupure automatique pour éviter les oublis
 
 Au-delà de l'économie, les prises connectées m'apportent une **sérénité au quotidien** en sécurisant les appareils à risque d'oubli.
 
-### Lisseur cheveux : coupure automatique sécurité
+### Lisseur cheveux : coupure automatique sécurité
 
-Le lisseur, comme le fer à repasser, fait partie des appareils "à risque" : ça chauffe fort, on l'utilise parfois en vitesse, et il suffit d'un oubli pour se retrouver avec un appareil encore alimenté. Au mieux, vous stressez en vous demandant si vous l'avez bien éteint. Au pire, vous laissez une source de chaleur active sans surveillance.
+Le lisseur, comme le fer à repasser, fait partie des appareils "à risque" : ça chauffe fort, on l'utilise parfois en vitesse, et il suffit d'un oubli pour se retrouver avec un appareil encore alimenté. Au mieux, vous stressez en vous demandant si vous l'avez bien éteint. Au pire, vous laissez une source de chaleur active sans surveillance.
 
-**La solution : arrêt automatique au bout de 15 minutes**
+**La solution : arrêt automatique au bout de 15 minutes**
 
-J'ai installé une **prise Tapo P110 dédiée dans la salle de bain** (et le même principe fonctionne très bien pour un fer à repasser). L'idée est simple : vous allumez quand vous en avez besoin, et la prise coupe toute seule, quoi qu'il arrive.
+J'ai installé une **prise Tapo P110 dédiée dans la salle de bain** (et le même principe fonctionne très bien pour un fer à repasser). L'idée est simple : vous allumez quand vous en avez besoin, et la prise coupe toute seule, quoi qu'il arrive.
 
-**Configuration appliquée :**
+**Configuration appliquée :**
 - Prise éteinte par défaut
 - Allumage manuel via le bouton physique (pas besoin de téléphone)
-- **Coupure automatique après 15 minutes de fonctionnement**
+- **Coupure automatique après 15 minutes de fonctionnement**
 
-Concrètement, ça change tout : l'appareil ne peut plus rester alimenté "par accident" pendant des heures. Vous supprimez le doute du type "je l'ai bien éteint ?" et vous réduisez fortement le risque lié à une chauffe prolongée. Bonus au passage : plus de veille inutile, et les oublis ne coûtent plus cher. C'est une automatisation sécurité simple, peu chère, et franchement efficace.
+Concrètement, ça change tout : l'appareil ne peut plus rester alimenté "par accident" pendant des heures. Vous supprimez le doute du type "je l'ai bien éteint ?" et vous réduisez fortement le risque lié à une chauffe prolongée. Bonus au passage : plus de veille inutile, et les oublis ne coûtent plus cher. C'est une automatisation sécurité simple, peu chère, et franchement efficace.
 
 <div class="callout callout--tip">
-<p class="callout__title">**Mon retour après 1 an :**</p>
+<p class="callout__title">**Mon retour après 1 an :**</p>
   <p class="callout__content">Cette automatisation est celle qui me rassure le plus au quotidien. **Zéro stress** en partant de la maison.</p>
 </div>
 
-## ✅ Conclusion : mesurer avant d'optimiser
+## ✅ Conclusion : mesurer avant d'optimiser
 
 Après 1 an d’utilisation, je retiens trois leçons simples.
 
 **1) Mesurer avant d’optimiser**
-Sans mesure, j’aurais passé du temps à traquer des veilles à 2W… tout en laissant tourner mes déshumidificateurs alors qu’ils concentraient l’essentiel du potentiel d’économie. Les prises connectées ont un superpouvoir : elles rendent visible ce qui ne l’est pas, et elles permettent de prioriser sans se raconter d’histoires.
+Sans mesure, j’aurais passé du temps à traquer des veilles à 2W… tout en laissant tourner mes déshumidificateurs alors qu’ils concentraient l’essentiel du potentiel d’économie. Les prises connectées ont un superpouvoir : elles rendent visible ce qui ne l’est pas, et elles permettent de prioriser sans se raconter d’histoires.
 
 **2) L’automatisation supprime la charge mentale**
-Éteindre, couper, penser aux heures creuses, vérifier si “ça tourne encore”… tout ça disparaît. Une fois en place, le système applique les règles tout seul, tous les jours, sans oubli. Et c’est là que la domotique devient vraiment utile : pas quand elle fait “waouh”, quand elle vous libère l’esprit.
+Éteindre, couper, penser aux heures creuses, vérifier si “ça tourne encore”… tout ça disparaît. Une fois en place, le système applique les règles tout seul, tous les jours, sans oubli. Et c’est là que la domotique devient vraiment utile : pas quand elle fait “waouh”, quand elle vous libère l’esprit.
 
 **3) La sécurité vaut plus que la facture**
-Le lisseur (ou le fer à repasser) qui coupe automatiquement après 15 minutes, ce n’est pas un gadget. C’est une tranquillité d’esprit concrète. Et ça, à la maison, ça pèse souvent bien plus lourd que quelques euros gagnés.
+Le lisseur (ou le fer à repasser) qui coupe automatiquement après 15 minutes, ce n’est pas un gadget. C’est une tranquillité d’esprit concrète. Et ça, à la maison, ça pèse souvent bien plus lourd que quelques euros gagnés.
 
-Au final, avec ~60 € investis dans les prises (hors capteur optionnel), j'économise 238 € par an, tout en gagnant en confort et en sécurité. Avec un ROI d'environ 3 mois, c'est clairement l'un de mes meilleurs investissements domotiques. Si vous hésitez, faites simple : équipez 2 ou 3 "gros suspects", mesurez pendant 15 jours, puis automatisez ce qui saute aux yeux. Les chiffres feront le reste.
+Au final, avec ~60 € investis dans les prises (hors capteur optionnel), j'économise 238 € par an, tout en gagnant en confort et en sécurité. Avec un ROI d'environ 3 mois, c'est clairement l'un de mes meilleurs investissements domotiques. Si vous hésitez, faites simple : équipez 2 ou 3 "gros suspects", mesurez pendant 15 jours, puis automatisez ce qui saute aux yeux. Les chiffres feront le reste.
 
 ## ❓ FAQ
 
 <FaqBlock items={[
   {
-    question: "Est-ce que j'ai besoin de Home Assistant pour faire des économies avec des prises connectées ?",
-    answer: "Pas forcément. Vous pouvez déjà économiser avec l'app du constructeur grâce à des plannings simples : couper TV/ampli/coin bureau la nuit, par exemple.<br/><br/>Home Assistant devient surtout utile si vous voulez des scénarios plus intelligents :<ul><li>Piloter la prise selon des capteurs \"externes\" (pas ceux de la marque) : présence (PIR), ouverture de porte/fenêtre, température, humidité, luminosité, consommation électrique, etc.</li><li>Déclencher des règles multi-conditions (ex : \"si personne à la maison ET il fait jour, alors coupe X\")</li><li>Centraliser tous vos équipements (Wi-Fi, Zigbee, etc.) dans un seul endroit.</li></ul>"
+    question: "Est-ce que j'ai besoin de Home Assistant pour faire des économies avec des prises connectées ?",
+    answer: "Pas forcément. Vous pouvez déjà économiser avec l'app du constructeur grâce à des plannings simples : couper TV/ampli/coin bureau la nuit, par exemple.<br/><br/>Home Assistant devient surtout utile si vous voulez des scénarios plus intelligents :<ul><li>Piloter la prise selon des capteurs \"externes\" (pas ceux de la marque) : présence (PIR), ouverture de porte/fenêtre, température, humidité, luminosité, consommation électrique, etc.</li><li>Déclencher des règles multi-conditions (ex : \"si personne à la maison ET il fait jour, alors coupe X\")</li><li>Centraliser tous vos équipements (Wi-Fi, Zigbee, etc.) dans un seul endroit.</li></ul>"
   },
   {
-    question: "Wi-Fi ou Zigbee : qu'est-ce qui change vraiment pour des prises connectées ?",
-    answer: "En pratique :<ul><li><strong>Wi-Fi</strong> : simple à installer, pas de hub… mais si vous en mettez beaucoup, ça peut charger votre réseau Wi-Fi et dépend beaucoup de la qualité de la couverture.</li><li><strong>Zigbee</strong> : nécessite un coordonnateur Zigbee (clé/dongle ou hub compatible), mais c'est pensé pour la domotique : réseau maillé (mesh), souvent plus stable, et ça évite d'ajouter des appareils sur le Wi-Fi.</li></ul>"
+    question: "Wi-Fi ou Zigbee : qu'est-ce qui change vraiment pour des prises connectées ?",
+    answer: "En pratique :<ul><li><strong>Wi-Fi</strong> : simple à installer, pas de hub… mais si vous en mettez beaucoup, ça peut charger votre réseau Wi-Fi et dépend beaucoup de la qualité de la couverture.</li><li><strong>Zigbee</strong> : nécessite un coordonnateur Zigbee (clé/dongle ou hub compatible), mais c'est pensé pour la domotique : réseau maillé (mesh), souvent plus stable, et ça évite d'ajouter des appareils sur le Wi-Fi.</li></ul>"
   },
   {
-    question: "Quels appareils éviter de couper avec une prise connectée ?",
-    answer: "Deux règles simples :<ul><li>Ne coupez pas ce qui doit rester alimenté : box/routeur si ça impacte alarme, caméras, notifications, automatisations… mais aussi frigo/congélo, dispositifs médicaux, etc.</li><li>Respectez la puissance : vérifiez l'intensité max (souvent 16A) et évitez les usages \"limite\" en continu. Sur un gros consommateur, gardez une marge et surveillez : si la prise chauffe anormalement, on change de stratégie (ou de matériel).</li></ul>"
+    question: "Quels appareils éviter de couper avec une prise connectée ?",
+    answer: "Deux règles simples :<ul><li>Ne coupez pas ce qui doit rester alimenté : box/routeur si ça impacte alarme, caméras, notifications, automatisations… mais aussi frigo/congélo, dispositifs médicaux, etc.</li><li>Respectez la puissance : vérifiez l'intensité max (souvent 16A) et évitez les usages \"limite\" en continu. Sur un gros consommateur, gardez une marge et surveillez : si la prise chauffe anormalement, on change de stratégie (ou de matériel).</li></ul>"
   },
   {
-    question: "Comment éviter que l'automatisation fasse ON/OFF en boucle avec un seuil (humidité, puissance, température…) ?",
-    answer: "C'est très courant avec une règle du type \"si > X alors ON / sinon OFF\". Pour stabiliser :<ul><li>Utilisez une hystérésis (deux seuils) : ex. ON à 60% / OFF à 58%</li><li>Ajoutez une durée minimum ON/OFF : ex. \"une fois allumé, je laisse 10 minutes\"</li><li>Exigez une condition maintenue : ex. \"puissance < 5W pendant 3 minutes\" avant de couper (super utile pour la fin de charge).</li></ul>"
+    question: "Comment éviter que l'automatisation fasse ON/OFF en boucle avec un seuil (humidité, puissance, température…) ?",
+    answer: "C'est très courant avec une règle du type \"si > X alors ON / sinon OFF\". Pour stabiliser :<ul><li>Utilisez une hystérésis (deux seuils) : ex. ON à 60% / OFF à 58%</li><li>Ajoutez une durée minimum ON/OFF : ex. \"une fois allumé, je laisse 10 minutes\"</li><li>Exigez une condition maintenue : ex. \"puissance < 5W pendant 3 minutes\" avant de couper (super utile pour la fin de charge).</li></ul>"
   }
 ]} />

@@ -1,5 +1,5 @@
 ---
-h1: 'Tablette murale Home Assistant : mon installation complète'
+h1: 'Tablette murale Home Assistant : mon installation complète'
 title: 'Tablette murale Home Assistant DIY : mon guide complet'
 description: 'Transformez une Redmi Pad SE en dashboard Home Assistant mural avec Fully Kiosk : câble encastré, batterie préservée et réveil automatique.'
 pubDate: 'Jun 25 2026'
@@ -17,69 +17,69 @@ Depuis que j'ai Home Assistant, j'ai cherché un moyen d'avoir un point de contr
 
 ## Le matériel
 
-- **Tablette** : [Xiaomi Redmi Pad SE 11"](https://www.mi.com/fr/product/redmi-pad-se/) (8 Go / 256 Go), achetée 133,99 € sur AliExpress
-- **Support mural** : [Route Lisi Designs](https://routelisidesigns.de/collections/fur-xiaomi-gerate), support spécifique Xiaomi Redmi Pad SE 11", 49,90 €
-- **Alimentation** : câble USB-C encastré dans le mur
-- **Logiciel** : [Fully Kiosk Browser](https://www.fully-kiosk.com/) (~6,90 € la licence par appareil)
-- **Côté Home Assistant** : dashboard dédié créé dans l'interface HA
+- **Tablette** : [Xiaomi Redmi Pad SE 11"](https://www.mi.com/fr/product/redmi-pad-se/) (8 Go / 256 Go), achetée 133,99 € sur AliExpress
+- **Support mural** : [Route Lisi Designs](https://routelisidesigns.de/collections/fur-xiaomi-gerate), support spécifique Xiaomi Redmi Pad SE 11", 49,90 €
+- **Alimentation** : câble USB-C encastré dans le mur
+- **Logiciel** : [Fully Kiosk Browser](https://www.fully-kiosk.com/) (~6,90 € la licence par appareil)
+- **Côté Home Assistant** : dashboard dédié créé dans l'interface HA
 
 Pas de hub supplémentaire, pas d'intégration exotique. La tablette se connecte simplement au Wi-Fi de la maison et accède à Home Assistant via l'URL locale.
 
 ---
 
-## Étape 1 : Choisir la tablette
+## Étape 1 : Choisir la tablette
 
-La Xiaomi Redmi Pad SE 11 pouces est un excellent rapport qualité/prix pour cet usage :
+La Xiaomi Redmi Pad SE 11 pouces est un excellent rapport qualité/prix pour cet usage :
 
 - Écran 11 pouces → lisible à distance, confortable en tactile
 - Processeur Snapdragon 680 → suffisant pour un dashboard HA, aucun lag
 - Batterie 8000 mAh → même en charge permanente, la chaleur reste raisonnable
 - Android standard → compatible Fully Kiosk sans restriction
 
-Je l'ai achetée en 8 Go / 256 Go sur AliExpress pour 133,99 €. La version 128 Go suffit largement pour cet usage, mais la 256 Go n'était pas beaucoup plus chère à ce moment-là.
+Je l'ai achetée en 8 Go / 256 Go sur AliExpress pour 133,99 €. La version 128 Go suffit largement pour cet usage, mais la 256 Go n'était pas beaucoup plus chère à ce moment-là.
 
-**Un point d'attention** : la charge en continu (24h/24) peut légèrement accélérer le vieillissement de la batterie. Fully Kiosk gère ça en limitant la charge à 80 % via un paramètre dédié. Je reviens dessus plus bas.
+**Un point d'attention** : la charge en continu (24h/24) peut légèrement accélérer le vieillissement de la batterie. Fully Kiosk gère ça en limitant la charge à 80 % via un paramètre dédié. Je reviens dessus plus bas.
 
 ---
 
-## Étape 2 : Le support mural
+## Étape 2 : Le support mural
 
-J'ai choisi un support spécifique au modèle plutôt qu'un support universel : le [Wandhalterung Xiaomi Redmi Pad SE 11" de Route Lisi Designs](https://routelisidesigns.de/collections/fur-xiaomi-gerate), un fabricant allemand qui propose des supports fabriqués sur commande pour différents modèles de tablettes.
+J'ai choisi un support spécifique au modèle plutôt qu'un support universel : le [Wandhalterung Xiaomi Redmi Pad SE 11" de Route Lisi Designs](https://routelisidesigns.de/collections/fur-xiaomi-gerate), un fabricant allemand qui propose des supports fabriqués sur commande pour différents modèles de tablettes.
 
-**49,90 € pour un morceau de plastique, c'est clairement abusé.** Mais le résultat est là : le support est parfaitement ajusté au modèle, la tablette s'enclipse proprement et tient sans bouger. J'ai dû faire quelques petites modifications pour que ça rentre parfaitement dans ma configuration murale, mais rien de bloquant.
+**49,90 € pour un morceau de plastique, c'est clairement abusé.** Mais le résultat est là : le support est parfaitement ajusté au modèle, la tablette s'enclipse proprement et tient sans bouger. J'ai dû faire quelques petites modifications pour que ça rentre parfaitement dans ma configuration murale, mais rien de bloquant.
 
-Si le budget est une contrainte, des alternatives existent sur [Printables](https://www.printables.com) ou [MakerWorld](https://makerworld.com/fr/models/1316641-xiaomi-redmi-pad-se-wall-mount-clean-smart-home#profileId-1351948) : chercher "Xiaomi Redmi Pad SE 11 wall mount". Il faudra une imprimante 3D ou passer par un service d'impression à la demande.
+Si le budget est une contrainte, des alternatives existent sur [Printables](https://www.printables.com) ou [MakerWorld](https://makerworld.com/fr/models/1316641-xiaomi-redmi-pad-se-wall-mount-clean-smart-home#profileId-1351948) : chercher "Xiaomi Redmi Pad SE 11 wall mount". Il faudra une imprimante 3D ou passer par un service d'impression à la demande.
 
 <figure>
   <img src="/images/tablette-murale/tablette-support-mural-biais.webp" width="1280" height="960" alt="Tablette Xiaomi Redmi Pad SE 11&quot; vue de biais dans son support mural Route Lisi Designs, avec le dashboard Home Assistant allumé" style="width: 100%; border-radius: 8px;" />
-  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Le support vu de biais : la tablette s’y emboîte et reste plaquée au mur. À l’écran, le dashboard actuel (volets, accès, alarme). Agenda, prénoms et caméra floutés.</figcaption>
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Le support vu de biais : la tablette s’y emboîte et reste plaquée au mur. À l’écran, le dashboard actuel (volets, accès, alarme). Agenda, prénoms et caméra floutés.</figcaption>
 </figure>
 
 ---
 
-## Étape 3 : Encastrer le câble USB dans le mur
+## Étape 3 : Encastrer le câble USB dans le mur
 
 C'est l'étape qui demande un peu de travail mais qui fait toute la différence visuellement. Zéro câble apparent = une installation qui ressemble à quelque chose de prévu dès la construction.
 
-Dans mon cas, j'ai eu de la chance : j'avais **déjà un trou dans le mur** réalisé pour l'alimentation de mon écran de visiophone. J'ai profité de ce passage existant pour y glisser également le câble USB-C de la tablette. Résultat : aucune saignée supplémentaire, aucun perçage, câble totalement invisible.
+Dans mon cas, j'ai eu de la chance : j'avais **déjà un trou dans le mur** réalisé pour l'alimentation de mon écran de visiophone. J'ai profité de ce passage existant pour y glisser également le câble USB-C de la tablette. Résultat : aucune saignée supplémentaire, aucun perçage, câble totalement invisible.
 
-Si vous partez de zéro :
+Si vous partez de zéro :
 
 1. Percer un trou derrière l'emplacement de la tablette
 2. Faire passer un câble USB-C jusqu'à la prise électrique la plus proche (en passant sous plinthes ou dans une saignée)
 3. Alimenter via une prise USB encastrée ou un chargeur dissimulé dans la boîte électrique
 
-> **Variante rapide** : une goulotte peinte de la couleur du mur reste une option beaucoup plus simple et tout à fait acceptable visuellement.
+> **Variante rapide** : une goulotte peinte de la couleur du mur reste une option beaucoup plus simple et tout à fait acceptable visuellement.
 
 Le câble USB-C ressort discrètement derrière le support et se branche dans la tablette avant de la clipser.
 
 ---
 
-## Étape 4 : Installer et configurer Fully Kiosk Browser
+## Étape 4 : Installer et configurer Fully Kiosk Browser
 
 Fully Kiosk est l'outil indispensable pour transformer une tablette Android en borne kiosque permanente. Il empêche l'utilisateur de sortir de l'application, gère le réveil automatique de l'écran et s'intègre nativement à Home Assistant.
 
-L'application existe en version gratuite, mais elle est rapidement limitante : la détection de mouvement par caméra frontale et le serveur REST (qui permet à Home Assistant de piloter la tablette) sont des fonctionnalités réservées à la licence **Fully Kiosk PLUS**, à environ 6,90 €. Ce sont précisément les deux fonctionnalités qui font l'intérêt de cette installation. Sans elles, on a juste un navigateur verrouillé en plein écran. La licence est à vie et par appareil, ce qui reste raisonnable.
+L'application existe en version gratuite, mais elle est rapidement limitante : la détection de mouvement par caméra frontale et le serveur REST (qui permet à Home Assistant de piloter la tablette) sont des fonctionnalités réservées à la licence **Fully Kiosk PLUS**, à environ 6,90 €. Ce sont précisément les deux fonctionnalités qui font l'intérêt de cette installation. Sans elles, on a juste un navigateur verrouillé en plein écran. La licence est à vie et par appareil, ce qui reste raisonnable.
 
 ### Installation
 
@@ -89,17 +89,17 @@ L'application existe en version gratuite, mais elle est rapidement limitante : l
 
 ### Configuration essentielle
 
-Dans **Paramètres → Kiosk Mode** :
+Dans **Paramètres → Kiosk Mode** :
 
-- **Start URL** : `http://[IP_DE_TON_HA]:8123` (l'adresse locale de ton instance Home Assistant)
-- **Kiosk Mode** : activé (empêche de quitter l'app)
+- **Start URL** : `http://[IP_DE_TON_HA]:8123` (l'adresse locale de ton instance Home Assistant)
+- **Kiosk Mode** : activé (empêche de quitter l'app)
 
-Dans **Paramètres → Device Management** :
+Dans **Paramètres → Device Management** :
 
-- **Keep Screen On** : activé
-- **Screensaver / Screen Off** : régler le délai selon ta préférence (2 minutes d'inactivité → écran éteint fonctionne bien)
+- **Keep Screen On** : activé
+- **Screensaver / Screen Off** : régler le délai selon ta préférence (2 minutes d'inactivité → écran éteint fonctionne bien)
 
-Dans **Paramètres → Remote Administration** :
+Dans **Paramètres → Remote Administration** :
 
 - Activer le serveur REST local → permet à Home Assistant de piloter Fully Kiosk (allumer/éteindre l'écran, recharger la page, etc.)
 - Noter l'IP et le port (ex. `http://[IP_TABLETTE]:2323`)
@@ -111,24 +111,24 @@ Ajouter l'intégration **Fully Kiosk Browser** depuis *Paramètres → Appareils
 HA expose alors des entités pour allumer/éteindre l'écran, consulter le niveau de batterie, déclencher une alarme sonore, etc. Le capteur de niveau de batterie est la pièce centrale de l'étape suivante.
 
 <figure>
-  <img src="/images/tablette-murale/fully-kiosk-ha-appareil.webp" width="1100" height="632" alt="Fiche de l'appareil Fully Kiosk Browser dans Home Assistant : informations, contrôles Screen et Screensaver, capteurs et journal d'activité" style="width: 100%; border-radius: 8px;" />
-  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">La fiche de l'appareil dans HA regroupe tout : contrôles écran, capteurs batterie, et le journal des événements récents.</figcaption>
+  <img src="/images/tablette-murale/fully-kiosk-ha-appareil.webp" width="1100" height="632" alt="Fiche de l'appareil Fully Kiosk Browser dans Home Assistant : informations, contrôles Screen et Screensaver, capteurs et journal d'activité" style="width: 100%; border-radius: 8px;" />
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">La fiche de l'appareil dans HA regroupe tout : contrôles écran, capteurs batterie, et le journal des événements récents.</figcaption>
 </figure>
 
 ---
 
-## Étape 4b : Préserver la batterie avec une prise connectée
+## Étape 4b : Préserver la batterie avec une prise connectée
 
-Une tablette n'est pas conçue pour rester branchée en permanence. Laisser la batterie à 100 % en charge continue dégrade irrémédiablement les cellules sur le long terme. En quelques mois, l'autonomie peut chuter significativement.
+Une tablette n'est pas conçue pour rester branchée en permanence. Laisser la batterie à 100 % en charge continue dégrade irrémédiablement les cellules sur le long terme. En quelques mois, l'autonomie peut chuter significativement.
 
-La solution logicielle (limiter la charge à 80 % dans Fully Kiosk) ne suffit pas : elle empêche la batterie de dépasser 80 %, mais le chargeur reste branché en continu, ce qui génère de la chaleur et du stress pour les cellules.
+La solution logicielle (limiter la charge à 80 % dans Fully Kiosk) ne suffit pas : elle empêche la batterie de dépasser 80 %, mais le chargeur reste branché en continu, ce qui génère de la chaleur et du stress pour les cellules.
 
-J'ai opté pour une approche plus propre : une **prise connectée Sonoff Zigbee S60ZBTPF** couplée à une automatisation Home Assistant qui coupe physiquement l'alimentation quand la batterie est suffisamment chargée, et la rétablit quand elle redescend trop bas. La batterie oscille entre 30 % et 85 %, sans jamais être stressée aux extrêmes.
+J'ai opté pour une approche plus propre : une **prise connectée Sonoff Zigbee S60ZBTPF** couplée à une automatisation Home Assistant qui coupe physiquement l'alimentation quand la batterie est suffisamment chargée, et la rétablit quand elle redescend trop bas. La batterie oscille entre 30 % et 85 %, sans jamais être stressée aux extrêmes.
 
 <AffiliateInline
   href="https://www.domadoo.fr/fr/produits-zigbee/7851-sonoff-prise-connectee-zigbee-16a-mesure-consommation.html?domid=129"
   title="Prise connectée Zigbee Sonoff S60ZBTPF"
-  price="À partir de 16 €"
+  price="À partir de 16 €"
   imageSrc="/images/sonoff-iplug-zigbee-smart-plug-s60zbtpf.webp"
   cta="Voir le produit"
   dataAff="sonoff-s60zbtpf"
@@ -138,7 +138,7 @@ J'ai opté pour une approche plus propre : une **prise connectée Sonoff Zigbee 
 
 J'ai créé deux automatisations distinctes, plus lisibles à maintenir qu'une seule avec une logique de choix.
 
-**Tablette Couloir – Démarrer charge** : allume la prise dès que la batterie passe sous 30 %. Une condition évite de rallumer la prise si elle est déjà active.
+**Tablette Couloir – Démarrer charge** : allume la prise dès que la batterie passe sous 30 %. Une condition évite de rallumer la prise si elle est déjà active.
 
 <details>
 <summary>Voir le code YAML</summary>
@@ -163,7 +163,7 @@ mode: single
 
 </details>
 
-**Tablette Couloir – Arrêter charge** : coupe la prise dès que la batterie dépasse 85 %. Même logique : une condition vérifie que la prise est bien allumée avant de l'éteindre.
+**Tablette Couloir – Arrêter charge** : coupe la prise dès que la batterie dépasse 85 %. Même logique : une condition vérifie que la prise est bien allumée avant de l'éteindre.
 
 <details>
 <summary>Voir le code YAML</summary>
@@ -192,57 +192,57 @@ mode: single
 
 ---
 
-## Étape 5 : Réveil automatique à l'approche
+## Étape 5 : Réveil automatique à l'approche
 
-C'est la fonctionnalité qui rend l'installation vraiment agréable au quotidien : l'écran est éteint au repos et s'allume automatiquement quand on s'en approche. Et le mieux, c'est qu'on n'a besoin d'**aucun capteur externe**. Fully Kiosk utilise directement la **caméra frontale** de la tablette pour détecter le mouvement.
+C'est la fonctionnalité qui rend l'installation vraiment agréable au quotidien : l'écran est éteint au repos et s'allume automatiquement quand on s'en approche. Et le mieux, c'est qu'on n'a besoin d'**aucun capteur externe**. Fully Kiosk utilise directement la **caméra frontale** de la tablette pour détecter le mouvement.
 
 ### Activer la détection de mouvement dans Fully Kiosk
 
-Dans **Paramètres → Motion Detection** :
+Dans **Paramètres → Motion Detection** :
 
-- **Enable Motion Detection** : activé
-- **Turn Screen On on Motion** : activé
-- **Motion Sensitivity** : à ajuster selon l'environnement (commencer à 50 %)
-- **Turn Screen Off After (seconds)** : 60 secondes dans ma configuration
+- **Enable Motion Detection** : activé
+- **Turn Screen On on Motion** : activé
+- **Motion Sensitivity** : à ajuster selon l'environnement (commencer à 50 %)
+- **Turn Screen Off After (seconds)** : 60 secondes dans ma configuration
 
 Fully Kiosk analyse le flux de la caméra frontale en local pour détecter un changement dans l'image. Aucune donnée n'est envoyée à l'extérieur. L'écran s'allume en moins d'une seconde.
 
-Une fois configuré, ces paramètres sont aussi visibles et pilotables directement depuis la fiche de l'appareil dans Home Assistant :
+Une fois configuré, ces paramètres sont aussi visibles et pilotables directement depuis la fiche de l'appareil dans Home Assistant :
 
 <div style="display: flex; gap: 1rem; align-items: flex-start; justify-content: center;">
   <figure style="flex: 1; max-width: 48%; margin: 0;">
-    <img src="/images/tablette-murale/fully-kiosk-configuration.webp" width="376" height="686" alt="Panneau Configuration de Fully Kiosk Browser : Motion detection activé, Screen off timer à 60 secondes, Kiosk lock désactivé" style="width: 100%; border-radius: 8px;" />
-    <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Configuration : Motion detection activé, extinction après 60 s.</figcaption>
+    <img src="/images/tablette-murale/fully-kiosk-configuration.webp" width="376" height="686" alt="Panneau Configuration de Fully Kiosk Browser : Motion detection activé, Screen off timer à 60 secondes, Kiosk lock désactivé" style="width: 100%; border-radius: 8px;" />
+    <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Configuration : Motion detection activé, extinction après 60 s.</figcaption>
   </figure>
   <figure style="flex: 1; max-width: 48%; margin: 0;">
-    <img src="/images/tablette-murale/fully-kiosk-diagnostic.webp" width="410" height="678" alt="Panneau Diagnostic de Fully Kiosk Browser : niveau de batterie 30%, température, mémoire disponible et statut de l'appareil" style="width: 100%; border-radius: 8px;" />
-    <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Diagnostic : batterie à 30 %, non branché, 4 Go libres sur 8 Go.</figcaption>
+    <img src="/images/tablette-murale/fully-kiosk-diagnostic.webp" width="410" height="678" alt="Panneau Diagnostic de Fully Kiosk Browser : niveau de batterie 30%, température, mémoire disponible et statut de l'appareil" style="width: 100%; border-radius: 8px;" />
+    <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Diagnostic : batterie à 30 %, non branché, 4 Go libres sur 8 Go.</figcaption>
   </figure>
 </div>
 
-Au-delà du confort, cette détection anticipée a un vrai avantage pratique : elle donne quelques secondes à la tablette pour charger le contenu avant que vous soyez devant. Les flux caméras notamment ont un petit lag au démarrage, et le fait que l'écran soit déjà allumé quand vous arrivez fait une vraie différence.
+Au-delà du confort, cette détection anticipée a un vrai avantage pratique : elle donne quelques secondes à la tablette pour charger le contenu avant que vous soyez devant. Les flux caméras notamment ont un petit lag au démarrage, et le fait que l'écran soit déjà allumé quand vous arrivez fait une vraie différence.
 
-J'avais d'abord testé une autre approche : un double appui sur l'écran pour l'allumer. C'était simple à mettre en place mais pas du tout satisfaisant en termes de réactivité. On se retrouvait à tapoter l'écran, attendre, retapoter. La détection par caméra frontale règle complètement ce problème.
+J'avais d'abord testé une autre approche : un double appui sur l'écran pour l'allumer. C'était simple à mettre en place mais pas du tout satisfaisant en termes de réactivité. On se retrouvait à tapoter l'écran, attendre, retapoter. La détection par caméra frontale règle complètement ce problème.
 
 <div class="callout callout--warning">
-  <p class="callout__content">⚠️ <strong>Mise à jour :</strong> J'ai finalement désactivé la détection de mouvement par caméra frontale. Elle consommait trop rapidement la batterie, même sans être utilisée activement. J'ai basculé sur une automatisation déclenchée par un <strong>capteur de mouvement Zigbee Sonoff</strong> placé dans le couloir : même réactivité, consommation batterie négligeable.</p>
+  <p class="callout__content">⚠️ <strong>Mise à jour :</strong> J'ai finalement désactivé la détection de mouvement par caméra frontale. Elle consommait trop rapidement la batterie, même sans être utilisée activement. J'ai basculé sur une automatisation déclenchée par un <strong>capteur de mouvement Zigbee Sonoff</strong> placé dans le couloir : même réactivité, consommation batterie négligeable.</p>
 </div>
 
 <div class="callout callout--important">
-  <p class="callout__title">Mise à jour de décembre 2026 : l'écran reste allumé, il se réveille au toucher</p>
-  <p class="callout__content">L'allumage par détection de mouvement a fini par être pénible : la tablette est dans le couloir, on y passe sans arrêt, et l'écran ne cessait de se rallumer pour rien. J'ai donc arrêté de la réveiller par détection. Voici comment elle fonctionne maintenant :</p>
+  <p class="callout__title">Mise à jour de décembre 2026 : l'écran reste allumé, il se réveille au toucher</p>
+  <p class="callout__content">L'allumage par détection de mouvement a fini par être pénible : la tablette est dans le couloir, on y passe sans arrêt, et l'écran ne cessait de se rallumer pour rien. J'ai donc arrêté de la réveiller par détection. Voici comment elle fonctionne maintenant :</p>
   <ul class="callout__content">
     <li><strong>En journée, l'écran ne s'éteint jamais vraiment.</strong> Après 90 secondes sans toucher, l'économiseur d'écran de Fully Kiosk baisse la luminosité à 0. Le dashboard reste chargé derrière.</li>
-    <li><strong>Un toucher suffit à le réveiller.</strong> L'écran revient aussitôt sur un dashboard déjà chargé et à jour : plus d'attente.</li>
-    <li><strong>La nuit et quand la maison est vide, l'écran s'éteint pour de bon.</strong> Une automatisation Home Assistant coupe réellement l'écran de minuit à 6 h 30, 5 minutes après le départ de la dernière personne (d'après <code>zone.home</code>) et en mode Vacances. Il se rallume à 6 h 30 ou au retour de quelqu'un, et Home Assistant recharge alors la page d'accueil de Fully Kiosk pour repartir sur un dashboard propre.</li>
+    <li><strong>Un toucher suffit à le réveiller.</strong> L'écran revient aussitôt sur un dashboard déjà chargé et à jour : plus d'attente.</li>
+    <li><strong>La nuit et quand la maison est vide, l'écran s'éteint pour de bon.</strong> Une automatisation Home Assistant coupe réellement l'écran de minuit à 6 h 30, 5 minutes après le départ de la dernière personne (d'après <code>zone.home</code>) et en mode Vacances. Il se rallume à 6 h 30 ou au retour de quelqu'un, et Home Assistant recharge alors la page d'accueil de Fully Kiosk pour repartir sur un dashboard propre.</li>
   </ul>
-  <p class="callout__content">À l'usage, c'est la version que je préfère : plus d'écran qui s'allume à chaque passage, et une réponse immédiate quand on en a besoin. La contrepartie, mesurée dans Home Assistant, c'est la batterie. Écran allumé avec l'économiseur à luminosité 0, la tablette perd 5 à 7 % par heure en journée. Sur une semaine complète (fin novembre 2026), la moyenne hors charge est d'environ 4 % par heure, contre environ 1 % par heure fin juin 2026 avec le capteur Sonoff. La tablette repasse donc sur sa prise connectée presque deux fois par jour, au lieu d'une fois tous les deux jours et demi.</p>
+  <p class="callout__content">À l'usage, c'est la version que je préfère : plus d'écran qui s'allume à chaque passage, et une réponse immédiate quand on en a besoin. La contrepartie, mesurée dans Home Assistant, c'est la batterie. Écran allumé avec l'économiseur à luminosité 0, la tablette perd 5 à 7 % par heure en journée. Sur une semaine complète (fin novembre 2026), la moyenne hors charge est d'environ 4 % par heure, contre environ 1 % par heure fin juin 2026 avec le capteur Sonoff. La tablette repasse donc sur sa prise connectée presque deux fois par jour, au lieu d'une fois tous les deux jours et demi.</p>
 </div>
 
 <AffiliateInline
   href="https://www.domadoo.fr/fr/securite/6923-sonoff-detecteur-de-mouvement-zigbee-30-compatible-zigbee2mqtt-snzb-03p.html?domid=129"
   title="Détecteur de mouvement Sonoff SNZB-03P"
-  price="À partir de 15 €"
+  price="À partir de 15 €"
   imageSrc="/images/equipment/sonoff-snzb-03p.webp"
   cta="Voir le produit"
   dataAff="sonoff-snzb-03p"
@@ -250,95 +250,95 @@ J'avais d'abord testé une autre approche : un double appui sur l'écran pour l'
 
 <figure>
   <img src="/images/tablette-murale/historique-batterie-tablette.webp" width="2338" height="1229" alt="Historique Home Assistant du niveau de batterie de la tablette murale, comparant la décharge avec détection de mouvement par caméra frontale et avec capteur Zigbee Sonoff" style="width: 100%; border-radius: 8px;" />
-  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Historique du niveau de batterie sur 5 jours : les pentes raides correspondent à la détection par caméra frontale (-2 %/h), les pentes douces au capteur Zigbee Sonoff (-0,7 %/h).</figcaption>
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Historique du niveau de batterie sur 5 jours : les pentes raides correspondent à la détection par caméra frontale (-2 %/h), les pentes douces au capteur Zigbee Sonoff (-0,7 %/h).</figcaption>
 </figure>
 
 <div class="callout callout--note">
   <p class="callout__title">Lecture du graphique</p>
-  <p class="callout__content">L'historique Home Assistant ci-dessus compare la vitesse de décharge selon la méthode de réveil de l'écran. Avec la détection de mouvement par caméra frontale, la batterie passe de 100 % à 30 % en 1 jour et 9 heures, soit -70 % à une moyenne de 2 % par heure. Avec le capteur de mouvement Zigbee Sonoff, la même tranche (70 % à 30 %) prend 2 jours et 8 heures, soit -40 % à seulement 0,7 % par heure en moyenne. Le capteur Zigbee réduit donc la vitesse de décharge de 65 % par rapport à la caméra frontale.</p>
+  <p class="callout__content">L'historique Home Assistant ci-dessus compare la vitesse de décharge selon la méthode de réveil de l'écran. Avec la détection de mouvement par caméra frontale, la batterie passe de 100 % à 30 % en 1 jour et 9 heures, soit -70 % à une moyenne de 2 % par heure. Avec le capteur de mouvement Zigbee Sonoff, la même tranche (70 % à 30 %) prend 2 jours et 8 heures, soit -40 % à seulement 0,7 % par heure en moyenne. Le capteur Zigbee réduit donc la vitesse de décharge de 65 % par rapport à la caméra frontale.</p>
 </div>
 
 ---
 
-## Étape 6 : Le dashboard Home Assistant
+## Étape 6 : Le dashboard Home Assistant
 
 <div class="callout callout--important">
-  <p class="callout__title">Mise à jour de décembre 2026 : un dashboard refait pour la tablette</p>
-  <p class="callout__content">Le dashboard décrit plus bas, c'est la première version. Je l'ai refait avec un objectif : voir l'état de la maison d'un coup d'œil, sans faire défiler l'écran, et n'afficher que ce qui demande une action.</p>
+  <p class="callout__title">Mise à jour de décembre 2026 : un dashboard refait pour la tablette</p>
+  <p class="callout__content">Le dashboard décrit plus bas, c'est la première version. Je l'ai refait avec un objectif : voir l'état de la maison d'un coup d'œil, sans faire défiler l'écran, et n'afficher que ce qui demande une action.</p>
   <ul class="callout__content">
-    <li><strong>Un seul écran, sans défilement.</strong> L'accueil tient en trois colonnes sur la Redmi Pad SE en paysage : l'heure, la météo et l'agenda à gauche, les volets et les accès au centre, l'alarme et les rappels à droite. La barre Home Assistant est masquée par l'extension <a href="https://github.com/NemesisRE/kiosk-mode">Kiosk Mode</a> (installée via HACS), et la navigation tient dans une petite barre en haut à droite.</li>
-    <li><strong>Une zone « À penser » à la place des blocs permanents.</strong> Avant, les quatre collectes de poubelles s'affichaient en continu. Maintenant, une carte n'apparaît que si elle demande une action : poubelle à sortir (la veille et le matin de la collecte), courrier dans la boîte (voir <a href="/blog/boite-aux-lettres-connectee-home-assistant/">ma boîte aux lettres connectée</a>), fenêtre ouverte, vélo à recharger, serrure bloquée. Un appui sur la carte la fait disparaître une fois que c'est fait. Quand tout va bien, il reste une seule ligne verte : « Rien à signaler ».</li>
-    <li><strong>Des alertes qui ne s'affichent qu'en cas de besoin.</strong> Vent fort, risque de neige ou de verglas, air du salon dégradé : sans alerte, aucune pastille. La caméra de la rue suit la même logique : le direct ne s'affiche que si elle détecte quelqu'un ou si on utilise la tablette. Le reste du temps, c'est une carte « Calme ». Cela allège l'écran et ménage la batterie de la caméra.</li>
+    <li><strong>Un seul écran, sans défilement.</strong> L'accueil tient en trois colonnes sur la Redmi Pad SE en paysage : l'heure, la météo et l'agenda à gauche, les volets et les accès au centre, l'alarme et les rappels à droite. La barre Home Assistant est masquée par l'extension <a href="https://github.com/NemesisRE/kiosk-mode">Kiosk Mode</a> (installée via HACS), et la navigation tient dans une petite barre en haut à droite.</li>
+    <li><strong>Une zone « À penser » à la place des blocs permanents.</strong> Avant, les quatre collectes de poubelles s'affichaient en continu. Maintenant, une carte n'apparaît que si elle demande une action : poubelle à sortir (la veille et le matin de la collecte), courrier dans la boîte (voir <a href="/blog/boite-aux-lettres-connectee-home-assistant/">ma boîte aux lettres connectée</a>), fenêtre ouverte, vélo à recharger, serrure bloquée. Un appui sur la carte la fait disparaître une fois que c'est fait. Quand tout va bien, il reste une seule ligne verte : « Rien à signaler ».</li>
+    <li><strong>Des alertes qui ne s'affichent qu'en cas de besoin.</strong> Vent fort, risque de neige ou de verglas, air du salon dégradé : sans alerte, aucune pastille. La caméra de la rue suit la même logique : le direct ne s'affiche que si elle détecte quelqu'un ou si on utilise la tablette. Le reste du temps, c'est une carte « Calme ». Cela allège l'écran et ménage la batterie de la caméra.</li>
     <li><strong>Un retour visuel à chaque appui.</strong> Avant, rien ne montrait qu'un appui sur « Tout fermer » avait été pris, et j'appuyais plusieurs fois. Maintenant, le bouton passe en bleu avec « Envoyé à HH:MM », et un deuxième appui pendant l'action est ignoré.</li>
     <li><strong>Le même code couleur partout.</strong> Vert quand tout est en ordre, orange pour ce qui mérite un coup d'œil (une fenêtre ouverte), rouge pour un vrai problème (garage ouvert, serrure bloquée).</li>
-    <li><strong>Le secondaire sort de l'accueil.</strong> Électroménager, éclairage extérieur, qualité de l'air, garage et bureau passent dans une vue Utilitaires. Le dashboard compte maintenant six vues : Accueil, Caméras, Musique, Chauffage, Robots et Utilitaires.</li>
+    <li><strong>Le secondaire sort de l'accueil.</strong> Électroménager, éclairage extérieur, qualité de l'air, garage et bureau passent dans une vue Utilitaires. Le dashboard compte maintenant six vues : Accueil, Caméras, Musique, Chauffage, Robots et Utilitaires.</li>
   </ul>
   <p class="callout__content">Le dashboard du téléphone suit le même principe.</p>
 </div>
 
 <figure>
-  <img src="/images/tablette-murale/dashboard-tablette-accueil.webp" alt="Accueil du dashboard Home Assistant de la tablette murale en thème sombre : heure, météo sur 5 jours, agenda flouté, volets, serrures, garage, portail, alarme, caméra de la rue et zone « À penser » qui affiche « Rien à signaler »" width="1474" height="920" loading="lazy" style="width: 100%; height: auto; border-radius: 8px;" />
+  <img src="/images/tablette-murale/dashboard-tablette-accueil.webp" alt="Accueil du dashboard Home Assistant de la tablette murale en thème sombre : heure, météo sur 5 jours, agenda flouté, volets, serrures, garage, portail, alarme, caméra de la rue et zone « À penser » qui affiche « Rien à signaler »" width="1474" height="920" loading="lazy" style="width: 100%; height: auto; border-radius: 8px;" />
   <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Le nouvel accueil tient sur un seul écran. À droite, « À penser » se réduit à une ligne verte quand rien ne demande d'action. Agenda et prénoms floutés.</figcaption>
 </figure>
 
 <figure>
-  <img src="/images/tablette-murale/dashboard-tablette-utilitaires.webp" alt="Vue Utilitaires du dashboard Home Assistant de la tablette : électroménager, sécurité, intérieur, éclairage extérieur, pluie, air du salon, garage, bureau et consommation du lab" width="1474" height="920" loading="lazy" style="width: 100%; height: auto; border-radius: 8px;" />
-  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">La vue Utilitaires regroupe ce qui n'a pas besoin d'être sur l'accueil : électroménager, éclairage extérieur, qualité de l'air, garage et bureau. Prénoms floutés.</figcaption>
+  <img src="/images/tablette-murale/dashboard-tablette-utilitaires.webp" alt="Vue Utilitaires du dashboard Home Assistant de la tablette : électroménager, sécurité, intérieur, éclairage extérieur, pluie, air du salon, garage, bureau et consommation du lab" width="1474" height="920" loading="lazy" style="width: 100%; height: auto; border-radius: 8px;" />
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">La vue Utilitaires regroupe ce qui n'a pas besoin d'être sur l'accueil : électroménager, éclairage extérieur, qualité de l'air, garage et bureau. Prénoms floutés.</figcaption>
 </figure>
 
 ### La première version du dashboard
 
-J'ai créé deux dashboards dans Home Assistant : un pour la tablette murale, un pour le mobile. Dans sa première version, le dashboard tablette était organisé en 5 vues accessibles par onglets.
+J'ai créé deux dashboards dans Home Assistant : un pour la tablette murale, un pour le mobile. Dans sa première version, le dashboard tablette était organisé en 5 vues accessibles par onglets.
 
-**Vue Accueil** : la vue principale, celle qu'on voit en passant devant. En haut, une barre de chips affiche en permanence l'heure, le mode maison actif, la météo locale, la température du salon, l'indice de qualité de l'air, la vitesse du vent et les horaires de lever/coucher du soleil. En dessous : la présence des membres du foyer, le sélecteur de mode maison, l'alarme Somfy, les volets (salon, cuisine, entrée), les prévisions météo sur plusieurs jours, un aperçu caméra de la rue, les commandes portail et porte de garage, les serrures entrée et porte de service, et enfin un bloc poubelles qui rappelle les prochaines collectes (ordures, recyclage, déchets verts, encombrants).
+**Vue Accueil** : la vue principale, celle qu'on voit en passant devant. En haut, une barre de chips affiche en permanence l'heure, le mode maison actif, la météo locale, la température du salon, l'indice de qualité de l'air, la vitesse du vent et les horaires de lever/coucher du soleil. En dessous : la présence des membres du foyer, le sélecteur de mode maison, l'alarme Somfy, les volets (salon, cuisine, entrée), les prévisions météo sur plusieurs jours, un aperçu caméra de la rue, les commandes portail et porte de garage, les serrures entrée et porte de service, et enfin un bloc poubelles qui rappelle les prochaines collectes (ordures, recyclage, déchets verts, encombrants).
 
-**Vue Sécurité** : dédiée à la surveillance. En chips : statut alarme, état des caméras (mode privé ou non), portail, portes, fenêtres. Les flux complets de six caméras sont accessibles directement : rue, terrasse, garage, porte de service, entrée, salon. Les modes alarme (absent, nuit, désactiver) sont accessibles en un appui.
+**Vue Sécurité** : dédiée à la surveillance. En chips : statut alarme, état des caméras (mode privé ou non), portail, portes, fenêtres. Les flux complets de six caméras sont accessibles directement : rue, terrasse, garage, porte de service, entrée, salon. Les modes alarme (absent, nuit, désactiver) sont accessibles en un appui.
 
-**Vue Chauffage** : pilotage Tado pièce par pièce. Espace jour (salon, salle à manger, cuisine, bureau) et espace nuit (chambres), plus les sèche-serviettes RDC et étage. Les chips affichent en temps réel la température extérieure, intérieure, le nombre de zones en chauffe et les fenêtres ouvertes.
+**Vue Chauffage** : pilotage Tado pièce par pièce. Espace jour (salon, salle à manger, cuisine, bureau) et espace nuit (chambres), plus les sèche-serviettes RDC et étage. Les chips affichent en temps réel la température extérieure, intérieure, le nombre de zones en chauffe et les fenêtres ouvertes.
 
-**Vue Musique** : contrôle Spotify et ampli NAD, avec des raccourcis vers les playlists fréquentes.
+**Vue Musique** : contrôle Spotify et ampli NAD, avec des raccourcis vers les playlists fréquentes.
 
-**Vue Divers** : robots aspirateurs (avec carte de plan pour chaque étage), robot tondeuse, électroménager (sèche-linge, lave-linge, lave-vaisselle), éclairages extérieurs, et un bloc bureau/garage pour l'humidité, le déshumidificateur et le chargeur vélo.
+**Vue Divers** : robots aspirateurs (avec carte de plan pour chaque étage), robot tondeuse, électroménager (sèche-linge, lave-linge, lave-vaisselle), éclairages extérieurs, et un bloc bureau/garage pour l'humidité, le déshumidificateur et le chargeur vélo.
 
 <figure>
-  <img src="/images/tablette-murale/tablette-vue-accueil.webp" width="1280" height="963" alt="Vue accueil du dashboard Home Assistant sur la tablette murale : sécurité, volets, prévisions météo et contrôles portail" style="width: 100%; border-radius: 8px;" />
-  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Première version, vue accueil scrollée : alarme, modes de sécurité, volets, prévisions 4 jours, portail, serrures, porte de garage et collecte des poubelles.</figcaption>
+  <img src="/images/tablette-murale/tablette-vue-accueil.webp" width="1280" height="963" alt="Vue accueil du dashboard Home Assistant sur la tablette murale : sécurité, volets, prévisions météo et contrôles portail" style="width: 100%; border-radius: 8px;" />
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Première version, vue accueil scrollée : alarme, modes de sécurité, volets, prévisions 4 jours, portail, serrures, porte de garage et collecte des poubelles.</figcaption>
 </figure>
 
 <figure>
-  <img src="/images/tablette-murale/tablette-vue-musique.webp" width="1280" height="963" alt="Vue musique du dashboard Home Assistant : contrôle Spotify en cours, ampli NAD et raccourcis playlists" style="width: 100%; border-radius: 8px;" />
-  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Première version, vue musique : contrôle Spotify actif (lecture en cours à 79 %), ampli NAD et raccourcis vers les playlists fréquentes.</figcaption>
+  <img src="/images/tablette-murale/tablette-vue-musique.webp" width="1280" height="963" alt="Vue musique du dashboard Home Assistant : contrôle Spotify en cours, ampli NAD et raccourcis playlists" style="width: 100%; border-radius: 8px;" />
+  <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">Première version, vue musique : contrôle Spotify actif (lecture en cours à 79 %), ampli NAD et raccourcis vers les playlists fréquentes.</figcaption>
 </figure>
 
-> **Sur la mise en page** : le format tablette murale impose des cartes larges et des boutons généreux. Tout doit être lisible et cliquable à environ 1,5 m de distance.
+> **Sur la mise en page** : le format tablette murale impose des cartes larges et des boutons généreux. Tout doit être lisible et cliquable à environ 1,5 m de distance.
 
 ---
 
-## Ce que j'aurais voulu faire : la tablette comme visiophone
+## Ce que j'aurais voulu faire : la tablette comme visiophone
 
-Avant de me lancer, j'avais une idée en tête : utiliser cette tablette comme **visiophone**. L'idée était de passer par un interphone Reolink compatible Home Assistant : quand quelqu'un sonne, la tablette affiche automatiquement le flux de la caméra de la porte et permet de parler à la personne.
+Avant de me lancer, j'avais une idée en tête : utiliser cette tablette comme **visiophone**. L'idée était de passer par un interphone Reolink compatible Home Assistant : quand quelqu'un sonne, la tablette affiche automatiquement le flux de la caméra de la porte et permet de parler à la personne.
 
 Sauf que ça ne fonctionne pas. Et pas parce que HA ne sait pas le faire techniquement, mais parce qu'**aucun interphone sur le marché ne propose de mode bidirectionnel natif via Home Assistant**. On peut recevoir le flux vidéo, voir la personne, mais pour parler il faut sortir son téléphone et ouvrir l'app dédiée. Exactement ce qu'on voulait éviter.
 
-Il existe quelques bricolages pour contourner ça : des solutions à base de WebRTC, de proxies, d'intégrations maison. C'est une vraie usine à gaz. Et pour quelque chose d'aussi sensible qu'un interphone (ça doit fonctionner à chaque fois, sans réfléchir), une solution fragile n'est pas envisageable. J'ai abandonné l'idée et la tablette reste ce qu'elle fait très bien : un dashboard de contrôle.
+Il existe quelques bricolages pour contourner ça : des solutions à base de WebRTC, de proxies, d'intégrations maison. C'est une vraie usine à gaz. Et pour quelque chose d'aussi sensible qu'un interphone (ça doit fonctionner à chaque fois, sans réfléchir), une solution fragile n'est pas envisageable. J'ai abandonné l'idée et la tablette reste ce qu'elle fait très bien : un dashboard de contrôle.
 
 C'est une vraie lacune du marché. Si quelqu'un trouve une solution propre un jour, je suis preneur.
 
 ---
 
-## Une tablette murale pour piloter une maison connectée ?
+## Une tablette murale pour piloter une maison connectée ?
 
-Mon avis honnête : **non, ce n'est pas indispensable.** J'ai vécu sans pendant longtemps et la maison fonctionnait très bien.
+Mon avis honnête : **non, ce n'est pas indispensable.** J'ai vécu sans pendant longtemps et la maison fonctionnait très bien.
 
 La meilleure automatisation, c'est celle qui ne nécessite aucune intervention. Quand les volets s'ouvrent tout seuls au lever du soleil, quand l'alarme se désactive en détectant mon téléphone qui rentre, quand l'éclairage s'adapte sans que j'aie à toucher quoi que ce soit. C'est ça l'objectif. Devoir appuyer sur une tablette ou sortir son téléphone pour déclencher quelque chose, c'est finalement ajouter une couche de charge mentale là où on voulait en enlever.
 
-**Alors pourquoi j'en ai quand même une ?**
+**Alors pourquoi j'en ai quand même une ?**
 
-Parce que certains cas d'usage sont vraiment bien résolus par une tablette fixe et toujours visible :
+Parce que certains cas d'usage sont vraiment bien résolus par une tablette fixe et toujours visible :
 
 - **Positionnée à côté de l'interphone**, elle permet d'ouvrir le portail, de déverrouiller la porte de garage et d'actionner la serrure d'entrée d'un seul appui, sans chercher son téléphone
 - **Le matin en passant devant**, un coup d'œil suffit pour voir la météo du jour et les températures intérieures. Pas besoin de sortir le téléphone, l'info est là
-- **Quand des invités sont à la maison en mon absence**, la tablette leur donne une autonomie complète : ouvrir les volets, contrôler ce dont ils ont besoin sans avoir à m'appeler ou à installer une application
+- **Quand des invités sont à la maison en mon absence**, la tablette leur donne une autonomie complète : ouvrir les volets, contrôler ce dont ils ont besoin sans avoir à m'appeler ou à installer une application
 
 Ce n'est pas le cœur de l'installation domotique, c'est un complément pratique pour les situations où l'automatisation complète n'est pas possible ou pas pertinente. Et franchement, je trouve ça cool.
 
@@ -348,28 +348,28 @@ Ce n'est pas le cœur de l'installation domotique, c'est un complément pratique
 
 L'installation tourne depuis plusieurs semaines sans le moindre problème. La tablette s'allume quand on passe devant, affiche ce qu'on a besoin de voir, et s'éteint toute seule. Le câble encastré donne un rendu propre. Le support tient parfaitement.
 
-Cette installation marque pour moi un vrai tournant : pour la première fois, j'ai l'impression que ma domotique est **fiable et aboutie**. Je sais que c'est illusoire : une installation Home Assistant n'est jamais vraiment terminée et ne le sera jamais 😅. Mais avoir un point de contrôle physique, permanent, intégré dans le mur... ça change quelque chose dans la façon de percevoir l'ensemble du système.
+Cette installation marque pour moi un vrai tournant : pour la première fois, j'ai l'impression que ma domotique est **fiable et aboutie**. Je sais que c'est illusoire : une installation Home Assistant n'est jamais vraiment terminée et ne le sera jamais 😅. Mais avoir un point de contrôle physique, permanent, intégré dans le mur... ça change quelque chose dans la façon de percevoir l'ensemble du système.
 
-**Coût total** :
+**Coût total** :
 
 | Élément | Prix |
 |---|---|
-| Xiaomi Redmi Pad SE 11" (8 Go / 256 Go) | 133,99 € (AliExpress) |
-| Support Route Lisi Designs | 49,90 € + 6,99 € de port |
-| Fully Kiosk Browser (licence) | ~7 € |
-| Câble USB-C + accessoires | ~10 € |
-| **Total** | **~208 €** |
+| Xiaomi Redmi Pad SE 11" (8 Go / 256 Go) | 133,99 € (AliExpress) |
+| Support Route Lisi Designs | 49,90 € + 6,99 € de port |
+| Fully Kiosk Browser (licence) | ~7 € |
+| Câble USB-C + accessoires | ~10 € |
+| **Total** | **~208 €** |
 
-Le support représente 28 % du budget total pour un morceau de plastique. C'est le seul vrai bémol de cette installation. Mais pour quelque chose qui reste vissé dans le mur pour des années, j'ai préféré un ajustement parfait à une solution approximative.
+Le support représente 28 % du budget total pour un morceau de plastique. C'est le seul vrai bémol de cette installation. Mais pour quelque chose qui reste vissé dans le mur pour des années, j'ai préféré un ajustement parfait à une solution approximative.
 
 ---
 
 ## Liens utiles
 
-- [Fully Kiosk Browser](https://www.fully-kiosk.com/) : documentation complète et téléchargement
-- [Route Lisi Designs](https://routelisidesigns.de/collections/fur-xiaomi-gerate) : supports muraux spécifiques par modèle de tablette
-- Intégration HA : chercher "Fully Kiosk Browser" dans les intégrations officielles Home Assistant
+- [Fully Kiosk Browser](https://www.fully-kiosk.com/) : documentation complète et téléchargement
+- [Route Lisi Designs](https://routelisidesigns.de/collections/fur-xiaomi-gerate) : supports muraux spécifiques par modèle de tablette
+- Intégration HA : chercher "Fully Kiosk Browser" dans les intégrations officielles Home Assistant
 
 ---
 
-*Tu as des questions sur l'installation ? Les commentaires sont ouverts ci-dessous.*
+*Tu as des questions sur l'installation ? Les commentaires sont ouverts ci-dessous.*

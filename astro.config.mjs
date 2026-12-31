@@ -5,6 +5,7 @@ import vercel from '@astrojs/vercel';
 import { frToEnPaths } from './src/translations.mjs';
 import { isNoindexPath } from './src/noindex-pages.mjs';
 import markdownVersions from './src/integrations/markdown-versions.mjs';
+import headingIds from './src/integrations/heading-ids.mjs';
 import datesPages, { lireRegistre } from './src/integrations/dates-pages.mjs';
 import { readdirSync, readFileSync } from 'node:fs';
 
@@ -48,7 +49,7 @@ export default defineConfig({
     '/en/blog/wall-mounted-tablet-dashboard-home-assistant/': { status: 301, destination: '/en/blog/wall-mounted-home-assistant-tablet/' },
   },
   integrations: [
-    mdx(),
+    mdx({ rehypePlugins: [headingIds] }),
     // Avant le sitemap : il lit le registre que cette intégration met à jour
     datesPages(),
     sitemap({

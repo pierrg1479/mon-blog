@@ -16,29 +16,29 @@ import ReadAlso from '../../components/ReadAlso.astro';
 
 22 kg. C'est le poids de mon Moustache Lundi 27 une fois la batterie à plat. Autant dire qu'oublier de recharger avant un trajet, c'est transformer le vélo en enclume.
 
-Le problème, c'est que je n'ai pas envie de brancher systématiquement mon vélo dès que je rentre. Avec un **contrat heures pleines / heures creuses**, lancer la charge à 18h n'a aucun sens économique. Et me relever à 22h01 pour appuyer sur un bouton ? Très peu pour moi.
+Le problème, c'est que je n'ai pas envie de brancher systématiquement mon vélo dès que je rentre. Avec un **contrat heures pleines / heures creuses**, lancer la charge à 18h n'a aucun sens économique. Et me relever à 22h01 pour appuyer sur un bouton ? Très peu pour moi.
 
-L'objectif est donc simple : brancher le vélo quand ça me convient, et laisser Home Assistant gérer l'optimisation.
-Concrètement, l'automatisation doit :
+L'objectif est donc simple : brancher le vélo quand ça me convient, et laisser Home Assistant gérer l'optimisation.
+Concrètement, l'automatisation doit :
 
 - **Démarrer la charge automatiquement à 22h01** (début des heures creuses).
 - **Couper la prise** dès que la charge est terminée… ou si rien ne charge.
 
-**Résultat** : vous branchez quand ça vous arrange, Home Assistant gère le reste. Et surtout, la prise ne reste pas alimentée inutilement.
+**Résultat** : vous branchez quand ça vous arrange, Home Assistant gère le reste. Et surtout, la prise ne reste pas alimentée inutilement.
 
 
 ## ❓ Pourquoi un simple ON/OFF à 22h ne suffit pas
-Une prise qui s’allume à 22h, c’est bien. Mais dans la vraie vie, il y a deux cas qui posent problème :
+Une prise qui s’allume à 22h, c’est bien. Mais dans la vraie vie, il y a deux cas qui posent problème :
 
 - **Le vélo n’est pas branché** (ou le chargeur n’est pas connecté correctement). La prise s’allume… pour rien.
 - **La batterie est déjà pleine**. Le chargeur passe en veille, mais la prise reste ON.
 
-Moi, je voulais quelque chose de plus “intelligent” : **allumer au bon moment**, puis **éteindre automatiquement dès que ça ne consomme plus**.
+Moi, je voulais quelque chose de plus “intelligent” : **allumer au bon moment**, puis **éteindre automatiquement dès que ça ne consomme plus**.
 
 ## ✅ Les 3 éléments indispensables de l'automatisation
 
-### La mesure de puissance : le capteur qui fait toute la différence
-Le cœur du système, c’est la **puissance** mesurée en watts (W) par la prise connectée, disponible dans Home Assistant via un capteur du type :
+### La mesure de puissance : le capteur qui fait toute la différence
+Le cœur du système, c’est la **puissance** mesurée en watts (W) par la prise connectée, disponible dans Home Assistant via un capteur du type :
 
 `sensor.prise_connectee_chargeur_velo_puissance`
 
@@ -46,30 +46,30 @@ Le cœur du système, c’est la **puissance** mesurée en watts (W) par la pris
 - Quand il ne recharge pas (vélo absent, charge terminée, chargeur en veille), la puissance chute.
 
 <figure>
-  <img src="/images/charge-velo-heures-creuses-home-assistant-1.webp" alt="Historique du capteur de puissance montrant les variations de consommation du chargeur vélo : 0W (arrêt), 164-178W (charge active), puis retour à 0W" width="800" height="400" loading="lazy" decoding="async" />
+  <img src="/images/charge-velo-heures-creuses-home-assistant-1.webp" alt="Historique du capteur de puissance montrant les variations de consommation du chargeur vélo : 0W (arrêt), 164-178W (charge active), puis retour à 0W" width="800" height="400" loading="lazy" decoding="async" />
   <figcaption style={{textAlign: 'center', color: '#666', fontSize: '0.95rem', marginTop: '0.5rem'}}>
-    <strong>Historique du capteur de puissance montrant les variations de consommation du chargeur vélo : 0W (veille), 164-178W (charge active), puis retour à 0W</strong>
+    <strong>Historique du capteur de puissance montrant les variations de consommation du chargeur vélo : 0W (veille), 164-178W (charge active), puis retour à 0W</strong>
   </figcaption>
 </figure>
 
-### Le seuil de puissance : comment décider “ça charge” / “ça ne charge pas”
-J’utilise un seuil simple : **5 W**.
+### Le seuil de puissance : comment décider “ça charge” / “ça ne charge pas”
+J’utilise un seuil simple : **5 W**.
 
-- **Au-dessus de 5 W** : la charge est en cours.
-- **En dessous de 5 W** : ça ne charge pas, ou ça ne charge plus.
+- **Au-dessus de 5 W** : la charge est en cours.
+- **En dessous de 5 W** : ça ne charge pas, ou ça ne charge plus.
 
 Ce seuil dépend des chargeurs. L’idée est de prendre une valeur qui marche bien chez vous.
 
-### Pourquoi “pendant 2 minutes” ?
+### Pourquoi “pendant 2 minutes” ?
 Parce que la puissance peut fluctuer. Un mini creux ne doit pas couper la charge.
 
-Donc je demande : **puissance < 5 W pendant 2 minutes** avant de couper. Ça évite les coupures intempestives.
+Donc je demande : **puissance < 5 W pendant 2 minutes** avant de couper. Ça évite les coupures intempestives.
 
-## 🔌 Matériel utilisé : prise Zigbee Sonoff S60ZBTPF
-De mon côté, j’utilise une **prise connectée Zigbee Sonoff S60ZBTPF** :
+## 🔌 Matériel utilisé : prise Zigbee Sonoff S60ZBTPF
+De mon côté, j’utilise une **prise connectée Zigbee Sonoff S60ZBTPF** :
 
-- **Zigbee** : réactif et stable, et ça évite de charger le Wi-Fi.
-- **Mesure de puissance** : indispensable pour couper automatiquement quand la charge est terminée (ou si rien ne charge).
+- **Zigbee** : réactif et stable, et ça évite de charger le Wi-Fi.
+- **Mesure de puissance** : indispensable pour couper automatiquement quand la charge est terminée (ou si rien ne charge).
 
 <AffiliateInline
   href="https://www.domadoo.fr/fr/produits-zigbee/7851-sonoff-prise-connectee-zigbee-16a-mesure-consommation.html?domid=129"
@@ -83,20 +83,20 @@ De mon côté, j’utilise une **prise connectée Zigbee Sonoff S60ZBTPF** :
 ## 🤖 L'automatisation Home Assistant (YAML inclus)
 
 <figure>
-  <img src="/images/charge-velo-consommation-24h.webp" alt="Graphique de consommation du vélo électrique sur 24h : montée à 170W à 23h, puis descente progressive jusqu'à 7W à 2h indiquant la fin de charge" width="800" height="400" loading="lazy" decoding="async" />
+  <img src="/images/charge-velo-consommation-24h.webp" alt="Graphique de consommation du vélo électrique sur 24h : montée à 170W à 23h, puis descente progressive jusqu'à 7W à 2h indiquant la fin de charge" width="800" height="400" loading="lazy" decoding="async" />
   <figcaption style={{textAlign: 'center', color: '#666', fontSize: '0.95rem', marginTop: '0.5rem'}}>
-    <strong>Graphique de consommation du vélo électrique sur 24h : montée à 170W à 23h, puis descente progressive jusqu'à 7W à 2h indiquant la fin de charge</strong>
+    <strong>Graphique de consommation du vélo électrique sur 24h : montée à 170W à 23h, puis descente progressive jusqu'à 7W à 2h indiquant la fin de charge</strong>
   </figcaption>
 </figure>
 
 ### Ce que fait l’automatisation
 1) **À 22h01**, Home Assistant allume la prise du chargeur.  
 2) Il attend **30 secondes** (le temps que le chargeur démarre réellement).  
-3) Si la puissance est **< 5 W**, il coupe immédiatement : probablement rien à charger.  
+3) Si la puissance est **< 5 W**, il coupe immédiatement : probablement rien à charger.  
 4) Si la charge démarre, Home Assistant surveille la puissance.  
-5) Quand la puissance reste **< 5 W pendant 2 minutes**, il coupe : charge terminée.
+5) Quand la puissance reste **< 5 W pendant 2 minutes**, il coupe : charge terminée.
 
-En clair : ça démarre seul, ça s’arrête seul, et la prise ne reste jamais ON “pour rien”.
+En clair : ça démarre seul, ça s’arrête seul, et la prise ne reste jamais ON “pour rien”.
 
 ### Le YAML complet
 ```yaml
@@ -151,25 +151,25 @@ mode: restart
 À 22h01, la prise s’allume, la charge démarre, puis la prise s’éteint automatiquement quand c’est fini. Rien à surveiller.
 
 **Cas 2 — Le vélo n’est finalement pas branché**  
-À 22h01, la prise s’allume… mais la puissance reste < 5 W.  
+À 22h01, la prise s’allume… mais la puissance reste < 5 W.  
 30 secondes après, Home Assistant coupe. Pas de prise ON jusqu’au matin.
 
 <figure>
-  <img src="/images/charge-velo-heures-creuses-home-assistant.webp" alt="Trace d'exécution du 3 janvier 2026 : démarrage à 22:01, extinction automatique à 22:01:30" width="800" height="400" loading="lazy" decoding="async" />
+  <img src="/images/charge-velo-heures-creuses-home-assistant.webp" alt="Trace d'exécution du 3 janvier 2026 : démarrage à 22:01, extinction automatique à 22:01:30" width="800" height="400" loading="lazy" decoding="async" />
   <figcaption style={{textAlign: 'center', color: '#666', fontSize: '0.95rem', marginTop: '0.5rem'}}>
-    <strong>Trace d'exécution du 3 janvier 2026 : démarrage à 22:01, extinction automatique à 22:01:30</strong>
+    <strong>Trace d'exécution du 3 janvier 2026 : démarrage à 22:01, extinction automatique à 22:01:30</strong>
   </figcaption>
 </figure>
 
 **Cas 3 — Batterie déjà pleine**  
 La prise s’allume à 22h01, mais la consommation reste faible (chargeur en veille).  
-Résultat : coupure rapide, pas d’alimentation inutile.
+Résultat : coupure rapide, pas d’alimentation inutile.
 
-> Astuce : si votre chargeur consomme parfois 6–8 W en veille, remontez le seuil (ex : 10 W) et observez un ou deux cycles complets pour valider.
+> Astuce : si votre chargeur consomme parfois 6–8 W en veille, remontez le seuil (ex : 10 W) et observez un ou deux cycles complets pour valider.
 
 ## 🎉 Ce que vous gagnez au quotidien
 
-Cette automatisation règle un irritant du quotidien : **profiter des heures creuses sans y penser**. Vous branchez le vélo quand ça vous arrange, puis Home Assistant s’occupe du reste :
+Cette automatisation règle un irritant du quotidien : **profiter des heures creuses sans y penser**. Vous branchez le vélo quand ça vous arrange, puis Home Assistant s’occupe du reste :
 
 - démarrage à 22h01,
 - coupure rapide si rien ne charge,
@@ -179,22 +179,22 @@ Si vous voulez aller plus loin ensuite, la suite logique c'est une petite notifi
 
 <ReadAlso
   slug="rappel-recharge-velo-electrique-home-assistant"
-  title="Rappel de recharge du vélo électrique : ma solution avec Home Assistant"
+  title="Rappel de recharge du vélo électrique : ma solution avec Home Assistant"
 />
 
 ## ❓ FAQ
 
 <FaqBlock items={[
   {
-    question: "Est-ce qu'une prise connectée \"simple\" suffit, ou faut-il une prise avec mesure de puissance ?",
+    question: "Est-ce qu'une prise connectée \"simple\" suffit, ou faut-il une prise avec mesure de puissance ?",
     answer: "Pour allumer à 22h01, une prise simple suffit.<br/>Mais pour couper automatiquement quand la charge est finie (ou si rien ne charge), il vous faut une prise qui remonte la puissance en watts (W) dans Home Assistant."
   },
   {
-    question: "Comment choisir le bon seuil (5 W) pour dire \"ça charge\" / \"ça ne charge plus\" ?",
-    answer: "Le 5 W est un exemple qui marche avec un chargeur, pas une vérité universelle.<br/>Méthode rapide :<ul><li>Regardez l'historique de puissance : charge active vs veille (vélo plein / pas branché),</li><li>Placez le seuil au-dessus de la veille, mais bien en dessous de la charge active,</li><li>Testez 1–2 cycles complets et ajustez (si votre chargeur \"veille\" à 6–8 W, montez plutôt à 10 W).</li></ul>"
+    question: "Comment choisir le bon seuil (5 W) pour dire \"ça charge\" / \"ça ne charge plus\" ?",
+    answer: "Le 5 W est un exemple qui marche avec un chargeur, pas une vérité universelle.<br/>Méthode rapide :<ul><li>Regardez l'historique de puissance : charge active vs veille (vélo plein / pas branché),</li><li>Placez le seuil au-dessus de la veille, mais bien en dessous de la charge active,</li><li>Testez 1–2 cycles complets et ajustez (si votre chargeur \"veille\" à 6–8 W, montez plutôt à 10 W).</li></ul>"
   },
   {
-    question: "Mes heures creuses ne démarrent pas à 22h01 : je fais quoi ?",
-    answer: "Vous gardez la même logique, vous changez juste le déclencheur horaire. Dans l'article, l'allumage est à 22h01 parce que c'est le début des heures creuses.<br/>Deux options simples :<ul><li><strong>Heure fixe</strong> : remplacez 22h01 par votre horaire,</li><li><strong>Horaire variable</strong> : déclenchez l'automatisation sur un indicateur \"heures creuses\" (si vous en avez un dans votre système), plutôt que sur une heure.</li></ul>"
+    question: "Mes heures creuses ne démarrent pas à 22h01 : je fais quoi ?",
+    answer: "Vous gardez la même logique, vous changez juste le déclencheur horaire. Dans l'article, l'allumage est à 22h01 parce que c'est le début des heures creuses.<br/>Deux options simples :<ul><li><strong>Heure fixe</strong> : remplacez 22h01 par votre horaire,</li><li><strong>Horaire variable</strong> : déclenchez l'automatisation sur un indicateur \"heures creuses\" (si vous en avez un dans votre système), plutôt que sur une heure.</li></ul>"
   }
 ]} />
