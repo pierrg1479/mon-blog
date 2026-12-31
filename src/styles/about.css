@@ -78,6 +78,13 @@ main.about {
 	box-shadow: var(--box-shadow);
 }
 
+/* Page à propos : portrait vertical à la hauteur du texte, format large sur téléphone */
+@media (min-width: 721px) {
+	.about-hero__media--portrait img {
+		aspect-ratio: 4 / 5;
+	}
+}
+
 /* ---------- Boutons ---------- */
 .about-actions {
 	display: flex;

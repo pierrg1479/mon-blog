@@ -54,14 +54,17 @@ const startHere = startHereIds
 						<a class="about-btn about-btn--ghost" href="/en/my-equipment/">See my equipment</a>
 					</div>
 				</div>
-				<figure class="about-hero__media">
-					<img
-						src="/hannibal.webp"
-						alt="Hannibal from The A-Team, cigar in mouth, smiling and giving a thumbs up"
-						width="720"
-						height="360"
-						class="no-lightbox"
-					/>
+				<figure class="about-hero__media about-hero__media--portrait">
+					<picture>
+						<source media="(max-width: 720px)" srcset="/hannibal.webp" width="1440" height="720" />
+						<img
+							src="/hannibal-portrait.webp"
+							alt="Hannibal from The A-Team, cigar in mouth, smiling and giving a thumbs up"
+							width="960"
+							height="1200"
+							class="no-lightbox"
+						/>
+					</picture>
 				</figure>
 			</section>
 
