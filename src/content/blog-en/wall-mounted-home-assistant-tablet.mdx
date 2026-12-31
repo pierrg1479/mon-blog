@@ -276,6 +276,10 @@ I initially tried a different approach: a double tap on the screen to wake it. S
   <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">The Utilities view groups everything that doesn't need to be on the home screen: appliances, outdoor lighting, air quality, garage and office. First names blurred.</figcaption>
 </figure>
 
+**What's behind these buttons.** My four roller shutters weren't smart, and I didn't replace the motors: two SwitchBot Bots per shutter press the existing switch, one for up, one for down. Two more control the garage door, and the locks are SwitchBot Smart Lock Ultra models.
+
+One limit to know about: Home Assistant knows the button was pressed, not that the shutter moved. And if I send several presses at once, the hub drops some. So the "Close all" button runs a script that moves the shutters one by one.
+
 ### The First Version of the Dashboard
 
 I created two dashboards in Home Assistant: one for the wall tablet, one for mobile. In its first version, the tablet dashboard was organised into 5 views accessible via tabs.

@@ -286,6 +286,10 @@ J'avais d'abord testé une autre approche : un double appui sur l'écran pour l
   <figcaption style="font-size: 0.85rem; color: #6b7280; margin-top: 0.5rem; text-align: center;">La vue Utilitaires regroupe ce qui n'a pas besoin d'être sur l'accueil : électroménager, éclairage extérieur, qualité de l'air, garage et bureau. Prénoms floutés.</figcaption>
 </figure>
 
+**Ce qui se cache derrière ces boutons.** Mes quatre volets roulants n'étaient pas connectés, et je n'ai pas changé les moteurs : deux SwitchBot Bot par volet appuient sur l'interrupteur existant, un pour monter, un pour descendre. Deux autres commandent la porte de garage, et les serrures sont des SwitchBot Smart Lock Ultra.
+
+La limite à connaître : Home Assistant sait que le bouton a été pressé, pas que le volet a bougé. Et si j'envoie plusieurs appuis en même temps, le hub en perd. Le bouton « Tout fermer » passe donc par un script qui actionne les volets un par un.
+
 ### La première version du dashboard
 
 J'ai créé deux dashboards dans Home Assistant : un pour la tablette murale, un pour le mobile. Dans sa première version, le dashboard tablette était organisé en 5 vues accessibles par onglets.
